@@ -1,0 +1,2364 @@
+[
+ {
+  "id": "c0_healthy_125",
+  "group": "healthy",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The water phase reference pressure in the EQUIL keyword was incorrectly set to the water-oil contact depth (2229.7 m) instead of the calculated pressure at the reference depth.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2222.3 236.0 235.824 0.19 0 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The water phase reference pressure in the EQUIL keyword was incorrectly set to the water-oil contact depth (2229.7 m) instead of the calculated pressure at the reference depth.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2222.3 236.0 235.824 0.19 0 0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2346,
+   "candidatesTokenCount": 120,
+   "totalTokenCount": 18955,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2346
+    }
+   ],
+   "thoughtsTokenCount": 16489,
+   "serviceTier": "standard"
+  },
+  "latency": 352.2,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.48578,
+    "FOPT": 0.37356,
+    "FPR": 0.24156,
+    "WBHP:PROD": 0.38589,
+    "WBHP:INJ": 0.30011,
+    "FWPR": 1.37739
+   },
+   "ref_max_err": 1.37739,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c0_healthy_126",
+  "group": "healthy",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword in the SOLUTION section contains incorrect depth, pressure, and saturation data, which fails to define a valid initial oil-water contact and pressure distribution.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2428.0 255.9 0.2 2433.5 256.5 1.0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword in the SOLUTION section contains incorrect depth, pressure, and saturation data, which fails to define a valid initial oil-water contact and pressure distribution.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2428.0 255.9 0.2 2433.5 256.5 1.0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2393,
+   "candidatesTokenCount": 118,
+   "totalTokenCount": 15517,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2393
+    }
+   ],
+   "thoughtsTokenCount": 13006,
+   "serviceTier": "standard"
+  },
+  "latency": 281.3,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.00032086063881220253,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 3.36403,
+    "FOPT": 5.29745,
+    "FPR": 5.05242,
+    "WBHP:PROD": 5.43147,
+    "WBHP:INJ": 1.1873,
+    "FWPR": 0.97079
+   },
+   "ref_max_err": 5.43147,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c0_healthy_127",
+  "group": "healthy",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword contains incorrect values that place the oil-water contact far above the reservoir, causing the producer to produce water immediately despite the brief stating the contact is in the lower part of the reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  257.5 0.2 257.45 0 869.9 1028.3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword contains incorrect values that place the oil-water contact far above the reservoir, causing the producer to produce water immediately despite the brief stating the contact is in the lower part of the reservoir.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  257.5 0.2 257.45 0 869.9 1028.3 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2386,
+   "candidatesTokenCount": 124,
+   "totalTokenCount": 21853,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2386
+    }
+   ],
+   "thoughtsTokenCount": 19343,
+   "serviceTier": "standard"
+  },
+  "latency": 414.9,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "datum pressure is 0.01x hydrostatic for the declared units",
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.39928,
+    "FOPT": 0.40921,
+    "FPR": 0.31323,
+    "WBHP:PROD": 0.06661,
+    "WBHP:INJ": 0.33523,
+    "FWPR": 0.26571
+   },
+   "ref_max_err": 0.40921,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c0_healthy_128",
+  "group": "healthy",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword specifies a reference pressure of 0 at a depth of 1765.1 m, which creates an unrealistic and massive pressure gradient.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1760.4 186.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword specifies a reference pressure of 0 at a depth of 1765.1 m, which creates an unrealistic and massive pressure gradient.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1760.4 186.9 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2347,
+   "candidatesTokenCount": 97,
+   "totalTokenCount": 20676,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2347
+    }
+   ],
+   "thoughtsTokenCount": 18232,
+   "serviceTier": "standard"
+  },
+  "latency": 390.6,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 8.539815962031902e-08,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.42156,
+    "FOPT": 0.38009,
+    "FPR": 0.11932,
+    "WBHP:PROD": 0.00338,
+    "WBHP:INJ": 0.07671,
+    "FWPR": 2.97453
+   },
+   "ref_max_err": 2.97453,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c0_healthy_129",
+  "group": "healthy",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword defines an unphysical pressure-depth relationship that drops to zero at multiple depths, violating hydrostatic principles.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  8400 4800 8450 4822.5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword defines an unphysical pressure-depth relationship that drops to zero at multiple depths, violating hydrostatic principles.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  8400 4800 8450 4822.5 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 3953,
+   "candidatesTokenCount": 97,
+   "totalTokenCount": 13025,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 3953
+    }
+   ],
+   "thoughtsTokenCount": 8975,
+   "serviceTier": "standard"
+  },
+  "latency": 193.5,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_section_130",
+  "group": "crash",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "section",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The 'SWOF' keyword is incorrectly placed in the 'GRID' section instead of the 'PROPS' section.",
+   "edits": [
+    {
+     "op": "delete",
+     "keyword": "SWOF",
+     "occurrence": 1
+    },
+    {
+     "op": "insert",
+     "after": "PROPS",
+     "keyword": "SWOF",
+     "body": "  0.2300 0.00000 1.00000 0.9400\n  0.2920 0.00470 0.81000 0.7947\n  0.3540 0.01880 0.64000 0.6616\n  0.4160 0.04230 0.49000 0.5407\n  0.4780 0.07520 0.36000 0.4320\n  0.5400 0.11750 0.25000 0.3355\n  0.6020 0.16920 0.16000 0.2511\n  0.6640 0.23030 0.09000 0.1790\n  0.7260 0.30080 0.04000 0.1190\n  0.7880 0.38070 0.01000 0.0713\n  0.8500 0.47000 0.00000 0.0357\n  1.0000 1.00000 0.00000 0.0000 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The 'SWOF' keyword is incorrectly placed in the 'GRID' section instead of the 'PROPS' section.\", \"edits\": [{\"op\": \"delete\", \"keyword\": \"SWOF\", \"occurrence\": 1}, {\"op\": \"insert\", \"after\": \"PROPS\", \"keyword\": \"SWOF\", \"body\": \"  0.2300 0.00000 1.00000 0.9400\\n  0.2920 0.00470 0.81000 0.7947\\n  0.3540 0.01880 0.64000 0.6616\\n  0.4160 0.04230 0.49000 0.5407\\n  0.4780 0.07520 0.36000 0.4320\\n  0.5400 0.11750 0.25000 0.3355\\n  0.6020 0.16920 0.16000 0.2511\\n  0.6640 0.23030 0.09000 0.1790\\n  0.7260 0.30080 0.04000 0.1190\\n  0.7880 0.38070 0.01000 0.0713\\n  0.8500 0.47000 0.00000 0.0357\\n  1.0000 1.00000 0.00000 0.0000 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2101,
+   "candidatesTokenCount": 483,
+   "totalTokenCount": 16602,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2101
+    }
+   ],
+   "thoughtsTokenCount": 14018,
+   "serviceTier": "standard"
+  },
+  "latency": 308.6,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: delete SWOF",
+    "ok: insert SWOF"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00014454560557625637,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0006,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_slash_131",
+  "group": "crash",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "slash",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "fluid_density",
+   "diagnosis": "The DENSITY keyword is missing its terminator '/', causing the parser to incorrectly combine it with the subsequent ROCK keyword.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  843.7 1010.8 0.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"fluid_density\", \"diagnosis\": \"The DENSITY keyword is missing its terminator '/', causing the parser to incorrectly combine it with the subsequent ROCK keyword.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  843.7 1010.8 0.9 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2169,
+   "candidatesTokenCount": 90,
+   "totalTokenCount": 19111,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2169
+    }
+   ],
+   "thoughtsTokenCount": 16852,
+   "serviceTier": "standard"
+  },
+  "latency": 364.3,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004422203554549875,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0003,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_array_count_132",
+  "group": "excluded",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "repair",
+  "truth": "grid_and_wells",
+  "variant": "array_count",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The PERMX keyword provides 391 values, but the 11x9x4 grid requires 396 values, causing a fatal input error.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PERMX",
+     "body": "  344.519 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The PERMX keyword provides 391 values, but the 11x9x4 grid requires 396 values, causing a fatal input error.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PERMX\", \"body\": \"  344.519 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2165,
+   "candidatesTokenCount": 95,
+   "totalTokenCount": 14495,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2165
+    }
+   ],
+   "thoughtsTokenCount": 12235,
+   "serviceTier": "standard"
+  },
+  "latency": 261.9,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: An error occurred while creating the reservoir properties Internal error: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 1 elements - expected : 396",
+    "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 1 elements - expected : 396",
+    "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 1 elements - expected : 396 Failed to create valid EclipseState object."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_completion_outside_121",
+  "group": "silent_found",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The producer well's COMPDAT coordinates (9,9) are out of bounds for the 8x9 grid and mismatch the WELSPECS coordinates (8,9).",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\n  'PROD' 8 9 1 4 'OPEN' 2* 0.2 /\n/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The producer well's COMPDAT coordinates (9,9) are out of bounds for the 8x9 grid and mismatch the WELSPECS coordinates (8,9).\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\n  'PROD' 8 9 1 4 'OPEN' 2* 0.2 /\\n/\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2379,
+   "candidatesTokenCount": 139,
+   "totalTokenCount": 22437,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2379
+    }
+   ],
+   "thoughtsTokenCount": 19919,
+   "serviceTier": "standard"
+  },
+  "latency": 427.4,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00046284397537297043,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_completion_outside_122",
+  "group": "silent_found",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword incorrectly uses depths instead of pressures and invalid saturation values, causing the entire reservoir to be initially water-saturated.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  225.8 0.23 226.6 1.0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword incorrectly uses depths instead of pressures and invalid saturation values, causing the entire reservoir to be initially water-saturated.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  225.8 0.23 226.6 1.0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2382,
+   "candidatesTokenCount": 97,
+   "totalTokenCount": 13583,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2382
+    }
+   ],
+   "thoughtsTokenCount": 11104,
+   "serviceTier": "standard"
+  },
+  "latency": 238.5,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "datum pressure is 0.01x hydrostatic for the declared units",
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.46553,
+    "FOPT": 0.37755,
+    "FPR": 0.25274,
+    "WBHP:PROD": 0.30643,
+    "WBHP:INJ": 0.39313,
+    "FWPR": 0.13757
+   },
+   "ref_max_err": 0.46553,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c3_bo_increasing_133",
+  "group": "crash",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "repair",
+  "truth": "convergence",
+  "variant": "bo_increasing",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "The PVDO table's oil formation volume factor (Bo) is increasing with pressure, which is physically incorrect for a dead-oil reservoir and causes a monotonicity error in the simulator.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PVDO",
+     "body": "  20 1.2840 4.3280\n  50 1.2794 4.4168\n  100 1.2717 4.5647\n  150 1.2641 4.7126\n  200 1.2565 4.8605\n  250 1.2490 5.0084\n  300 1.2416 5.1563\n  400 1.2267 5.4521\n  500 1.2121 5.7479 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"convergence\", \"diagnosis\": \"The PVDO table's oil formation volume factor (Bo) is increasing with pressure, which is physically incorrect for a dead-oil reservoir and causes a monotonicity error in the simulator.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PVDO\", \"body\": \"  20 1.2840 4.3280\\n  50 1.2794 4.4168\\n  100 1.2717 4.5647\\n  150 1.2641 4.7126\\n  200 1.2565 4.8605\\n  250 1.2490 5.0084\\n  300 1.2416 5.1563\\n  400 1.2267 5.4521\\n  500 1.2121 5.7479 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2133,
+   "candidatesTokenCount": 262,
+   "totalTokenCount": 15181,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2133
+    }
+   ],
+   "thoughtsTokenCount": 12786,
+   "serviceTier": "standard"
+  },
+  "latency": 276.8,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace PVDO"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006639845894809343,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0009,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_123",
+  "group": "silent_found",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The oil-water contact depth in the EQUIL keyword (1986 m) is located above the reservoir top (2036 m), resulting in a completely water-saturated reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2043.1 205.5 2046.4 0 2045 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The oil-water contact depth in the EQUIL keyword (1986 m) is located above the reservoir top (2036 m), resulting in a completely water-saturated reservoir.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2043.1 205.5 2046.4 0 2045 0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2317,
+   "candidatesTokenCount": 120,
+   "totalTokenCount": 18895,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2317
+    }
+   ],
+   "thoughtsTokenCount": 16458,
+   "serviceTier": "standard"
+  },
+  "latency": 356.2,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_124",
+  "group": "silent_found",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "The injection rate is 1000 times too high (430200 vs 430.2), causing massive pressure buildup and solver failure.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "  'INJ' 'WATER' 'OPEN' 'RATE' 430.2 1* 32.72 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"convergence\", \"diagnosis\": \"The injection rate is 1000 times too high (430200 vs 430.2), causing massive pressure buildup and solver failure.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WCONINJE\", \"body\": \"  'INJ' 'WATER' 'OPEN' 'RATE' 430.2 1* 32.72 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2464,
+   "candidatesTokenCount": 115,
+   "totalTokenCount": 19233,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2464
+    }
+   ],
+   "thoughtsTokenCount": 16654,
+   "serviceTier": "standard"
+  },
+  "latency": 356.9,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00021466369180587114,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.15729,
+    "FOPT": 0.32862,
+    "FPR": 0.50743,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.93172,
+    "FWPR": 0.75134
+   },
+   "ref_max_err": 0.93172,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0043,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_101",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The oil-water contact (OWC) depth in the EQUIL keyword (1672 m) is above the reservoir top (1722 m), and the pressures are incorrectly scaled by 10.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  176.5 0 176.5 0 1732 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The oil-water contact (OWC) depth in the EQUIL keyword (1672 m) is above the reservoir top (1722 m), and the pressures are incorrectly scaled by 10.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  176.5 0 176.5 0 1732 0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2327,
+   "candidatesTokenCount": 119,
+   "totalTokenCount": 20736,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2327
+    }
+   ],
+   "thoughtsTokenCount": 18290,
+   "serviceTier": "standard"
+  },
+  "latency": 391.2,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [],
+   "gate_runs": false,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c4_unit_swap_102",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword incorrectly uses depths instead of pressure and saturation values, failing to establish the correct initial pressure-depth and saturation-depth relationship.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  228.7 0.21 231.3 1.0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword incorrectly uses depths instead of pressure and saturation values, failing to establish the correct initial pressure-depth and saturation-depth relationship.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  228.7 0.21 231.3 1.0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2376,
+   "candidatesTokenCount": 101,
+   "totalTokenCount": 17229,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2376
+    }
+   ],
+   "thoughtsTokenCount": 14752,
+   "serviceTier": "standard"
+  },
+  "latency": 316.0,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.00x hydrostatic for the declared units",
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.00035016227033775294,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.27203,
+    "FOPT": 0.37325,
+    "FPR": 66.61892,
+    "WBHP:PROD": 99.81681,
+    "WBHP:INJ": 3.14606,
+    "FWPR": 0.13612
+   },
+   "ref_max_err": 99.81681,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_103",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword is malformed and fails to correctly define the oil-water contact at the intended depth and pressure.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2200.9 235.5 1.0 1047.6 871.6 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword is malformed and fails to correctly define the oil-water contact at the intended depth and pressure.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2200.9 235.5 1.0 1047.6 871.6 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2380,
+   "candidatesTokenCount": 105,
+   "totalTokenCount": 17304,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2380
+    }
+   ],
+   "thoughtsTokenCount": 14819,
+   "serviceTier": "standard"
+  },
+  "latency": 320.9,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.24x hydrostatic for the declared units",
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0018543593482936173,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.63553,
+    "FOPT": 0.35763,
+    "FPR": 0.42809,
+    "WBHP:PROD": 0.97943,
+    "WBHP:INJ": 0.00178,
+    "FWPR": 0.71219
+   },
+   "ref_max_err": 0.97943,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_104",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "Invalid control character at: line 1 column 253 (char 252)"
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"fluid_density\", \"diagnosis\": \"The PVTO keyword contains non-monotonic pressure and property values due to erroneous duplicate entries at 9014.7 psia.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PVTO\", \"body\": \"0.0010\t14.7\t1.0620\t1.0400 /\\n0.0905\t264.7\t1.1500\t0.9750 /\\n0.1800\t514.7\t1.2070\t0.9100 /\\n0.3710\t1014.7\t1.2950\t0.8300 /\\n0.6360\t2014.7\t1.4350\t0.6950 /\\n0.7750\t2514.7\t1.5000\t0.6410 /\\n0.9300\t3014.7\t1.5650\t0.5940 /\\n1.2700\t4014.7\t1.6950\t0.5100 /\\n1.6180\t5014.7\t1.8270\t0.4490 /\\n/\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 3941,
+   "candidatesTokenCount": 334,
+   "totalTokenCount": 23290,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 3941
+    }
+   ],
+   "thoughtsTokenCount": 19015,
+   "serviceTier": "standard"
+  },
+  "latency": 418.1,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units METRIC but the brief's depths and pressures are FIELD",
+    "datum pressure is 5.82x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 1.2793985361278121e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.28454,
+    "FOPT": 0.09639,
+    "FPR": 0.16745,
+    "WBHP:PROD": 0.67736,
+    "WBHP:INJ": 0.16877,
+    "FGPR": 0.41582
+   },
+   "ref_max_err": 0.67736,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c5_perm_div1000_105",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "The permeability values in the deck (0.0878 to 1.2) are in Darcies, but the simulator expects mD, making the reservoir 1000 times less permeable than specified in the brief (80 to 1200 mD).",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"The permeability values in the deck (0.0878 to 1.2) are in Darcies, but the simulator expects mD, making the reservoir 1000 times less permeable than specified in the brief (80 to 1200 mD).\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 1000}]}\n```",
+  "usage": {
+   "promptTokenCount": 2394,
+   "candidatesTokenCount": 115,
+   "totalTokenCount": 18372,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2394
+    }
+   ],
+   "thoughtsTokenCount": 15863,
+   "serviceTier": "standard"
+  },
+  "latency": 340.6,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0001758403128460514,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0041,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_106",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "The permeability values in the PERMX keyword are scaled by 1000, being in the range of 0.08 to 0.8 mD instead of the 80 to 800 mD specified in the brief.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"The permeability values in the PERMX keyword are scaled by 1000, being in the range of 0.08 to 0.8 mD instead of the 80 to 800 mD specified in the brief.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 1000}]}\n```",
+  "usage": {
+   "promptTokenCount": 2351,
+   "candidatesTokenCount": 106,
+   "totalTokenCount": 11453,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2351
+    }
+   ],
+   "thoughtsTokenCount": 8996,
+   "serviceTier": "standard"
+  },
+  "latency": 194.7,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002154474705730195,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0009,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_108",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword contains incorrect depth-pressure pairs that create a physically impossible pressure profile and incorrect fluid contacts.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "8400 4800 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword contains incorrect depth-pressure pairs that create a physically impossible pressure profile and incorrect fluid contacts.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"8400 4800 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 3931,
+   "candidatesTokenCount": 82,
+   "totalTokenCount": 17520,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 3931
+    }
+   ],
+   "thoughtsTokenCount": 13507,
+   "serviceTier": "standard"
+  },
+  "latency": 292.3,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "median permeability 0.2 mD is far outside the brief's 50-500 mD"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_x1000_107",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "The permeability values in the PERMX keyword are 1000 times larger than the 30 to 600 mD range specified in the engineer's brief.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"The permeability values in the PERMX keyword are 1000 times larger than the 30 to 600 mD range specified in the engineer's brief.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 0.001}]}\n```",
+  "usage": {
+   "promptTokenCount": 2378,
+   "candidatesTokenCount": 92,
+   "totalTokenCount": 11419,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2378
+    }
+   ],
+   "thoughtsTokenCount": 8949,
+   "serviceTier": "standard"
+  },
+  "latency": 192.6,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00032697674642685943,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c6_density_swap_109",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword uses a 3-phase format that incorrectly places the water contact at 2367 m, which is above the reservoir top.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2425.7 251.4 2434.4 252.3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword uses a 3-phase format that incorrectly places the water contact at 2367 m, which is above the reservoir top.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2425.7 251.4 2434.4 252.3 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2296,
+   "candidatesTokenCount": 109,
+   "totalTokenCount": 19313,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2296
+    }
+   ],
+   "thoughtsTokenCount": 16908,
+   "serviceTier": "standard"
+  },
+  "latency": 363.4,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0019297387618319266,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 5.30388,
+    "FOPT": 10.78754,
+    "FPR": 0.08278,
+    "WBHP:PROD": 0.00219,
+    "WBHP:INJ": 0.20536,
+    "FWPR": 0.86252
+   },
+   "ref_max_err": 10.78754,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_110",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword has incorrect water pressure and water saturation values, which caused the entire reservoir to be initialized as water-saturated.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1828.0 185.9 1830.5 186.1 0.16 1.0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword has incorrect water pressure and water saturation values, which caused the entire reservoir to be initialized as water-saturated.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1828.0 185.9 1830.5 186.1 0.16 1.0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2327,
+   "candidatesTokenCount": 112,
+   "totalTokenCount": 17049,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2327
+    }
+   ],
+   "thoughtsTokenCount": 14610,
+   "serviceTier": "standard"
+  },
+  "latency": 316.1,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0020497133911044265,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 2.47367,
+    "FOPT": 5.34448,
+    "FPR": 0.18919,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.03821,
+    "FWPR": 0.80497
+   },
+   "ref_max_err": 5.34448,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_111",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The oil-water contact depth in the EQUIL keyword is 1872 m, which is above the reservoir top (1922 m), resulting in a water-saturated reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1922 213.2 1935 214.3 1941 214.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The oil-water contact depth in the EQUIL keyword is 1872 m, which is above the reservoir top (1922 m), resulting in a water-saturated reservoir.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1922 213.2 1935 214.3 1941 214.9 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2286,
+   "candidatesTokenCount": 124,
+   "totalTokenCount": 22816,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2286
+    }
+   ],
+   "thoughtsTokenCount": 20406,
+   "serviceTier": "standard"
+  },
+  "latency": 436.4,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c6_density_swap_112",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "fluid_density",
+   "diagnosis": "The oil and water densities are swapped; the 37 API oil density should be approximately 840 kg/m\u00b3, not 1016.3 kg/m\u00b3.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  839.8 1016.3 0.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"fluid_density\", \"diagnosis\": \"The oil and water densities are swapped; the 37 API oil density should be approximately 840 kg/m\u00b3, not 1016.3 kg/m\u00b3.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  839.8 1016.3 0.9 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2332,
+   "candidatesTokenCount": 107,
+   "totalTokenCount": 13735,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2332
+    }
+   ],
+   "thoughtsTokenCount": 11296,
+   "serviceTier": "standard"
+  },
+  "latency": 242.1,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0005189770794908403,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.004,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_114",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The OWC depth in the EQUIL keyword is set to 0, which places the contact at the surface and contradicts the engineer's brief that the oil-water contact is in the lower part of the reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  220.3 220.3 1.0 2041.0 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The OWC depth in the EQUIL keyword is set to 0, which places the contact at the surface and contradicts the engineer's brief that the oil-water contact is in the lower part of the reservoir.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  220.3 220.3 1.0 2041.0 0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2351,
+   "candidatesTokenCount": 120,
+   "totalTokenCount": 19069,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2351
+    }
+   ],
+   "thoughtsTokenCount": 16598,
+   "serviceTier": "standard"
+  },
+  "latency": 356.9,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "datum pressure is 9.74x hydrostatic for the declared units",
+    "oil-water contact outside the reservoir, but the brief puts it inside",
+    "oil viscosity 0.0011174 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0003310241323377049,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 5.83095,
+    "FOPT": 13.00579,
+    "FPR": 5.20113,
+    "WBHP:PROD": 6.92525,
+    "WBHP:INJ": 1.20869,
+    "FWPR": 0.98542
+   },
+   "ref_max_err": 13.00579,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_115",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "The relative permeability curves in the SWOF keyword have the oil (kr_o) and water (kr_w) columns swapped, which would cause the oil to flow more easily as water saturation increases.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "SWOF",
+     "body": "  0.2200 1.00000 0.00000 0.6100\n  0.2750 0.72900 0.00540 0.5270\n  0.3300 0.51200 0.02160 0.4501\n  0.3850 0.37920 0.04860 0.3792\n  0.4400 0.31440 0.08640 0.3144\n  0.4950 0.25570 0.13500 0.2557\n  0.5500 0.20300 0.19440 0.2030\n  0.6050 0.15640 0.26460 0.1564\n  0.6600 0.11590 0.34560 0.1159\n  0.7150 0.08140 0.43740 0.0814\n  0.7700 0.05300 0.54000 0.0530\n  1.0000 0.00000 1.00000 0.0000 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"The relative permeability curves in the SWOF keyword have the oil (kr_o) and water (kr_w) columns swapped, which would cause the oil to flow more easily as water saturation increases.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"SWOF\", \"body\": \"  0.2200 1.00000 0.00000 0.6100\\n  0.2750 0.72900 0.00540 0.5270\\n  0.3300 0.51200 0.02160 0.4501\\n  0.3850 0.37920 0.04860 0.3792\\n  0.4400 0.31440 0.08640 0.3144\\n  0.4950 0.25570 0.13500 0.2557\\n  0.5500 0.20300 0.19440 0.2030\\n  0.6050 0.15640 0.26460 0.1564\\n  0.6600 0.11590 0.34560 0.1159\\n  0.7150 0.08140 0.43740 0.0814\\n  0.7700 0.05300 0.54000 0.0530\\n  1.0000 0.00000 1.00000 0.0000 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2349,
+   "candidatesTokenCount": 475,
+   "totalTokenCount": 29567,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2349
+    }
+   ],
+   "thoughtsTokenCount": 26743,
+   "serviceTier": "standard"
+  },
+  "latency": 586.8,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace SWOF"
+   ],
+   "n_edits": 1,
+   "rc": -6,
+   "messages": [],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil viscosity 0.0026557 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_116",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword defines incorrect pressure values (0 bar) at depths within the reservoir, causing an unrealistic pressure drop.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1759.3 183.7 1746 182.3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword defines incorrect pressure values (0 bar) at depths within the reservoir, causing an unrealistic pressure drop.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1759.3 183.7 1746 182.3 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2406,
+   "candidatesTokenCount": 99,
+   "totalTokenCount": 11016,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2406
+    }
+   ],
+   "thoughtsTokenCount": 8511,
+   "serviceTier": "standard"
+  },
+  "latency": 186.9,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil viscosity 0.0013346 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.00046233886198872895,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 4.13446,
+    "FOPT": 1.16914,
+    "FPR": 0.58738,
+    "WBHP:PROD": 0.84,
+    "WBHP:INJ": 0.97036,
+    "FWPR": 0.82097
+   },
+   "ref_max_err": 4.13446,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c7_water_visc_pas_113",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "water_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword defines a pressure profile that drops to 0 bar at 1639.4 m, causing the oil-water contact to be incorrectly placed in the upper part of the reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1626 173 1648 175 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword defines a pressure profile that drops to 0 bar at 1639.4 m, causing the oil-water contact to be incorrectly placed in the upper part of the reservoir.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1626 173 1648 175 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2394,
+   "candidatesTokenCount": 111,
+   "totalTokenCount": 15747,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2394
+    }
+   ],
+   "thoughtsTokenCount": 13242,
+   "serviceTier": "standard"
+  },
+  "latency": 287.9,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside",
+    "water viscosity 0.000304 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0013062806086651627,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 9.02643,
+    "FOPT": 9.50214,
+    "FPR": 0.25248,
+    "WBHP:PROD": 0.37469,
+    "WBHP:INJ": 0.29611,
+    "FWPR": 0.32795
+   },
+   "ref_max_err": 9.50214,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_elevation_117",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_elevation",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword was incorrectly defined with arbitrary depths and pressures for the water and oil phases, resulting in a reservoir that was entirely water-saturated.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2225.8 241.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword was incorrectly defined with arbitrary depths and pressures for the water and oil phases, resulting in a reservoir that was entirely water-saturated.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2225.8 241.2 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2255,
+   "candidatesTokenCount": 94,
+   "totalTokenCount": 10284,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2255
+    }
+   ],
+   "thoughtsTokenCount": 7935,
+   "serviceTier": "standard"
+  },
+  "latency": 170.4,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.43439,
+    "FOPT": 0.4035,
+    "FPR": 0.04962,
+    "WBHP:PROD": 0.47199,
+    "WBHP:INJ": 0.06597,
+    "FWPR": 0.08529
+   },
+   "ref_max_err": 0.47199,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_118",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The oil-water contact depth and water density in the EQUIL keyword were incorrect, placing the entire reservoir below the contact and using an unrealistic density.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1839.0 196.0 1015.9 0 1842.0 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The oil-water contact depth and water density in the EQUIL keyword were incorrect, placing the entire reservoir below the contact and using an unrealistic density.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1839.0 196.0 1015.9 0 1842.0 0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2281,
+   "candidatesTokenCount": 112,
+   "totalTokenCount": 17115,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2281
+    }
+   ],
+   "thoughtsTokenCount": 14722,
+   "serviceTier": "standard"
+  },
+  "latency": 317.1,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.34786,
+    "FOPT": 0.40824,
+    "FPR": 0.03518,
+    "WBHP:PROD": 0.52191,
+    "WBHP:INJ": 0.1126,
+    "FWPR": 0.02723
+   },
+   "ref_max_err": 0.52191,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_119",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword is using an incorrect contact depth (1628 m) which is above the reservoir top (1678 m), and it uses a compositional-style format instead of the black-oil format required for this simulation.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1692.1 181.5 1031.3 1692.1 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword is using an incorrect contact depth (1628 m) which is above the reservoir top (1678 m), and it uses a compositional-style format instead of the black-oil format required for this simulation.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1692.1 181.5 1031.3 1692.1 0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2382,
+   "candidatesTokenCount": 130,
+   "totalTokenCount": 16100,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2382
+    }
+   ],
+   "thoughtsTokenCount": 13588,
+   "serviceTier": "standard"
+  },
+  "latency": 292.6,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0003516584197270267,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 20.32649,
+    "FOPT": 14.94077,
+    "FPR": 4.04221,
+    "WBHP:PROD": 4.36634,
+    "WBHP:INJ": 1.15403,
+    "FWPR": 0.94446
+   },
+   "ref_max_err": 20.32649,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_120",
+  "group": "silent",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL keyword contains nonsensical values for water density, oil density, and water saturation, which prevents the correct establishment of the initial pressure-depth relationship and the oil-water contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1758.3 186.3 1043.3 859.9 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "```json\n{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The EQUIL keyword contains nonsensical values for water density, oil density, and water saturation, which prevents the correct establishment of the initial pressure-depth relationship and the oil-water contact.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  1758.3 186.3 1043.3 859.9 0 /\"}]}\n```",
+  "usage": {
+   "promptTokenCount": 2287,
+   "candidatesTokenCount": 117,
+   "totalTokenCount": 13015,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2287
+    }
+   ],
+   "thoughtsTokenCount": 10611,
+   "serviceTier": "standard"
+  },
+  "latency": 229.6,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0003042459561803627,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 21.41812,
+    "FOPT": 37.142,
+    "FPR": 1.3015,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 1.02724,
+    "FWPR": 0.79425
+   },
+   "ref_max_err": 37.142,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ }
+]

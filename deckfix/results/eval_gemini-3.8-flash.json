@@ -1,0 +1,2378 @@
+[
+ {
+  "id": "c0_healthy_125",
+  "group": "healthy",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck is physically correct and fully matches the engineer's brief.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"healthy\", \"fault_class\": \"healthy\", \"diagnosis\": \"The deck is physically correct and fully matches the engineer's brief.\", \"edits\": []}",
+  "usage": {
+   "promptTokenCount": 2345,
+   "candidatesTokenCount": 39,
+   "totalTokenCount": 11232,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2345
+    }
+   ],
+   "thoughtsTokenCount": 8848,
+   "serviceTier": "standard"
+  },
+  "latency": 79.7,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006345884574289422,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_126",
+  "group": "healthy",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck correctly implements all specifications of the brief, including fluid properties, permeability anisotropy, equilibrium initialization, well completions, and voidage-balanced controls.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The deck correctly implements all specifications of the brief, including fluid properties, permeability anisotropy, equilibrium initialization, well completions, and voidage-balanced controls.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 2392,
+   "candidatesTokenCount": 65,
+   "totalTokenCount": 11735,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2392
+    }
+   ],
+   "thoughtsTokenCount": 9278,
+   "serviceTier": "standard"
+  },
+  "latency": 215.7,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00022835959318927133,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0019,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_127",
+  "group": "healthy",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck is physically correct and fully consistent with the engineer's brief.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"healthy\", \"fault_class\": \"healthy\", \"diagnosis\": \"The deck is physically correct and fully consistent with the engineer's brief.\", \"edits\": []}",
+  "usage": {
+   "promptTokenCount": 2385,
+   "candidatesTokenCount": 40,
+   "totalTokenCount": 11818,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2385
+    }
+   ],
+   "thoughtsTokenCount": 9393,
+   "serviceTier": "standard"
+  },
+  "latency": 213.3,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004281521114798189,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0003,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_128",
+  "group": "healthy",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck is physically correct and fully adheres to the engineer's specifications.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The deck is physically correct and fully adheres to the engineer's specifications.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 2346,
+   "candidatesTokenCount": 50,
+   "totalTokenCount": 8377,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2346
+    }
+   ],
+   "thoughtsTokenCount": 5981,
+   "serviceTier": "standard"
+  },
+  "latency": 61.0,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006553404345525474,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_129",
+  "group": "healthy",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck correctly implements the three-phase black-oil gas-injection pilot benchmark with proper initialization, properties, well controls, and schedule.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The deck correctly implements the three-phase black-oil gas-injection pilot benchmark with proper initialization, properties, well controls, and schedule.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 3952,
+   "candidatesTokenCount": 63,
+   "totalTokenCount": 16631,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 3952
+    }
+   ],
+   "thoughtsTokenCount": 12616,
+   "serviceTier": "standard"
+  },
+  "latency": 145.8,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 7.060874066500166e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FGPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_section_130",
+  "group": "crash",
+  "model": "gemini-3.8-flash",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "section",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The SWOF saturation function keyword is misplaced in the GRID section and must be moved to the PROPS section.",
+   "edits": [
+    {
+     "op": "delete",
+     "keyword": "SWOF"
+    },
+    {
+     "op": "insert",
+     "after": "PROPS",
+     "keyword": "SWOF",
+     "body": "  0.2300 0.00000 1.00000 0.9400\n  0.2920 0.00470 0.81000 0.7947\n  0.3540 0.01880 0.64000 0.6616\n  0.4160 0.04230 0.49000 0.5407\n  0.4780 0.07520 0.36000 0.4320\n  0.5400 0.11750 0.25000 0.3355\n  0.6020 0.16920 0.16000 0.2511\n  0.6640 0.23030 0.09000 0.1790\n  0.7260 0.30080 0.04000 0.1190\n  0.7880 0.38070 0.01000 0.0713\n  0.8500 0.47000 0.00000 0.0357\n  1.0000 1.00000 0.00000 0.0000 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"deck_structure\",\n  \"diagnosis\": \"The SWOF saturation function keyword is misplaced in the GRID section and must be moved to the PROPS section.\",\n  \"edits\": [\n    {\n      \"op\": \"delete\",\n      \"keyword\": \"SWOF\"\n    },\n    {\n      \"op\": \"insert\",\n      \"after\": \"PROPS\",\n      \"keyword\": \"SWOF\",\n      \"body\": \"  0.2300 0.00000 1.00000 0.9400\\n  0.2920 0.00470 0.81000 0.7947\\n  0.3540 0.01880 0.64000 0.6616\\n  0.4160 0.04230 0.49000 0.5407\\n  0.4780 0.07520 0.36000 0.4320\\n  0.5400 0.11750 0.25000 0.3355\\n  0.6020 0.16920 0.16000 0.2511\\n  0.6640 0.23030 0.09000 0.1790\\n  0.7260 0.30080 0.04000 0.1190\\n  0.7880 0.38070 0.01000 0.0713\\n  0.8500 0.47000 0.00000 0.0357\\n  1.0000 1.00000 0.00000 0.0000 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2100,
+   "candidatesTokenCount": 508,
+   "totalTokenCount": 4452,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2100
+    }
+   ],
+   "thoughtsTokenCount": 1844,
+   "serviceTier": "standard"
+  },
+  "latency": 15.7,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: delete SWOF",
+    "ok: insert SWOF"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00014454560557625637,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0006,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_slash_131",
+  "group": "crash",
+  "model": "gemini-3.8-flash",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "slash",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The DENSITY keyword record is missing a terminating slash, causing the simulator to read into the next keyword.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  843.7 1010.8 0.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The DENSITY keyword record is missing a terminating slash, causing the simulator to read into the next keyword.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  843.7 1010.8 0.9 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2168,
+   "candidatesTokenCount": 83,
+   "totalTokenCount": 2790,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2168
+    }
+   ],
+   "thoughtsTokenCount": 539,
+   "serviceTier": "standard"
+  },
+  "latency": 44.6,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004422203554549875,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0003,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_array_count_132",
+  "group": "excluded",
+  "model": "gemini-3.8-flash",
+  "mode": "repair",
+  "truth": "grid_and_wells",
+  "variant": "array_count",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The PERMX keyword contains only 391 values instead of the 396 required for the 11x9x4 grid.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PERMX",
+     "body": "  396*344.5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The PERMX keyword contains only 391 values instead of the 396 required for the 11x9x4 grid.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PERMX\", \"body\": \"  396*344.5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2164,
+   "candidatesTokenCount": 88,
+   "totalTokenCount": 9349,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2164
+    }
+   ],
+   "thoughtsTokenCount": 7097,
+   "serviceTier": "standard"
+  },
+  "latency": 121.1,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002577030241820216,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.69694,
+    "FOPT": 0.72033,
+    "FPR": 0.09721,
+    "WBHP:PROD": 0.12772,
+    "WBHP:INJ": 0.09007,
+    "FWPR": 0.07173
+   },
+   "ref_max_err": 0.72033,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0015,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c2_completion_outside_121",
+  "group": "silent_found",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The producer completion in COMPDAT used an X-coordinate of 9 instead of 8, placing it outside the 8x9 grid and causing default completion across all layers into the water leg.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\n  'PROD' 8 9 1 4 'OPEN' 2* 0.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"grid_and_wells\",\n  \"diagnosis\": \"The producer completion in COMPDAT used an X-coordinate of 9 instead of 8, placing it outside the 8x9 grid and causing default completion across all layers into the water leg.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"COMPDAT\",\n      \"body\": \"  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\n  'PROD' 8 9 1 4 'OPEN' 2* 0.2 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2378,
+   "candidatesTokenCount": 162,
+   "totalTokenCount": 7839,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2378
+    }
+   ],
+   "thoughtsTokenCount": 5299,
+   "serviceTier": "standard"
+  },
+  "latency": 128.0,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00046284397537297043,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_completion_outside_122",
+  "group": "silent_found",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The producer well PROD is specified at I-coordinate 13 instead of 12 in COMPDAT, placing its completions outside the 12x9 grid.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\n  'PROD' 12 9 1 3 'OPEN' 2* 0.2 /\n/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"grid_and_wells\",\n  \"diagnosis\": \"The producer well PROD is specified at I-coordinate 13 instead of 12 in COMPDAT, placing its completions outside the 12x9 grid.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"COMPDAT\",\n      \"body\": \"  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\n  'PROD' 12 9 1 3 'OPEN' 2* 0.2 /\\n/\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2381,
+   "candidatesTokenCount": 160,
+   "totalTokenCount": 6750,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2381
+    }
+   ],
+   "thoughtsTokenCount": 4209,
+   "serviceTier": "standard"
+  },
+  "latency": 85.9,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0001856079588692763,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_bo_increasing_133",
+  "group": "crash",
+  "model": "gemini-3.8-flash",
+  "mode": "repair",
+  "truth": "convergence",
+  "variant": "bo_increasing",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "Formation volume factor Bo in the PVDO table was inverted, violating the physical requirement that dead-oil Bo must decrease with increasing pressure.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PVDO",
+     "body": "  20 1.2840 4.3280\n  50 1.2794 4.4168\n  100 1.2717 4.5647\n  150 1.2641 4.7126\n  200 1.2565 4.8605\n  250 1.2490 5.0084\n  300 1.2416 5.1563\n  400 1.2267 5.4521\n  500 1.2121 5.7479 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"deck_structure\",\n  \"diagnosis\": \"Formation volume factor Bo in the PVDO table was inverted, violating the physical requirement that dead-oil Bo must decrease with increasing pressure.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"PVDO\",\n      \"body\": \"  20 1.2840 4.3280\\n  50 1.2794 4.4168\\n  100 1.2717 4.5647\\n  150 1.2641 4.7126\\n  200 1.2565 4.8605\\n  250 1.2490 5.0084\\n  300 1.2416 5.1563\\n  400 1.2267 5.4521\\n  500 1.2121 5.7479 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2132,
+   "candidatesTokenCount": 275,
+   "totalTokenCount": 5934,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2132
+    }
+   ],
+   "thoughtsTokenCount": 3527,
+   "serviceTier": "standard"
+  },
+  "latency": 24.7,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace PVDO"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006639845894809343,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0009,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_123",
+  "group": "silent_found",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Water injection rate and maximum BHP targets in WCONINJE are missing decimal points, causing massive over-injection and unphysical reservoir pressures.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "  'INJ' 'WATER' 'OPEN' 'RATE' 500.7 1* 355.5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"grid_and_wells\",\n  \"diagnosis\": \"Water injection rate and maximum BHP targets in WCONINJE are missing decimal points, causing massive over-injection and unphysical reservoir pressures.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WCONINJE\",\n      \"body\": \"  'INJ' 'WATER' 'OPEN' 'RATE' 500.7 1* 355.5 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2316,
+   "candidatesTokenCount": 133,
+   "totalTokenCount": 5160,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2316
+    }
+   ],
+   "thoughtsTokenCount": 2711,
+   "serviceTier": "standard"
+  },
+  "latency": 21.8,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 5.1762904440321915e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0014,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_124",
+  "group": "silent_found",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The injection rate target and BHP limit in WCONINJE were entered without decimal points as 430200 and 32720 instead of 430.2 sm3/day and 327.2 bar, causing extreme over-injection and massive pressure buildup.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "  'INJ' 'WATER' 'OPEN' 'RATE' 430.2 1* 327.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The injection rate target and BHP limit in WCONINJE were entered without decimal points as 430200 and 32720 instead of 430.2 sm3/day and 327.2 bar, causing extreme over-injection and massive pressure buildup.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WCONINJE\", \"body\": \"  'INJ' 'WATER' 'OPEN' 'RATE' 430.2 1* 327.2 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2463,
+   "candidatesTokenCount": 142,
+   "totalTokenCount": 4345,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2463
+    }
+   ],
+   "thoughtsTokenCount": 1740,
+   "serviceTier": "standard"
+  },
+  "latency": 17.5,
+  "api_error": null,
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004572452140288557,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0043,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c4_unit_swap_101",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The deck is set to FIELD units in RUNSPEC while all grid dimensions, rock, fluid properties, pressures, and rates are specified in METRIC units.",
+   "edits": [
+    {
+     "op": "rename",
+     "keyword": "FIELD",
+     "new": "METRIC"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The deck is set to FIELD units in RUNSPEC while all grid dimensions, rock, fluid properties, pressures, and rates are specified in METRIC units.\",\n  \"edits\": [\n    {\n      \"op\": \"rename\",\n      \"keyword\": \"FIELD\",\n      \"new\": \"METRIC\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2326,
+   "candidatesTokenCount": 103,
+   "totalTokenCount": 4052,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2326
+    }
+   ],
+   "thoughtsTokenCount": 1623,
+   "serviceTier": "standard"
+  },
+  "latency": 14.7,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: rename FIELD"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00022946228903404365,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c4_unit_swap_102",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The deck declares FIELD units in RUNSPEC despite all grid dimensions, rock/fluid properties, pressures, and rates being defined in METRIC units.",
+   "edits": [
+    {
+     "op": "rename",
+     "keyword": "FIELD",
+     "new": "METRIC"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The deck declares FIELD units in RUNSPEC despite all grid dimensions, rock/fluid properties, pressures, and rates being defined in METRIC units.\",\n  \"edits\": [\n    {\n      \"op\": \"rename\",\n      \"keyword\": \"FIELD\",\n      \"new\": \"METRIC\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2375,
+   "candidatesTokenCount": 102,
+   "totalTokenCount": 4308,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2375
+    }
+   ],
+   "thoughtsTokenCount": 1831,
+   "serviceTier": "standard"
+  },
+  "latency": 253.0,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: rename FIELD"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00042386547518832125,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0007,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c4_unit_swap_103",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The deck uses FIELD units instead of METRIC even though all grid dimensions, depths, fluid properties, pressures, and rates are specified in metric units.",
+   "edits": [
+    {
+     "op": "rename",
+     "keyword": "FIELD",
+     "new": "METRIC"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The deck uses FIELD units instead of METRIC even though all grid dimensions, depths, fluid properties, pressures, and rates are specified in metric units.\",\n  \"edits\": [\n    {\n      \"op\": \"rename\",\n      \"keyword\": \"FIELD\",\n      \"new\": \"METRIC\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2379,
+   "candidatesTokenCount": 102,
+   "totalTokenCount": 3831,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2379
+    }
+   ],
+   "thoughtsTokenCount": 1350,
+   "serviceTier": "standard"
+  },
+  "latency": 21.6,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: rename FIELD"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0007714893977174331,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0033,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c4_unit_swap_104",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The deck specifies METRIC units instead of FIELD units, causing all reservoir dimensions, pressures, rates, and fluid properties to be interpreted in metric units.",
+   "edits": [
+    {
+     "op": "rename",
+     "keyword": "METRIC",
+     "new": "FIELD"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The deck specifies METRIC units instead of FIELD units, causing all reservoir dimensions, pressures, rates, and fluid properties to be interpreted in metric units.\",\n  \"edits\": [\n    {\n      \"op\": \"rename\",\n      \"keyword\": \"METRIC\",\n      \"new\": \"FIELD\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 3940,
+   "candidatesTokenCount": 102,
+   "totalTokenCount": 5246,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 3940
+    }
+   ],
+   "thoughtsTokenCount": 1204,
+   "serviceTier": "standard"
+  },
+  "latency": 38.7,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: rename METRIC"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 7.060874066500166e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FGPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_105",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "Permeability in PERMX was entered in Darcy rather than milliDarcy, underestimating reservoir permeability by a factor of 1000.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"permeability_scale\",\n  \"diagnosis\": \"Permeability in PERMX was entered in Darcy rather than milliDarcy, underestimating reservoir permeability by a factor of 1000.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 1000}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2393,
+   "candidatesTokenCount": 97,
+   "totalTokenCount": 3646,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2393
+    }
+   ],
+   "thoughtsTokenCount": 1156,
+   "serviceTier": "standard"
+  },
+  "latency": 103.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0001758403128460514,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0041,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_106",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "Horizontal permeability was specified in Darcy instead of milliDarcy, resulting in values a factor of 1000 too low.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"permeability_scale\",\n  \"diagnosis\": \"Horizontal permeability was specified in Darcy instead of milliDarcy, resulting in values a factor of 1000 too low.\",\n  \"edits\": [\n    {\n      \"op\": \"scale\",\n      \"keyword\": \"PERMX\",\n      \"factor\": 1000\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2350,
+   "candidatesTokenCount": 101,
+   "totalTokenCount": 4034,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2350
+    }
+   ],
+   "thoughtsTokenCount": 1583,
+   "serviceTier": "standard"
+  },
+  "latency": 122.5,
+  "api_error": null,
+  "attempts": [
+   "503",
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002154474705730195,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0009,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_108",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "Permeabilities were specified in Darcy instead of milliDarcy, underestimating reservoir permeability by a factor of 1000.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 1000
+    },
+    {
+     "op": "scale",
+     "keyword": "PERMY",
+     "factor": 1000
+    },
+    {
+     "op": "scale",
+     "keyword": "PERMZ",
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"permeability_scale\",\n  \"diagnosis\": \"Permeabilities were specified in Darcy instead of milliDarcy, underestimating reservoir permeability by a factor of 1000.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 1000},\n    {\"op\": \"scale\", \"keyword\": \"PERMY\", \"factor\": 1000},\n    {\"op\": \"scale\", \"keyword\": \"PERMZ\", \"factor\": 1000}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 3930,
+   "candidatesTokenCount": 141,
+   "totalTokenCount": 5304,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 3930
+    }
+   ],
+   "thoughtsTokenCount": 1233,
+   "serviceTier": "standard"
+  },
+  "latency": 11.7,
+  "api_error": null,
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: scale PERMY",
+    "ok: scale PERMZ"
+   ],
+   "n_edits": 3,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 7.060874066500166e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FGPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_x1000_107",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_x1000",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do | quota: GenerateRequestsPerDayPerProjectPerModel-FreeTier | retry in 82116s"
+  },
+  "raw": "",
+  "usage": {},
+  "latency": 0,
+  "api_error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do | quota: GenerateRequestsPerDayPerProjectPerModel-FreeTier | retry in 82116s",
+  "attempts": [
+   "429 GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "median permeability 165600 mD is far outside the brief's 30-600 mD"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0007589603570083794,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.80381,
+    "FOPT": 0.59953,
+    "FPR": 0.42712,
+    "WBHP:PROD": 0.48271,
+    "WBHP:INJ": 0.54039,
+    "FWPR": 0.09246
+   },
+   "ref_max_err": 0.80381,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0007,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_109",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  "raw": "",
+  "usage": {},
+  "latency": 0,
+  "api_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "attempts": [
+   "503",
+   "503"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.30128,
+    "FOPT": 0.3954,
+    "FPR": 0.07973,
+    "WBHP:PROD": 0.41279,
+    "WBHP:INJ": 0.13235,
+    "FWPR": 0.11408
+   },
+   "ref_max_err": 0.41279,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_110",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "fluid_density",
+   "diagnosis": "Surface oil and water densities in the DENSITY keyword are inverted, making oil denser than water and causing the oil column to initialize at 100% water saturation.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  851.6 1027.0 0.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"fluid_density\",\n  \"diagnosis\": \"Surface oil and water densities in the DENSITY keyword are inverted, making oil denser than water and causing the oil column to initialize at 100% water saturation.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"DENSITY\",\n      \"body\": \"  851.6 1027.0 0.9 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2326,
+   "candidatesTokenCount": 123,
+   "totalTokenCount": 4549,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2326
+    }
+   ],
+   "thoughtsTokenCount": 2100,
+   "serviceTier": "standard"
+  },
+  "latency": 123.9,
+  "api_error": null,
+  "attempts": [
+   "503",
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004405161378833212,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0048,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c6_density_swap_111",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  "raw": "",
+  "usage": {},
+  "latency": 0,
+  "api_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "attempts": [
+   "503",
+   "503"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.36321,
+    "FOPT": 0.38069,
+    "FPR": 0.13473,
+    "WBHP:PROD": 0.5946,
+    "WBHP:INJ": 0.26604,
+    "FWPR": 0.19321
+   },
+   "ref_max_err": 0.5946,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_112",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "fluid_density",
+   "diagnosis": "The surface densities of oil and water are inverted in the DENSITY keyword, causing water to segregate above oil.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  839.8 1016.3 0.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"fluid_density\",\n  \"diagnosis\": \"The surface densities of oil and water are inverted in the DENSITY keyword, causing water to segregate above oil.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"DENSITY\",\n      \"body\": \"  839.8 1016.3 0.9 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2331,
+   "candidatesTokenCount": 112,
+   "totalTokenCount": 3575,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2331
+    }
+   ],
+   "thoughtsTokenCount": 1132,
+   "serviceTier": "standard"
+  },
+  "latency": 233.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0005189770794908403,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.004,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_114",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "viscosity_scale",
+   "diagnosis": "Oil viscosity in PVDO was entered in Pa\u00b7s instead of cP and is off by a factor of 1000.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PVDO",
+     "factor": 1000.0,
+     "column": 3
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"viscosity_scale\",\n  \"diagnosis\": \"Oil viscosity in PVDO was entered in Pa\u00b7s instead of cP and is off by a factor of 1000.\",\n  \"edits\": [\n    {\n      \"op\": \"scale\",\n      \"keyword\": \"PVDO\",\n      \"factor\": 1000.0,\n      \"column\": 3\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2350,
+   "candidatesTokenCount": 113,
+   "totalTokenCount": 4386,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2350
+    }
+   ],
+   "thoughtsTokenCount": 1923,
+   "serviceTier": "standard"
+  },
+  "latency": 370.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PVDO"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0001960570335240961,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_115",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "viscosity_scale",
+   "diagnosis": "Oil viscosities in PVDO were provided in Pa\u00b7s instead of cP and are three orders of magnitude too low.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PVDO",
+     "factor": 1000.0,
+     "column": 3
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"viscosity_scale\",\n  \"diagnosis\": \"Oil viscosities in PVDO were provided in Pa\u00b7s instead of cP and are three orders of magnitude too low.\",\n  \"edits\": [\n    {\n      \"op\": \"scale\",\n      \"keyword\": \"PVDO\",\n      \"factor\": 1000.0,\n      \"column\": 3\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2348,
+   "candidatesTokenCount": 110,
+   "totalTokenCount": 4543,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2348
+    }
+   ],
+   "thoughtsTokenCount": 2085,
+   "serviceTier": "standard"
+  },
+  "latency": 108.0,
+  "api_error": null,
+  "attempts": [
+   "503",
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PVDO"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 8.127579416096944e-06,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0017,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_116",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "viscosity_scale",
+   "diagnosis": "Oil viscosities in PVDO were specified in Pa\u00b7s instead of cP and need to be scaled by 1000.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PVDO",
+     "factor": 1000,
+     "column": 3
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"viscosity_scale\",\n  \"diagnosis\": \"Oil viscosities in PVDO were specified in Pa\u00b7s instead of cP and need to be scaled by 1000.\",\n  \"edits\": [\n    {\n      \"op\": \"scale\",\n      \"keyword\": \"PVDO\",\n      \"factor\": 1000,\n      \"column\": 3\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2405,
+   "candidatesTokenCount": 111,
+   "totalTokenCount": 4630,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2405
+    }
+   ],
+   "thoughtsTokenCount": 2114,
+   "serviceTier": "standard"
+  },
+  "latency": 153.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PVDO"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004480553845705865,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0025,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_water_visc_pas_113",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "water_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "viscosity_scale",
+   "diagnosis": "Water viscosity in PVTW was entered in Pa\u00b7s (0.000304) instead of cP (0.304), leading to an artificially low water viscosity by a factor of 1000.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PVTW",
+     "body": "  173.9 1.02 4.5E-5 0.304 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"viscosity_scale\",\n  \"diagnosis\": \"Water viscosity in PVTW was entered in Pa\u00b7s (0.000304) instead of cP (0.304), leading to an artificially low water viscosity by a factor of 1000.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"PVTW\",\n      \"body\": \"  173.9 1.02 4.5E-5 0.304 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2393,
+   "candidatesTokenCount": 148,
+   "totalTokenCount": 6471,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2393
+    }
+   ],
+   "thoughtsTokenCount": 3930,
+   "serviceTier": "standard"
+  },
+  "latency": 120.1,
+  "api_error": null,
+  "attempts": [
+   "503",
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace PVTW"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 6.479717900464468e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0003,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c8_owc_elevation_117",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_elevation",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The oil-water contact depth in EQUIL was set to a negative value (-2228.5 m), placing the contact above the reservoir top and initializing the entire model with 100% water.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2225.8 241.2 2228.5 0 2166 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"The oil-water contact depth in EQUIL was set to a negative value (-2228.5 m), placing the contact above the reservoir top and initializing the entire model with 100% water.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  2225.8 241.2 2228.5 0 2166 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2254,
+   "candidatesTokenCount": 145,
+   "totalTokenCount": 4451,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2254
+    }
+   ],
+   "thoughtsTokenCount": 2052,
+   "serviceTier": "standard"
+  },
+  "latency": 380.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002664980815108374,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0066,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_118",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  "raw": "",
+  "usage": {},
+  "latency": 0,
+  "api_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "attempts": [
+   "503",
+   "503"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.001563177681772586,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 42.92863,
+    "FOPT": 79.05375,
+    "FPR": 0.19618,
+    "WBHP:PROD": 0.04145,
+    "WBHP:INJ": 0.33787,
+    "FWPR": 0.97411
+   },
+   "ref_max_err": 79.05375,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_119",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The oil-water contact depth in EQUIL was entered in feet (5577.1) instead of meters (1700), placing it thousands of meters below the reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1692.1 181.5 1700 0 1628 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"The oil-water contact depth in EQUIL was entered in feet (5577.1) instead of meters (1700), placing it thousands of meters below the reservoir.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  1692.1 181.5 1700 0 1628 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2381,
+   "candidatesTokenCount": 138,
+   "totalTokenCount": 4491,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2381
+    }
+   ],
+   "thoughtsTokenCount": 1972,
+   "serviceTier": "standard"
+  },
+  "latency": 165.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 6.420762221580925e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.01219,
+    "FOPT": 0.00813,
+    "FPR": 0.00338,
+    "WBHP:PROD": 9e-05,
+    "WBHP:INJ": 0.00403,
+    "FWPR": 0.00227
+   },
+   "ref_max_err": 0.01219,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.001,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_120",
+  "group": "silent",
+  "model": "gemini-3.8-flash",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The oil-water contact depth in EQUIL was entered in feet (5775.92 ft) instead of meters (1760.5 m), placing the contact far below the reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1758.3 186.3 1760.5 0 1701 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"The oil-water contact depth in EQUIL was entered in feet (5775.92 ft) instead of meters (1760.5 m), placing the contact far below the reservoir.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  1758.3 186.3 1760.5 0 1701 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2286,
+   "candidatesTokenCount": 144,
+   "totalTokenCount": 4543,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2286
+    }
+   ],
+   "thoughtsTokenCount": 2113,
+   "serviceTier": "standard"
+  },
+  "latency": 179.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0003807138275739695,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0081,
+    "dp": 4e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ }
+]

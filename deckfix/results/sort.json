@@ -1,0 +1,1989 @@
+[
+ {
+  "base": "gen1",
+  "cls": 0,
+  "variant": "healthy",
+  "ref_elapsed": 0.47,
+  "ref_shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "ref_matbal": 0.00030231283350442195,
+  "ref_flags": [],
+  "ref_messages": []
+ },
+ {
+  "base": "gen1",
+  "cls": 1,
+  "variant": "section",
+  "description": "SWOF table placed in the GRID section instead of PROPS",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unrecoverable errors while loading input: The keyword 'SWOF' is located in the 'GRID' section where it is invalid"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: delete SWOF",
+    "ok: insert SWOF"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 1,
+  "variant": "slash",
+  "description": "DENSITY record is missing its terminating slash",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Record contains too many items in keyword DENSITY. Expected 3 items, found 6. In file CASE.DATA at line 109. Record is \"824.4 1038.4 0.9",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSITY In CASE.DATA line 109"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 1,
+  "variant": "typo",
+  "description": "DENSITY keyword misspelled as DENSTIY",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unknown keyword: DENSTIY Error: Unrecoverable errors while loading input:",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSTIY In CASE.DATA line 109"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename DENSTIY"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 2,
+  "variant": "array_count",
+  "description": "PERMX has 5 fewer values than the grid has cells",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: An error occurred while creating the reservoir properties Internal error: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 319 elements - expected : 324",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 319 elements - expected : 324",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 319 elements - expected : 324 Failed to create valid EclipseState object."
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 2,
+  "variant": "completion_outside",
+  "description": "producer completion placed one cell outside the grid in I",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "ref"
+  ],
+  "ref_max_err": 0.45241,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 3,
+  "variant": "neg_rock_compressibility",
+  "description": "rock compressibility entered with a negative sign",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency"
+  ],
+  "ref_max_err": 0.00912,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [
+   "negative rock compressibility"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale ROCK"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 3,
+  "variant": "inj_rate_x1000",
+  "description": "injection rate 1000x too high and the BHP limit effectively removed",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.33 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.10890000000000001 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.035937000000000004 days",
+   "Problem: Solver convergence failure - Numerical problem encountered ([./opm/simulators/flow/NonlinearSystemBlackOilReservoir_impl.hpp:197] Too large residual found!) Timestep chopped to 4.548276819712272 days"
+  ],
+  "caught_by": [
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 222.49448,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 3,
+  "variant": "bo_increasing",
+  "description": "oil formation volume factor increases with pressure (column reversed)",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Problem with keyword PVDO In CASE.DATA line 99. Non-monotonic values in keyword PVDO, at row: 1.",
+   "Error: Unrecoverable errors while loading input: Problem with keyword PVDO In CASE.DATA line 99."
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [
+   "oil formation volume factor increases with pressure"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVDO"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 4,
+  "variant": "unit_swap",
+  "description": "unit system declared FIELD but values are in METRIC units",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 0.83883,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0003,
+   "dp": 0.00709
+  },
+  "flags": [
+   "declared units FIELD but the brief's depths and pressures are METRIC",
+   "datum pressure is 0.25x hydrostatic for the declared units"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename FIELD"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 5,
+  "variant": "perm_div1000",
+  "description": "permeability off by a factor of 0.001: darcies typed where millidarcies are meant",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.90316,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "median permeability 0.18655 mD is far outside the brief's 80-400 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 5,
+  "variant": "perm_x1000",
+  "description": "permeability off by a factor of 1000: millidarcies scaled up 1000x (unit slip)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.56935,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0003,
+   "dp": 0.0
+  },
+  "flags": [
+   "median permeability 186550 mD is far outside the brief's 80-400 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 6,
+  "variant": "density_swap",
+  "description": "oil and water surface densities swapped, so oil is heavier than water",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.52767,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil density is not lower than water density"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 7,
+  "variant": "oil_visc_pas",
+  "description": "oil viscosity entered in Pa.s where cP is expected (1000x too low)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 14.85 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 9.9495 days"
+  ],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 2.95763,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil viscosity 0.0039547 cP is implausible"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVDO"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 7,
+  "variant": "water_visc_pas",
+  "description": "water viscosity entered in Pa.s where cP is expected (1000x too low)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.65586,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0009,
+   "dp": 0.0
+  },
+  "flags": [
+   "water viscosity 0.000541 cP is implausible"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVTW"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 8,
+  "variant": "owc_wrong_unit",
+  "description": "oil-water contact entered in feet in a METRIC deck",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 3.2311,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil-water contact outside the reservoir, but the brief puts it inside"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ },
+ {
+  "base": "gen1",
+  "cls": 8,
+  "variant": "owc_elevation",
+  "description": "oil-water contact entered as an elevation (negative) instead of a depth",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.5272,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil-water contact outside the reservoir, but the brief puts it inside"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 0,
+  "variant": "healthy",
+  "ref_elapsed": 0.52,
+  "ref_shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "ref_matbal": 0.0003067024333035988,
+  "ref_flags": [],
+  "ref_messages": []
+ },
+ {
+  "base": "gen2",
+  "cls": 1,
+  "variant": "section",
+  "description": "SWOF table placed in the GRID section instead of PROPS",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unrecoverable errors while loading input: The keyword 'SWOF' is located in the 'GRID' section where it is invalid"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: delete SWOF",
+    "ok: insert SWOF"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 1,
+  "variant": "slash",
+  "description": "DENSITY record is missing its terminating slash",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Record contains too many items in keyword DENSITY. Expected 3 items, found 6. In file CASE.DATA at line 142. Record is \"878.2 1046.0 0.9",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSITY In CASE.DATA line 142"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 1,
+  "variant": "typo",
+  "description": "DENSITY keyword misspelled as DENSTIY",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unknown keyword: DENSTIY Error: Unrecoverable errors while loading input:",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSTIY In CASE.DATA line 142"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename DENSTIY"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 2,
+  "variant": "array_count",
+  "description": "PERMX has 5 fewer values than the grid has cells",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: An error occurred while creating the reservoir properties Internal error: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 583 elements - expected : 588",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 583 elements - expected : 588",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 583 elements - expected : 588 Failed to create valid EclipseState object."
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 2,
+  "variant": "completion_outside",
+  "description": "producer completion placed one cell outside the grid in I",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "ref"
+  ],
+  "ref_max_err": 0.35962,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 3,
+  "variant": "neg_rock_compressibility",
+  "description": "rock compressibility entered with a negative sign",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency"
+  ],
+  "ref_max_err": 0.04046,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [
+   "negative rock compressibility"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale ROCK"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 3,
+  "variant": "inj_rate_x1000",
+  "description": "injection rate 1000x too high and the BHP limit effectively removed",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.33 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.10890000000000001 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.035937000000000004 days",
+   "Problem: Solver convergence failure - Numerical problem encountered ([./opm/simulators/flow/NonlinearSystemBlackOilReservoir_impl.hpp:197] Too large residual found!) Timestep chopped to 4.53491300753452 days"
+  ],
+  "caught_by": [
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 162.66473,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 3,
+  "variant": "bo_increasing",
+  "description": "oil formation volume factor increases with pressure (column reversed)",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Problem with keyword PVDO In CASE.DATA line 132. Non-monotonic values in keyword PVDO, at row: 1.",
+   "Error: Unrecoverable errors while loading input: Problem with keyword PVDO In CASE.DATA line 132."
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [
+   "oil formation volume factor increases with pressure"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVDO"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 4,
+  "variant": "unit_swap",
+  "description": "unit system declared FIELD but values are in METRIC units",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 0.93599,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "declared units FIELD but the brief's depths and pressures are METRIC",
+   "datum pressure is 0.24x hydrostatic for the declared units"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename FIELD"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 5,
+  "variant": "perm_div1000",
+  "description": "permeability off by a factor of 0.001: darcies typed where millidarcies are meant",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.97921,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "median permeability 0.3549 mD is far outside the brief's 30-1200 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 5,
+  "variant": "perm_x1000",
+  "description": "permeability off by a factor of 1000: millidarcies scaled up 1000x (unit slip)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.83512,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0001,
+   "dp": 0.0
+  },
+  "flags": [
+   "median permeability 354900 mD is far outside the brief's 30-1200 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 6,
+  "variant": "density_swap",
+  "description": "oil and water surface densities swapped, so oil is heavier than water",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.37346,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil density is not lower than water density"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 7,
+  "variant": "oil_visc_pas",
+  "description": "oil viscosity entered in Pa.s where cP is expected (1000x too low)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 11.6325 days"
+  ],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 3.89914,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0009,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil viscosity 0.0009294 cP is implausible"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVDO"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 7,
+  "variant": "water_visc_pas",
+  "description": "water viscosity entered in Pa.s where cP is expected (1000x too low)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.36764,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0008,
+   "dp": 0.0
+  },
+  "flags": [
+   "water viscosity 0.000569 cP is implausible"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVTW"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 8,
+  "variant": "owc_wrong_unit",
+  "description": "oil-water contact entered in feet in a METRIC deck",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 10.13405,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil-water contact outside the reservoir, but the brief puts it inside"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ },
+ {
+  "base": "gen2",
+  "cls": 8,
+  "variant": "owc_elevation",
+  "description": "oil-water contact entered as an elevation (negative) instead of a depth",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.37346,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil-water contact outside the reservoir, but the brief puts it inside"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 0,
+  "variant": "healthy",
+  "ref_elapsed": 0.55,
+  "ref_shutin": {
+   "ok": true,
+   "dsw": 0.0021,
+   "dp": 1e-05
+  },
+  "ref_matbal": 0.0002481601495773565,
+  "ref_flags": [],
+  "ref_messages": []
+ },
+ {
+  "base": "gen3",
+  "cls": 1,
+  "variant": "section",
+  "description": "SWOF table placed in the GRID section instead of PROPS",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unrecoverable errors while loading input: The keyword 'SWOF' is located in the 'GRID' section where it is invalid"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: delete SWOF",
+    "ok: insert SWOF"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 1,
+  "variant": "slash",
+  "description": "DENSITY record is missing its terminating slash",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Record contains too many items in keyword DENSITY. Expected 3 items, found 6. In file CASE.DATA at line 136. Record is \"857.3 1039.6 0.9",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSITY In CASE.DATA line 136"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 1,
+  "variant": "typo",
+  "description": "DENSITY keyword misspelled as DENSTIY",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unknown keyword: DENSTIY Error: Unrecoverable errors while loading input:",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSTIY In CASE.DATA line 136"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename DENSTIY"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 2,
+  "variant": "array_count",
+  "description": "PERMX has 5 fewer values than the grid has cells",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: An error occurred while creating the reservoir properties Internal error: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 535 elements - expected : 540",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 535 elements - expected : 540",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 34 got 535 elements - expected : 540 Failed to create valid EclipseState object."
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 2,
+  "variant": "completion_outside",
+  "description": "producer completion placed one cell outside the grid in I",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "ref"
+  ],
+  "ref_max_err": 0.46456,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0021,
+   "dp": 1e-05
+  },
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 3,
+  "variant": "neg_rock_compressibility",
+  "description": "rock compressibility entered with a negative sign",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency"
+  ],
+  "ref_max_err": 0.04986,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0021,
+   "dp": 1e-05
+  },
+  "flags": [
+   "negative rock compressibility"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale ROCK"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 3,
+  "variant": "inj_rate_x1000",
+  "description": "injection rate 1000x too high and the BHP limit effectively removed",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Numerical problem encountered ([./opm/simulators/flow/NonlinearSystemBlackOilReservoir_impl.hpp:197] Too large residual found!) Timestep chopped to 3.112957344056494 days"
+  ],
+  "caught_by": [
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 192.96825,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0021,
+   "dp": 1e-05
+  },
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 3,
+  "variant": "bo_increasing",
+  "description": "oil formation volume factor increases with pressure (column reversed)",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Problem with keyword PVDO In CASE.DATA line 126. Non-monotonic values in keyword PVDO, at row: 1.",
+   "Error: Unrecoverable errors while loading input: Problem with keyword PVDO In CASE.DATA line 126."
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [
+   "oil formation volume factor increases with pressure"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVDO"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 4,
+  "variant": "unit_swap",
+  "description": "unit system declared FIELD but values are in METRIC units",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 29.7 days"
+  ],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 0.61206,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "declared units FIELD but the brief's depths and pressures are METRIC",
+   "datum pressure is 0.24x hydrostatic for the declared units"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename FIELD"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 5,
+  "variant": "perm_div1000",
+  "description": "permeability off by a factor of 0.001: darcies typed where millidarcies are meant",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.93212,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 3e-05
+  },
+  "flags": [
+   "median permeability 0.2258 mD is far outside the brief's 80-600 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 5,
+  "variant": "perm_x1000",
+  "description": "permeability off by a factor of 1000: millidarcies scaled up 1000x (unit slip)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.71722,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0049,
+   "dp": 1e-05
+  },
+  "flags": [
+   "median permeability 225800 mD is far outside the brief's 80-600 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 6,
+  "variant": "density_swap",
+  "description": "oil and water surface densities swapped, so oil is heavier than water",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.49139,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil density is not lower than water density"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 7,
+  "variant": "oil_visc_pas",
+  "description": "oil viscosity entered in Pa.s where cP is expected (1000x too low)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 1.72223,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0066,
+   "dp": 2e-05
+  },
+  "flags": [
+   "oil viscosity 0.0011171 cP is implausible"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVDO"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 7,
+  "variant": "water_visc_pas",
+  "description": "water viscosity entered in Pa.s where cP is expected (1000x too low)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.48529,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0022,
+   "dp": 1e-05
+  },
+  "flags": [
+   "water viscosity 0.000313 cP is implausible"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVTW"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 8,
+  "variant": "owc_wrong_unit",
+  "description": "oil-water contact entered in feet in a METRIC deck",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "matbal",
+   "ref"
+  ],
+  "ref_max_err": 2.1597,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil-water contact outside the reservoir, but the brief puts it inside"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ },
+ {
+  "base": "gen3",
+  "cls": 8,
+  "variant": "owc_elevation",
+  "description": "oil-water contact entered as an elevation (negative) instead of a depth",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.49139,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil-water contact outside the reservoir, but the brief puts it inside"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 0,
+  "variant": "healthy",
+  "ref_elapsed": 0.91,
+  "ref_shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "ref_matbal": 7.060874066500166e-05,
+  "ref_flags": [],
+  "ref_messages": [
+   "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+  ]
+ },
+ {
+  "base": "spe1",
+  "cls": 1,
+  "variant": "section",
+  "description": "SWOF table placed in the GRID section instead of PROPS",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unrecoverable errors while loading input: The keyword 'SWOF' is located in the 'GRID' section where it is invalid"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: delete SWOF",
+    "ok: insert SWOF"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 1,
+  "variant": "slash",
+  "description": "DENSITY record is missing its terminating slash",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Record contains too many items in keyword DENSITY. Expected 3 items, found 34. In file CASE.DATA at line 118. Record is \"53.66 64.49 0.0533",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSITY In CASE.DATA line 118"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 1,
+  "variant": "typo",
+  "description": "DENSITY keyword misspelled as DENSTIY",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Unknown keyword: DENSTIY Error: Unrecoverable errors while loading input:",
+   "Error: Unrecoverable errors while loading input: Problem with keyword DENSTIY In CASE.DATA line 118"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename DENSTIY"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 2,
+  "variant": "array_count",
+  "description": "PERMX has 5 fewer values than the grid has cells",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: An error occurred while creating the reservoir properties Internal error: Fundamental error with keyword: PERMX at: CASE.DATA, line: 61 got 295 elements - expected : 300",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 61 got 295 elements - expected : 300",
+   "Error: Unrecoverable errors while loading input: Fundamental error with keyword: PERMX at: CASE.DATA, line: 61 got 295 elements - expected : 300 Failed to create valid EclipseState object."
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PERMX"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 2,
+  "variant": "completion_outside",
+  "description": "producer completion placed one cell outside the grid in I",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Problem with keyword COMPDAT In CASE.DATA line 236 Internal error: Input global index 300 above valid range (1, ..., 300).",
+   "Error: Unrecoverable errors while loading input: Problem with keyword COMPDAT In CASE.DATA line 236"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 3,
+  "variant": "neg_rock_compressibility",
+  "description": "rock compressibility entered with a negative sign",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency"
+  ],
+  "ref_max_err": 0.04013,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "negative rock compressibility"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale ROCK"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 3,
+  "variant": "inj_rate_x1000",
+  "description": "injection rate 1000x too high and the BHP limit effectively removed",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.33 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.10890000000000001 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.035937000000000004 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.011859210000000002 days"
+  ],
+  "caught_by": [
+   "ref"
+  ],
+  "ref_max_err": 1.41947,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 4,
+  "variant": "unit_swap",
+  "description": "unit system declared METRIC but values are in FIELD units",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.67736,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "declared units METRIC but the brief's depths and pressures are FIELD",
+   "datum pressure is 5.82x hydrostatic for the declared units"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: rename METRIC"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 5,
+  "variant": "perm_div1000",
+  "description": "permeability off by a factor of 0.001: darcies typed where millidarcies are meant",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 0.71353,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "median permeability 0.2 mD is far outside the brief's 50-500 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: scale PERMY",
+    "ok: scale PERMZ"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 5,
+  "variant": "perm_x1000",
+  "description": "permeability off by a factor of 1000: millidarcies scaled up 1000x (unit slip)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 10.23 days",
+   "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 9.9 days"
+  ],
+  "caught_by": [
+   "consistency",
+   "ref"
+  ],
+  "ref_max_err": 1.15048,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "median permeability 200000 mD is far outside the brief's 50-500 mD"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: scale PERMY",
+    "ok: scale PERMZ"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 6,
+  "variant": "density_swap",
+  "description": "oil and water surface densities swapped, so oil is heavier than water",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency"
+  ],
+  "ref_max_err": 0.00772,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "oil density is not lower than water density"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace DENSITY"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 7,
+  "variant": "water_visc_pas",
+  "description": "water viscosity entered in Pa.s where cP is expected (1000x too low)",
+  "stops": false,
+  "rc": 0,
+  "new_messages": [],
+  "caught_by": [
+   "consistency"
+  ],
+  "ref_max_err": 0.0,
+  "shutin": {
+   "ok": true,
+   "dsw": 0.0,
+   "dp": 0.0
+  },
+  "flags": [
+   "water viscosity 0.000318 cP is implausible"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace PVTW"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 8,
+  "variant": "owc_wrong_unit",
+  "description": "oil-water contact entered in metres in a FIELD deck",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Problem with keyword EQUIL In CASE.DATA line 152 Equilibration input error for region 1:",
+   "Error: Unrecoverable errors while loading input: Problem with keyword EQUIL In CASE.DATA line 152"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [
+   "oil-water contact inside or above the reservoir, but the brief puts it below"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ },
+ {
+  "base": "spe1",
+  "cls": 8,
+  "variant": "owc_elevation",
+  "description": "oil-water contact entered as an elevation (negative) instead of a depth",
+  "stops": true,
+  "rc": 1,
+  "new_messages": [
+   "Error: Problem with keyword EQUIL In CASE.DATA line 152 Equilibration input error for region 1:",
+   "Error: Unrecoverable errors while loading input: Problem with keyword EQUIL In CASE.DATA line 152"
+  ],
+  "caught_by": [
+   "runs"
+  ],
+  "ref_max_err": null,
+  "shutin": null,
+  "flags": [
+   "oil-water contact inside or above the reservoir, but the brief puts it below"
+  ],
+  "gt_valid": true,
+  "gt_detail": {
+   "rc": 0,
+   "ref_max_err": 0.0,
+   "gate_equilibrium": true,
+   "consistency_flags": [],
+   "edit_log": [
+    "ok: replace EQUIL"
+   ]
+  }
+ }
+]
