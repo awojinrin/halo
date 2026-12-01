@@ -1,0 +1,39 @@
+# Build notes
+
+Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's description; this file is not.
+
+## Status, Dec 1
+
+- `competition/submission.yaml`: `track: ft-nemotron`, `extra.model` set, `builds_on` lists the Day-0 pilot, the OPM/opm-tests SPE1 decks and OPM Flow. Acknowledgment recorded.
+- `deckfix/` holds the pilot: fault injectors, the OPM Flow grader, the 33 cases and the pilot's Gemini and Gemma results. It runs from its new home with `~/.venvs/halo/bin/python`. `pilot.py check` grades all 33 ground-truth fixes and all 33 pass. Three unfixed faulted decks fail, as they should.
+- `deckfix/src/llm.py` talks to any OpenAI-compatible endpoint. The full `eval` path was tested offline against a fake local server.
+- No base-Lightning request has been sent yet. No `OPENROUTER_API_KEY` or `NVIDIA_API_KEY` is set on this machine, in Windows or in WSL.
+
+## Where to query base Nemotron 3.5 Lightning
+
+Prices are from OpenRouter's public models API on Dec 1. The cost per 33-case run is an estimate: about 0.1M input tokens, and 0.5M output tokens with thinking on (Gemma 4 26B, also a thinking model, used 0.49M in the pilot). The worst case is every answer hitting the 32,768-token cap, about 1.1M output tokens.
+
+| Option | Weights | Price per M tokens, in / out | Per 33-case run |
+|---|---|---|---|
+| OpenRouter `nvidia/nemotron-3.5-lightning`, BF16 providers only (DeepInfra, CoreWeave) | BF16 | $0.06–0.07 / $0.16–0.20 | about $0.10, at most about $0.22 |
+| build.nvidia.com trial (`integrate.api.nvidia.com`) | NVFP4 | free, rate-limited, trial terms | $0 |
+| OpenRouter `:free` (served by NVIDIA) | NVFP4 | free, rate-limited | $0 |
+| vLLM on Modal, one H100 | BF16 | GPU time, plus a 60 GB download per cold start | about $1–2 |
+
+Recommendation: use OpenRouter pinned to BF16 (`pilot.py eval nemotron-3.5-lightning`) for the baseline. The trained model is the BF16 checkpoint, so the baseline should be BF16 too, and it costs cents. The free NVIDIA endpoint (`nemotron-3.5-lightning-nim`) serves NVFP4, so it suits smoke tests but not the reported baseline. Keep Modal for serving the trained model (`vllm-<served-name>`).
+
+To unblock, the participant creates a key on OpenRouter (the small OpenRouter credits cover it) and exports it. From Git Bash, pass it to WSL. One smoke request:
+
+```bash
+export OPENROUTER_API_KEY=...   # never commit it
+export WSLENV=OPENROUTER_API_KEY
+wsl -e bash -lc 'cd ".../halo-private/deckfix/src" && ~/.venvs/halo/bin/python -c "
+import pilot; r = pilot.eval_case(\"nemotron-3.5-lightning\", pilot.load_cases()[\"c4_unit_swap_101\"])
+print(r[\"api_error\"], r[\"valid\"], r[\"answer\"][\"diagnosis\"], r[\"usage\"])"'
+```
+
+The answer is cached in `results/raw/`, so the full `eval` reuses it instead of paying for it again.
+
+## Next step, Day 2
+
+Score base Lightning on all 33 cases as the baseline: `pilot.py eval nemotron-3.5-lightning`, then `summarize.py gemini-3.8-flash gemma-4-26b-a4b-it nemotron-3.5-lightning`. Commit `results/eval_nemotron-3.5-lightning.{json,md}`.
