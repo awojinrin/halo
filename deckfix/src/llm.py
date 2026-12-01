@@ -1,4 +1,4 @@
-"""Prompt construction and model calls (Gemini API; Gemma through the same API)."""
+"""Prompt construction and model calls: the Gemini API (Gemma too) and OpenAI-compatible endpoints."""
 from __future__ import annotations
 
 import json
@@ -7,6 +7,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -77,13 +78,90 @@ Return only a JSON object:
 """
 
 
-def _post(model: str, body: dict, timeout: int = 600) -> dict:
-    key = os.environ["GEMINI_API_KEY"]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+MAX_OUTPUT_TOKENS = 32768
+
+
+@dataclass(frozen=True)
+class Endpoint:
+    """An OpenAI-compatible chat-completions endpoint."""
+    base_url: str
+    model: str
+    key_env: str            # env var holding the key; the key is never stored or logged
+    extra: dict = field(default_factory=dict)  # provider-specific request fields
+    key_required: bool = True
+
+
+# Base Nemotron 3.5 Lightning in thinking mode, sampled as NVIDIA's model card recommends.
+LIGHTNING_SAMPLING = {"temperature": 1.0, "top_p": 0.95}
+ENDPOINTS = {
+    # OpenRouter, pinned to BF16 providers so the baseline matches the BF16 checkpoint that gets trained
+    "nemotron-3.5-lightning": Endpoint(
+        "https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning", "OPENROUTER_API_KEY",
+        {**LIGHTNING_SAMPLING, "reasoning": {"enabled": True}, "provider": {"quantizations": ["bf16"]}}),
+    # NVIDIA's free trial endpoint (build.nvidia.com); serves the NVFP4 checkpoint
+    "nemotron-3.5-lightning-nim": Endpoint(
+        "https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-lightning-30b-a3b", "NVIDIA_API_KEY",
+        {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}}),
+}
+VLLM_PREFIX = "vllm-"  # vllm-<served-model-name>: a vLLM server at VLLM_BASE_URL (Modal, or a local trained model)
+
+
+def find_endpoint(model: str) -> Endpoint | None:
+    """The OpenAI-compatible endpoint for a model name, or None for a Gemini API model."""
+    if model in ENDPOINTS:
+        return ENDPOINTS[model]
+    if model.startswith(VLLM_PREFIX):
+        return Endpoint(os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1"), model[len(VLLM_PREFIX):],
+                        "VLLM_API_KEY", {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}},
+                        key_required=False)
+    return None
+
+
+def _post(url: str, body: dict, headers: dict, timeout: int = 600) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                                 headers={"Content-Type": "application/json", **headers})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
+
+
+def _gemini_request(model: str, prompt: str) -> tuple[str, dict, dict]:
+    gemma = model.startswith("gemma")
+    body: dict = {"contents": [{"role": "user", "parts": [{"text": (SYSTEM + "\n\n" + prompt) if gemma else prompt}]}],
+                  "generationConfig": {"maxOutputTokens": MAX_OUTPUT_TOKENS}}
+    if not gemma:
+        body["systemInstruction"] = {"parts": [{"text": SYSTEM}]}
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    return url, body, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}
+
+
+def _gemini_answer(resp: dict) -> tuple[str, dict]:
+    text = "".join(p.get("text", "") for c in resp.get("candidates", [])[:1]
+                   for p in c.get("content", {}).get("parts", []) if not p.get("thought"))
+    return text, resp.get("usageMetadata", {})
+
+
+def _openai_request(ep: Endpoint, prompt: str) -> tuple[str, dict, dict]:
+    key = os.environ.get(ep.key_env)
+    if ep.key_required and not key:
+        raise SystemExit(f"{ep.key_env} is not set: export it before asking {ep.model} at {ep.base_url}.")
+    body = {"model": ep.model, "max_tokens": MAX_OUTPUT_TOKENS, **ep.extra,
+            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
+    return ep.base_url.rstrip("/") + "/chat/completions", body, ({"Authorization": f"Bearer {key}"} if key else {})
+
+
+THINK_RE = re.compile(r"<think>.*?</think>", re.S)
+
+
+def _openai_answer(resp: dict) -> tuple[str, dict]:
+    """The answer text and its usage, in the Gemini usage keys the reports read (raw usage kept under "openai")."""
+    msg = (resp.get("choices") or [{}])[0].get("message") or {}
+    text = THINK_RE.sub("", msg.get("content") or "")
+    u = resp.get("usage") or {}
+    thoughts = (u.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
+    usage = dict(promptTokenCount=u.get("prompt_tokens", 0), thoughtsTokenCount=thoughts,
+                 candidatesTokenCount=u.get("completion_tokens", 0) - thoughts, openai=u)
+    return text, usage
 
 
 DAILY_CAP = "PerDay"  # marker in quota errors for a cap that only lifts at the daily reset
@@ -95,23 +173,17 @@ def call(model: str, prompt: str, retries: int = 1) -> dict:
     Every attempt is listed in the result's "attempts", because on a free tier failed attempts
     can count against the daily cap too.
     """
-    gemma = model.startswith("gemma")
-    body: dict = {"contents": [{"role": "user", "parts": [{"text": (SYSTEM + "\n\n" + prompt) if gemma else prompt}]}],
-                  "generationConfig": {"maxOutputTokens": 32768}}
-    if not gemma:
-        body["systemInstruction"] = {"parts": [{"text": SYSTEM}]}
-        body["generationConfig"]["responseMimeType"] = "application/json"
+    ep = find_endpoint(model)
+    url, body, headers = _openai_request(ep, prompt) if ep else _gemini_request(model, prompt)
+    answer = _openai_answer if ep else _gemini_answer
     attempts: list[str] = []
     error = "no attempt made"
     for attempt in range(retries + 1):
         t0 = time.time()
         try:
-            resp = _post(model, body)
-            text = "".join(p.get("text", "") for c in resp.get("candidates", [])[:1]
-                           for p in c.get("content", {}).get("parts", []) if not p.get("thought"))
+            text, usage = answer(_post(url, body, headers))
             attempts.append("200")
-            return dict(text=text, usage=resp.get("usageMetadata", {}), latency=round(time.time() - t0, 1),
-                        error=None, attempts=attempts)
+            return dict(text=text, usage=usage, latency=round(time.time() - t0, 1), error=None, attempts=attempts)
         except urllib.error.HTTPError as ex:
             raw = ex.read().decode(errors="replace")
             # keep which quota ran out and when to retry, not just the generic first line
