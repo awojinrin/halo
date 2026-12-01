@@ -5,12 +5,12 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
+- Track: ft-nemotron
+- Model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
 - Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
+- Team lead: @awojinrin
 - Branch of the public fork that holds the final code: <!-- for example work -->
 
 ## What changed and why
@@ -32,7 +32,9 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- The Day-0 pilot by @awojinrin (pre-competition), ported into `deckfix/`: fault injectors, the OPM Flow grader and the 33-case eval.
+- SPE1 decks from [OPM/opm-tests](https://github.com/OPM/opm-tests), commit 3856fb8deab9.
+- [OPM Flow](https://opm-project.org) 2026.10 and the `opm` Python package.
 
 ## Limits
 
@@ -42,4 +44,4 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @awojinrin, 2026-12-01
