@@ -44,6 +44,7 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 1 | Modal | Lightning on vLLM, 4 start attempts and the 33-case run with a 16k budget, one H100 | $3.12 metered, paid by Modal credits ($0.00 billed) |
 | Dec 1 | Gemini API, free tier | Flash re-runs: 14 requests, 1 case answered | $0 |
 | Dec 1 | OpenRouter | Flash, 3 cases the free tier refused | $0.0335 |
+| Dec 1 | Local (WSL, OPM Flow) | Day 2 dataset builds, self-checks and the shortcut audit | $0 |
 | | | OpenRouter total (key usage) | $0.0572 |
 
 ## Where to query base Nemotron 3.5 Lightning
@@ -84,7 +85,7 @@ Base Lightning was scored on all 33 cases in both bounded modes. The table is in
 | Healthy decks: false alarms | 5/5 | 4/5 |
 | Unparseable answers | 2 | 1 |
 | Output tokens | 40k | 529k |
-| Cost | about $0.005 | 31 H100-minutes (18:48�19:19 CST) |
+| Cost | about $0.005 | 31 H100-minutes (18:48 to 19:19 CST) |
 
 Base Lightning calls almost every deck faulty, and most of its edits go to the wells (`WELSPECS`, `COMPDAT`, `WCONINJE`) whatever the fault. In thinking mode every answer finished inside the budget. These numbers come from one sample per case at temperature 1.0, so small differences between the two modes are within noise.
 
@@ -94,6 +95,49 @@ The pilot left 4 Gemini cases unanswered. A free-tier `resume` answered `c5_perm
 
 OpenRouter credits come from a $15 promo grant for the competition. `/api/v1/credits` reports only purchased credits, so it shows `total_credits: 0` with the grant active.
 
+## Dataset and shortcut audit, Dec 1
+
+Task 1 of the Day 2 orders (base Lightning on the 33 pilot cases through OpenRouter BF16) was already done on Dec 1, so it was not run again: a second run would pay twice for the same answers. Every OpenAI-compatible answer now records its serving provider, so later runs show it.
+
+`deckfix/src/dataset.py` builds four splits from generated decks, one case per base-deck seed. Every kept case passed the OPM Flow self-check: the ground-truth fix passes the grader, the unfixed deck fails it, and in a two-fault deck each fix alone fails.
+
+| Split | Seeds | Cases | Healthy | Audit / repair mode | Dropped by the self-check |
+|---|---|---|---|---|---|
+| train | 10000–15020 | 3,998 | 800 | 3,221 / 777 | 274 |
+| val | 20000–20508 | 398 | 80 | 320 / 78 | 28 |
+| test | 30000–30162 | 120 | 24 | 97 / 23 | 5 |
+| hard | 40000–40054 | 40 | 8 | 40 / 0 | 3 |
+
+- Every drop in train, val and test is a convergence case whose unfixed deck passes the grader, nearly always the negative-rock-compressibility variant, which barely changes the run. Class 3 gets 1.6 seeds per kept case, so no group falls short.
+- The hard tier's 3 drops are contacts that would move out of the reservoir.
+- Classes 2 and 7 appear only in test.
+- The hard tier has 8 two-fault decks, 8 single-keyword unit slips, 8 contacts one layer off the logged one, 8 water relative-permeability endpoints that contradict the core analysis, and 8 healthy decks.
+
+Test and hard are frozen. Their manifests in `deckfix/splits/` hold each case's seed and sha256, with split hashes `f61c3306…` (test) and `472fcbe2…` (hard). A later `build` of either is refused. Rebuilding both from the code in memory reproduced all 160 case hashes. The case files are committed in `deckfix/data/` (5.5 MB, largest file 94 KB). Train (146 MB) and val stay outside git.
+
+### Shortcut audit (`deckfix/src/audit.py`, results in `deckfix/splits/audit.json`)
+
+- **Lookup baseline.** For each class, apply the most common full train fix with its values, given the true class: an upper bound for any class guesser. Graded with OPM Flow.
+  - First build: on val, `unit_system` scored 53/53. Every generated deck was METRIC, so the fix was always the same rename (`FIELD` back to `METRIC`), and a model could learn "the FIELD keyword is the fault" without reading the brief.
+  - Fix: `gen.generate` takes `units`, and the dataset draws FIELD or METRIC per seed, about half each. A FIELD deck is the same reservoir in feet, psia, lb/ft3 and stb/day, and its brief is in the same units. A healthy FIELD deck is common now, and a unit swap can go either way. The hard tier's unit slips go the other way in a FIELD deck (bar typed into a FIELD deck, and so on). Their variant names lost the unit (`equil_pressure_unit`, `density_unit`, `tops_unit`, `inj_rate_unit`).
+  - METRIC output is byte-identical to before, so the pilot's 33 cases are unchanged and `pilot.py check` still passes 33/33.
+  - After the rebuild, on val (398 cases): 78/318 faulty cases are valid, and every healthy deck is valid by construction (no edits).
+    - `unit_system` 25/53 (a coin flip between the two keywords);
+    - `permeability_scale` 26/53 (scale by 1000 or by 1/1000, which the brief's permeability range settles);
+    - `deck_structure` 20/53 (the misspelt-keyword fix, which is syntax);
+    - `fluid_density` 4/53;
+    - `convergence` 3/53;
+    - `contact_depth` 0/53.
+  - On hard: 0/32 faulty cases valid.
+- **Value diversity.** No `replace` fix repeats its values: the most common body covers at most a few percent of a class. The constant fixes are a keyword rename (unit, typo), the SWOF move to PROPS, and scales by an inverse factor, where the one right answer is syntax, units or a factor of 1000.
+- **Overlap.**
+  - Every case in every split has its own base deck and its own parameter set.
+  - Between splits, the overlap is 0 in base decks, parameter sets and normalized deck texts.
+  - Each eval deck's nearest train deck by 5-word-shingle Jaccard has median 0.08 and max 0.13. Train decks' own nearest train neighbours have median 0.08 and max 0.14. So no eval deck sits closer to train than train decks sit to each other.
+- **Brief facts.** Each silent variant's deciding fact is in the brief and varies from case to case. These include the oil API gravity (487 distinct across 601 density swaps), the logged contact (325 of 325 wrong-unit contacts), the core-analysis water endpoint (8 of 8), and depths and pressures in the deck's units. Viscosity faults are settled by units (1000 times below any oil or brine).
+- **Still open.** All generated decks share one template family. The 33 pilot cases, 3 of them on SPE1 (three-phase, FIELD), are the out-of-generator check.
+
 ## Next step
 
-Build the SFT data. The training set must not overlap these 33 eval cases: generate it with new seeds and base decks, and check for near duplicates. Choose the thinking mode the trained model is evaluated in, and evaluate the base the same way. The 16k-budget Modal run is the comparable baseline for a thinking model, and thinking off for a non-thinking one.
+- **Dec 3:** run base Lightning, Gemini Flash (free tier first) and up to two open peers once each on test and hard. The peers are Qwen3.6-35B-A3B and GPT-OSS, after checking their OpenRouter listing and price. Run one frontier model on hard only, with the participant's OpenAI key. Follow the spend rules above.
+- Then SFT on `train` with the `target` field, choosing the thinking mode the trained model is evaluated in.
