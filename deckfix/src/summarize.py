@@ -86,7 +86,7 @@ def compare_splits(models: list[str], splits: list[str]) -> str:
         line("Class right (faulty)", lambda a, rs: f"{sum(r['class_correct'] for r in faulty(a))}/{len(faulty(a))}")
         line("Unparseable / cut by the cap", lambda a, rs: f"{sum(bool(r['answer'].get('parse_error')) for r in a)} / "
              f"{sum(r['usage'].get('finish_reason') == 'length' for r in a)}")
-        line("Output tokens", lambda a, rs: f"{sum(r['usage'].get('candidatesTokenCount', 0) + r['usage'].get('thoughtsTokenCount', 0) for r in a)/1e6:.2f}M")
+        line("Output tokens", lambda a, rs: f"{sum(r['usage'].get('candidatesTokenCount', 0) + r['usage'].get('thoughtsTokenCount', 0) for r in a):,}")
         line("API cost", lambda a, rs: (f"${sum(r['cost_usd'] for r in rs if r.get('cost_usd') is not None):.3f}"
                                          if any(r.get("cost_usd") is not None for r in rs) else "not metered"))
         out.append("")

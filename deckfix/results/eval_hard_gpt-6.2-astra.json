@@ -1,0 +1,3845 @@
+[
+ {
+  "id": "hard_40000_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The producer completion ends at 6286.13 ft, above the logged 6287.1-ft oil-water contact, and the fluid properties, relative-permeability endpoints, well controls and schedule match the brief.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The producer completion ends at 6286.13 ft, above the logged 6287.1-ft oil-water contact, and the fluid properties, relative-permeability endpoints, well controls and schedule match the brief.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 2180,
+   "thoughtsTokenCount": 30,
+   "candidatesTokenCount": 83,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2180,
+    "completion_tokens": 113,
+    "total_tokens": 2293,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2177,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 30,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006499118264061968,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0004,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02196
+ },
+ {
+  "id": "hard_40001_two_fault_perm_x1000_owc_elevation",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "permeability_scale",
+   "contact_depth"
+  ],
+  "variant": "perm_x1000+owc_elevation",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "permeability_scale",
+    "contact_depth"
+   ],
+   "diagnosis": "PERMX is 1000 times too high, and the negative EQUIL contact depth places the entire reservoir below the oil-water contact, explaining the water-only production.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    },
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  5182.7 2380.1 5190.6 0 4990.2 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"permeability_scale\", \"contact_depth\"],\n  \"diagnosis\": \"PERMX is 1000 times too high, and the negative EQUIL contact depth places the entire reservoir below the oil-water contact, explaining the water-only production.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 0.001},\n    {\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  5182.7 2380.1 5190.6 0 4990.2 0 /\"}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2104,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 144,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2104,
+    "completion_tokens": 144,
+    "total_tokens": 2248,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2101,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002505088356099581,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022592
+ },
+ {
+  "id": "hard_40002_unit_slip_equil_pressure_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "equil_pressure_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The EQUIL datum pressure is entered in psi (2726.71), but METRIC interprets it as bar, initializing the reservoir far above the intended 188 bar.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1842.3 188.0 1853.0 0 1776 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The EQUIL datum pressure is entered in psi (2726.71), but METRIC interprets it as bar, initializing the reservoir far above the intended 188 bar.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  1842.3 188.0 1853.0 0 1776 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2079,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 121,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2079,
+    "completion_tokens": 121,
+    "total_tokens": 2200,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2076,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00024398162073874358,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0021,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021472
+ },
+ {
+  "id": "hard_40003_owc_layer_owc_layer_up",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_up",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL places the oil-water contact at 1890.6 m instead of the logged 1898.4 m, leaving part of the producer completion below the contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1893.0 206.0 1898.4 0 1831 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL places the oil-water contact at 1890.6 m instead of the logged 1898.4 m, leaving part of the producer completion below the contact.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  1893.0 206.0 1898.4 0 1831 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2075,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 122,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2075,
+    "completion_tokens": 122,
+    "total_tokens": 2197,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2072,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 8.236052293502939e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0029,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02148
+ },
+ {
+  "id": "hard_40004_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation (Sw = 0.77), SWOF gives a water relative permeability of 0.205 instead of the core-measured 0.41, indicating that the water relative permeability column is scaled down by half.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "factor": 2,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation (Sw = 0.77), SWOF gives a water relative permeability of 0.205 instead of the core-measured 0.41, indicating that the water relative permeability column is scaled down by half.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"factor\": 2, \"column\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2045,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 112,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2045,
+    "completion_tokens": 112,
+    "total_tokens": 2157,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2042,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002074068390245389,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0045,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02084
+ },
+ {
+  "id": "hard_40005_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The contact is at 6376.0 ft, the producer is completed entirely above it, and the high early water cut is consistent with mobile water in the capillary transition zone.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The contact is at 6376.0 ft, the producer is completed entirely above it, and the high early water cut is consistent with mobile water in the capillary transition zone.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 2179,
+   "thoughtsTokenCount": 26,
+   "candidatesTokenCount": 76,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2179,
+    "completion_tokens": 102,
+    "total_tokens": 2281,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2176,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 26,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 5.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00035815951391498005,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0013,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021512
+ },
+ {
+  "id": "hard_40006_two_fault_perm_div1000_oil_visc_pas",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "permeability_scale",
+   "viscosity_scale"
+  ],
+  "variant": "perm_div1000+oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "permeability_scale",
+    "viscosity_scale"
+   ],
+   "diagnosis": "Both PERMX and the PVDO oil-viscosity column are 1000 times too small in FIELD units: the intended horizontal permeability is 30.3\u2013600 mD and the oil viscosity is about 1 cP.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 1000
+    },
+    {
+     "op": "scale",
+     "keyword": "PVDO",
+     "factor": 1000,
+     "column": 3
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"permeability_scale\", \"viscosity_scale\"],\n  \"diagnosis\": \"Both PERMX and the PVDO oil-viscosity column are 1000 times too small in FIELD units: the intended horizontal permeability is 30.3\u2013600 mD and the oil viscosity is about 1 cP.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 1000},\n    {\"op\": \"scale\", \"keyword\": \"PVDO\", \"factor\": 1000, \"column\": 3}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2130,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 140,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2130,
+    "completion_tokens": 140,
+    "total_tokens": 2270,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2127,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 7.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: scale PVDO"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00012849259401750504,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0035,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02264
+ },
+ {
+  "id": "hard_40007_unit_slip_inj_rate_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "inj_rate_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The injector target of 3605.32 is the barrel-per-day equivalent of 573.2 m\u00b3/day, but the METRIC deck reads it as m\u00b3/day, causing overinjection and excessive reservoir pressure.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "  'INJ' 'WATER' 'OPEN' 'RATE' 573.2 1* 359.5 /\n/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The injector target of 3605.32 is the barrel-per-day equivalent of 573.2 m\u00b3/day, but the METRIC deck reads it as m\u00b3/day, causing overinjection and excessive reservoir pressure.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WCONINJE\",\n      \"body\": \"  'INJ' 'WATER' 'OPEN' 'RATE' 573.2 1* 359.5 /\\n/\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2054,
+   "thoughtsTokenCount": 15,
+   "candidatesTokenCount": 143,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2054,
+    "completion_tokens": 158,
+    "total_tokens": 2212,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2051,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 15,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0003850053601931401,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0109,
+    "dp": 3e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022752
+ },
+ {
+  "id": "hard_40008_owc_layer_owc_layer_up",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_up",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL places the oil-water contact at 2429.1 m, within the producer\u2019s third completed layer, instead of at the logged depth of 2436.0 m below all producer completions.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2429.3 249.8 2436.0 0 2363 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL places the oil-water contact at 2429.1 m, within the producer\u2019s third completed layer, instead of at the logged depth of 2436.0 m below all producer completions.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  2429.3 249.8 2436.0 0 2363 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2093,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 129,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2093,
+    "completion_tokens": 129,
+    "total_tokens": 2222,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2090,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006035123875740616,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0048,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021904
+ },
+ {
+  "id": "hard_40009_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation (Sw = 0.85), SWOF gives a water relative permeability of 0.25 instead of the measured 0.50.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "factor": 2,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation (Sw = 0.85), SWOF gives a water relative permeability of 0.25 instead of the measured 0.50.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"factor\": 2, \"column\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2082,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 97,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2082,
+    "completion_tokens": 97,
+    "total_tokens": 2179,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2079,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004570043773733866,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0081,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.020536
+ },
+ {
+  "id": "hard_40010_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The contact is at the logged 7754.9 ft, the producer is completed entirely above it, and the high initial water cut is consistent with mobile water in the modeled capillary transition zone.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The contact is at the logged 7754.9 ft, the producer is completed entirely above it, and the high initial water cut is consistent with mobile water in the modeled capillary transition zone.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 2154,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 73,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2154,
+    "completion_tokens": 73,
+    "total_tokens": 2227,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2151,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 9.814721168723163e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0012,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.020152
+ },
+ {
+  "id": "hard_40011_two_fault_density_swap_owc_elevation",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "fluid_density",
+   "contact_depth"
+  ],
+  "variant": "density_swap+owc_elevation",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "fluid_density",
+    "contact_depth"
+   ],
+   "diagnosis": "DENSITY reverses the oil and brine surface densities, and EQUIL places the oil-water contact at \u22122090.1 m instead of the logged depth of +2090.1 m.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  878.6 1047.2 0.9 /"
+    },
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2086.4 222.5 2090.1 0 2024 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"fluid_density\", \"contact_depth\"],\n  \"diagnosis\": \"DENSITY reverses the oil and brine surface densities, and EQUIL places the oil-water contact at \u22122090.1 m instead of the logged depth of +2090.1 m.\",\n  \"edits\": [\n    {\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  878.6 1047.2 0.9 /\"},\n    {\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2086.4 222.5 2090.1 0 2024 0 /\"}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2080,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 160,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2080,
+    "completion_tokens": 160,
+    "total_tokens": 2240,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2077,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY",
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00029315213238399437,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02304
+ },
+ {
+  "id": "hard_40012_unit_slip_inj_rate_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "inj_rate_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The producer liquid-rate target is about 6.29 times the injector rate, causing reservoir pressure to fall until the producer reaches its BHP limit.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONPROD",
+     "body": "  'PROD' 'OPEN' 'LRAT' 3* 1637.9 1* 1198.0 /\n/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The producer liquid-rate target is about 6.29 times the injector rate, causing reservoir pressure to fall until the producer reaches its BHP limit.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WCONPROD\",\n      \"body\": \"  'PROD' 'OPEN' 'LRAT' 3* 1637.9 1* 1198.0 /\\n/\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2167,
+   "thoughtsTokenCount": 42,
+   "candidatesTokenCount": 130,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2167,
+    "completion_tokens": 172,
+    "total_tokens": 2339,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2164,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 42,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONPROD"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00012932497830072764,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.31029,
+    "FOPT": 0.32147,
+    "FPR": 0.25539,
+    "WBHP:PROD": 0.45968,
+    "WBHP:INJ": 0.41848,
+    "FWPR": 0.49585
+   },
+   "ref_max_err": 0.49585,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0068,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.024216
+ },
+ {
+  "id": "hard_40013_owc_layer_owc_layer_down",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_down",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL places the oil-water contact at 7504.6 ft TVD, 22.3 ft deeper than the logged contact of 7482.3 ft TVD.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  7466.5 3562.1 7482.3 0 7260.5 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL places the oil-water contact at 7504.6 ft TVD, 22.3 ft deeper than the logged contact of 7482.3 ft TVD.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  7466.5 3562.1 7482.3 0 7260.5 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2165,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 127,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2165,
+    "completion_tokens": 127,
+    "total_tokens": 2292,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2162,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004938224060209131,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.0224
+ },
+ {
+  "id": "hard_40014_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation (Sw = 0.80), SWOF gives a water relative permeability of 0.15 instead of the measured 0.30.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "factor": 2,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation (Sw = 0.80), SWOF gives a water relative permeability of 0.15 instead of the measured 0.30.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"factor\": 2, \"column\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2175,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 97,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2175,
+    "completion_tokens": 97,
+    "total_tokens": 2272,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2172,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 2.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004586279756859516,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0038,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02128
+ },
+ {
+  "id": "hard_40015_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck matches the brief: the contact is at 1546.4 m, the producer is completed above it, and the specified capillary transition can yield a high initial water cut without a deck fault.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\":\"healthy\",\"fault_class\":\"healthy\",\"diagnosis\":\"The deck matches the brief: the contact is at 1546.4 m, the producer is completed above it, and the specified capillary transition can yield a high initial water cut without a deck fault.\",\"edits\":[]}",
+  "usage": {
+   "promptTokenCount": 2070,
+   "thoughtsTokenCount": 24,
+   "candidatesTokenCount": 69,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2070,
+    "completion_tokens": 93,
+    "total_tokens": 2163,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2067,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 24,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 5.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 4.934778193944095e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02028
+ },
+ {
+  "id": "hard_40016_two_fault_density_swap_perm_x1000",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "fluid_density",
+   "permeability_scale"
+  ],
+  "variant": "density_swap+perm_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "permeability_scale",
+    "fluid_density"
+   ],
+   "diagnosis": "PERMX is 1000 times too large, and the oil and brine surface densities are swapped, reversing the intended reservoir density ordering.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    },
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  844.6 1023.3 0.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"permeability_scale\", \"fluid_density\"],\n  \"diagnosis\": \"PERMX is 1000 times too large, and the oil and brine surface densities are swapped, reversing the intended reservoir density ordering.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 0.001},\n    {\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  844.6 1023.3 0.9 /\"}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2021,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 128,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2021,
+    "completion_tokens": 128,
+    "total_tokens": 2149,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2018,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002790847116799847,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0054,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021288
+ },
+ {
+  "id": "hard_40017_unit_slip_density_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "density_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "fluid_density",
+   "diagnosis": "The METRIC deck lists surface densities in lb/ft\u00b3 instead of kg/m\u00b3, understating the oil\u2013water density contrast and leaving the producer's layers water-dominated despite the correct contact depth.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "DENSITY",
+     "factor": 16.018463
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"fluid_density\",\n  \"diagnosis\": \"The METRIC deck lists surface densities in lb/ft\u00b3 instead of kg/m\u00b3, understating the oil\u2013water density contrast and leaving the producer's layers water-dominated despite the correct contact depth.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"DENSITY\", \"factor\": 16.018463}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2015,
+   "thoughtsTokenCount": 21,
+   "candidatesTokenCount": 108,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2015,
+    "completion_tokens": 129,
+    "total_tokens": 2144,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2012,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 21,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0003236702275968103,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0022,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02128
+ },
+ {
+  "id": "hard_40019_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation 0.25 (Sw = 0.75), SWOF gives a water relative permeability of 0.175 instead of the measured 0.35.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "column": 2,
+     "factor": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation 0.25 (Sw = 0.75), SWOF gives a water relative permeability of 0.175 instead of the measured 0.35.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"column\": 2, \"factor\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2118,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 101,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2118,
+    "completion_tokens": 101,
+    "total_tokens": 2219,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2115,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00013105212761669962,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0046,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.020984
+ },
+ {
+  "id": "hard_40020_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The 7,813.0-ft contact lies in layer 4 below the producer\u2019s completions, the SWOF endpoints match the core data, and the producer reaching its BHP limit does not indicate a deck fault.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The 7,813.0-ft contact lies in layer 4 below the producer\u2019s completions, the SWOF endpoints match the core data, and the producer reaching its BHP limit does not indicate a deck fault.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 2143,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 78,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2143,
+    "completion_tokens": 78,
+    "total_tokens": 2221,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2140,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 2.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00042963919492582434,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0004,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.020264
+ },
+ {
+  "id": "hard_40021_two_fault_perm_x1000_water_visc_pas",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "permeability_scale",
+   "viscosity_scale"
+  ],
+  "variant": "perm_x1000+water_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "permeability_scale",
+    "viscosity_scale"
+   ],
+   "diagnosis": "PERMX is 1,000 times too large before it is copied to PERMY and PERMZ, and the PVTW brine viscosity is 0.00052 cP instead of 0.52 cP, giving water excessive mobility.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    },
+    {
+     "op": "scale",
+     "keyword": "PVTW",
+     "column": 4,
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"permeability_scale\", \"viscosity_scale\"],\n  \"diagnosis\": \"PERMX is 1,000 times too large before it is copied to PERMY and PERMZ, and the PVTW brine viscosity is 0.00052 cP instead of 0.52 cP, giving water excessive mobility.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 0.001},\n    {\"op\": \"scale\", \"keyword\": \"PVTW\", \"column\": 4, \"factor\": 1000}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2185,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 147,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2185,
+    "completion_tokens": 147,
+    "total_tokens": 2332,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2182,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 5.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: scale PVTW"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0003119791470472918,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0028,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02336
+ },
+ {
+  "id": "hard_40022_unit_slip_inj_rate_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "inj_rate_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The injector target of 8120.14 bbl/day was entered as m\u00b3/day in the METRIC deck, making it 6.29 times the intended rate of 1291 m\u00b3/day.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "  'INJ' 'WATER' 'OPEN' 'RATE' 1291.0 1* 302.9 /\n/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The injector target of 8120.14 bbl/day was entered as m\u00b3/day in the METRIC deck, making it 6.29 times the intended rate of 1291 m\u00b3/day.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WCONINJE\",\n      \"body\": \"  'INJ' 'WATER' 'OPEN' 'RATE' 1291.0 1* 302.9 /\\n/\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2051,
+   "thoughtsTokenCount": 17,
+   "candidatesTokenCount": 141,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2051,
+    "completion_tokens": 158,
+    "total_tokens": 2209,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2048,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 17,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.000358491854418165,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0046,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022728
+ },
+ {
+  "id": "hard_40023_owc_layer_owc_layer_up",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_up",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL places the oil-water contact at 8172.9 ft instead of the logged 8190.3 ft, putting part of the producer\u2019s layer-2 completion below the contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  8180.8 3901.5 8190.3 0 7979.0 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL places the oil-water contact at 8172.9 ft instead of the logged 8190.3 ft, putting part of the producer\u2019s layer-2 completion below the contact.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  8180.8 3901.5 8190.3 0 7979.0 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2146,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 129,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2146,
+    "completion_tokens": 129,
+    "total_tokens": 2275,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2143,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0001776412600075909,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0018,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022328
+ },
+ {
+  "id": "hard_40024_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation (Sw = 0.84), SWOF gives a water relative permeability of 0.23 instead of the core-measured 0.46.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "factor": 2,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation (Sw = 0.84), SWOF gives a water relative permeability of 0.23 instead of the core-measured 0.46.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"factor\": 2, \"column\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2161,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 99,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2161,
+    "completion_tokens": 99,
+    "total_tokens": 2260,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2158,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 2.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0005412817766908461,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021248
+ },
+ {
+  "id": "hard_40025_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck matches the brief: the producer is completed above the 8032.5 ft contact, the SWOF endpoints match the core data, and mobile water in the capillary transition zone is consistent with the high initial water cut.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\":\"healthy\",\"fault_class\":\"healthy\",\"diagnosis\":\"The deck matches the brief: the producer is completed above the 8032.5 ft contact, the SWOF endpoints match the core data, and mobile water in the capillary transition zone is consistent with the high initial water cut.\",\"edits\":[]}",
+  "usage": {
+   "promptTokenCount": 2162,
+   "thoughtsTokenCount": 36,
+   "candidatesTokenCount": 74,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2162,
+    "completion_tokens": 110,
+    "total_tokens": 2272,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2159,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 36,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0003798139341637137,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0072,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021696
+ },
+ {
+  "id": "hard_40026_two_fault_perm_x1000_oil_visc_pas",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "permeability_scale",
+   "viscosity_scale"
+  ],
+  "variant": "perm_x1000+oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "permeability_scale",
+    "viscosity_scale"
+   ],
+   "diagnosis": "PERMX is 1,000 times too large, propagating the error to PERMY and PERMZ through COPY, and PVDO oil viscosity is 1,000 times too small in field units (cP).",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    },
+    {
+     "op": "scale",
+     "keyword": "PVDO",
+     "column": 3,
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"permeability_scale\", \"viscosity_scale\"],\n  \"diagnosis\": \"PERMX is 1,000 times too large, propagating the error to PERMY and PERMZ through COPY, and PVDO oil viscosity is 1,000 times too small in field units (cP).\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 0.001},\n    {\"op\": \"scale\", \"keyword\": \"PVDO\", \"column\": 3, \"factor\": 1000}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2991,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 140,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2991,
+    "completion_tokens": 140,
+    "total_tokens": 3131,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2988,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX",
+    "ok: scale PVDO"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0003381821883271701,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0077,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.029528
+ },
+ {
+  "id": "hard_40027_unit_slip_tops_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "tops_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "TOPS is in metres but FIELD interprets it as feet, placing the reservoir at 2,324 ft instead of about 7,625 ft while the EQUIL depths are already correct.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "TOPS",
+     "factor": 3.280839895
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"TOPS is in metres but FIELD interprets it as feet, placing the reservoir at 2,324 ft instead of about 7,625 ft while the EQUIL depths are already correct.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"TOPS\", \"factor\": 3.280839895}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2110,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 100,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2110,
+    "completion_tokens": 100,
+    "total_tokens": 2210,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2107,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale TOPS"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0005031827005286879,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0054,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.02088
+ },
+ {
+  "id": "hard_40028_owc_layer_owc_layer_up",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_up",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL sets the oil-water contact at 8096.1 ft instead of the logged 8110.2 ft, placing the third producer completion layer below the contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  8094.8 3930.5 8110.2 0 7903.5 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL sets the oil-water contact at 8096.1 ft instead of the logged 8110.2 ft, placing the third producer completion layer below the contact.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  8094.8 3930.5 8110.2 0 7903.5 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2142,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 125,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2142,
+    "completion_tokens": 125,
+    "total_tokens": 2267,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2139,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00047026816883242344,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0019,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022136
+ },
+ {
+  "id": "hard_40029_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation (Sw = 0.75), SWOF gives a water relative permeability of 0.21 instead of the core value of 0.42, so the water relative permeability column must be doubled.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "factor": 2,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation (Sw = 0.75), SWOF gives a water relative permeability of 0.21 instead of the core value of 0.42, so the water relative permeability column must be doubled.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"factor\": 2, \"column\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2086,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 109,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2086,
+    "completion_tokens": 109,
+    "total_tokens": 2195,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2083,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002409037590274264,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0017,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021048
+ },
+ {
+  "id": "hard_40030_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck matches the specified rock and fluid properties, pressure datum, 2131.5 m oil-water contact and relative-permeability endpoints, with producer layers 1\u20133 above the contact and all five injector layers open.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"healthy\",\n  \"fault_class\": \"healthy\",\n  \"diagnosis\": \"The deck matches the specified rock and fluid properties, pressure datum, 2131.5 m oil-water contact and relative-permeability endpoints, with producer layers 1\u20133 above the contact and all five injector layers open.\",\n  \"edits\": []\n}",
+  "usage": {
+   "promptTokenCount": 2092,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 79,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2092,
+    "completion_tokens": 79,
+    "total_tokens": 2171,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2089,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0008344842946176593,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0022,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.019896
+ },
+ {
+  "id": "hard_40031_two_fault_owc_elevation_density_swap",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "contact_depth",
+   "fluid_density"
+  ],
+  "variant": "owc_elevation+density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "fluid_density",
+    "contact_depth"
+   ],
+   "diagnosis": "DENSITY swaps the surface densities of oil and brine, and EQUIL places the oil-water contact at \u22128109.9 ft instead of the logged depth of +8109.9 ft.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  49.955 64.02 0.0562 /"
+    },
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  8090.9 3766.6 8109.9 0 7874.0 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"fluid_density\", \"contact_depth\"],\n  \"diagnosis\": \"DENSITY swaps the surface densities of oil and brine, and EQUIL places the oil-water contact at \u22128109.9 ft instead of the logged depth of +8109.9 ft.\",\n  \"edits\": [\n    {\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  49.955 64.02 0.0562 /\"},\n    {\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  8090.9 3766.6 8109.9 0 7874.0 0 /\"}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2167,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 163,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2167,
+    "completion_tokens": 163,
+    "total_tokens": 2330,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2164,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY",
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00040021142981160344,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0041,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.023856
+ },
+ {
+  "id": "hard_40032_unit_slip_inj_rate_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "inj_rate_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The injector target of 3606.58 was entered in bbl/day, but METRIC interprets it as m\u00b3/day, making it 6.29 times the producer\u2019s liquid-rate target and driving reservoir pressure upward.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "  'INJ' 'WATER' 'OPEN' 'RATE' 573.4 1* 321.9 /\n/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The injector target of 3606.58 was entered in bbl/day, but METRIC interprets it as m\u00b3/day, making it 6.29 times the producer\u2019s liquid-rate target and driving reservoir pressure upward.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WCONINJE\",\n      \"body\": \"  'INJ' 'WATER' 'OPEN' 'RATE' 573.4 1* 321.9 /\\n/\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2054,
+   "thoughtsTokenCount": 16,
+   "candidatesTokenCount": 144,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2054,
+    "completion_tokens": 160,
+    "total_tokens": 2214,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2051,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 16,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 5.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 5.34003820803738e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0008,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022832
+ },
+ {
+  "id": "hard_40033_owc_layer_owc_layer_up",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_up",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL places the oil-water contact at 2053.3 m instead of the logged 2058.2 m, putting most of the producer\u2019s third completed layer below the contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2051.6 227.2 2058.2 0 1992 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL places the oil-water contact at 2053.3 m instead of the logged 2058.2 m, putting most of the producer\u2019s third completed layer below the contact.\",\n  \"edits\": [\n    {\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  2051.6 227.2 2058.2 0 1992 0 /\"}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2066,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 119,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2066,
+    "completion_tokens": 119,
+    "total_tokens": 2185,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2063,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 6.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00030982625943948305,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0008,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021288
+ },
+ {
+  "id": "hard_40034_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation (Sw = 0.85), SWOF gives a water relative permeability of 0.26 instead of the measured 0.52.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "factor": 2,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation (Sw = 0.85), SWOF gives a water relative permeability of 0.26 instead of the measured 0.52.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"factor\": 2, \"column\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2149,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 97,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2149,
+    "completion_tokens": 97,
+    "total_tokens": 2246,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2146,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0005029955673415805,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.021072
+ },
+ {
+  "id": "hard_40035_healthy_healthy",
+  "split": "hard",
+  "group": "healthy",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "The deck matches the brief, and the high initial water cut is consistent with mobile water in the capillary transition zone above the 5135.5 ft contact.",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\":\"healthy\",\"fault_class\":\"healthy\",\"diagnosis\":\"The deck matches the brief, and the high initial water cut is consistent with mobile water in the capillary transition zone above the 5135.5 ft contact.\",\"edits\":[]}",
+  "usage": {
+   "promptTokenCount": 2171,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 54,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2171,
+    "completion_tokens": 54,
+    "total_tokens": 2225,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2168,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00013375170928650858,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0007,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.019528
+ },
+ {
+  "id": "hard_40036_two_fault_perm_x1000_owc_elevation",
+  "split": "hard",
+  "group": "two_fault",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": [
+   "permeability_scale",
+   "contact_depth"
+  ],
+  "variant": "perm_x1000+owc_elevation",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": [
+    "contact_depth",
+    "permeability_scale"
+   ],
+   "diagnosis": "The negative EQUIL contact depth places the entire reservoir below the oil-water contact, causing water-only production, and PERMX is 1000 times too high before it is copied to PERMY and PERMZ.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  6332.7 3064.7 6343.5 0 6135.2 0 /"
+    },
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": [\"contact_depth\", \"permeability_scale\"],\n  \"diagnosis\": \"The negative EQUIL contact depth places the entire reservoir below the oil-water contact, causing water-only production, and PERMX is 1000 times too high before it is copied to PERMY and PERMZ.\",\n  \"edits\": [\n    {\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  6332.7 3064.7 6343.5 0 6135.2 0 /\"},\n    {\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 0.001}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2102,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 154,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2102,
+    "completion_tokens": 154,
+    "total_tokens": 2256,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2099,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL",
+    "ok: scale PERMX"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00020038249273937231,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0005,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022976
+ },
+ {
+  "id": "hard_40037_unit_slip_equil_pressure_unit",
+  "split": "hard",
+  "group": "unit_slip",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "equil_pressure_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The EQUIL datum pressure was entered in psi (3285.11) instead of bar (226.5), severely overpressuring the reservoir in this METRIC deck.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2219.7 226.5 2222.9 0 2161 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"unit_system\",\n  \"diagnosis\": \"The EQUIL datum pressure was entered in psi (3285.11) instead of bar (226.5), severely overpressuring the reservoir in this METRIC deck.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  2219.7 226.5 2222.9 0 2161 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2419,
+   "thoughtsTokenCount": 19,
+   "candidatesTokenCount": 127,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2419,
+    "completion_tokens": 146,
+    "total_tokens": 2565,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2416,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 19,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00036568356754023676,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0018,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.025192
+ },
+ {
+  "id": "hard_40038_owc_layer_owc_layer_down",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_down",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL places the oil-water contact at 7030.5 ft, 12.8 ft deeper than the logged contact at 7017.7 ft.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  7009.8 3289.5 7017.7 0 6807.7 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL places the oil-water contact at 7030.5 ft, 12.8 ft deeper than the logged contact at 7017.7 ft.\",\n  \"edits\": [\n    {\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  7009.8 3289.5 7017.7 0 6807.7 0 /\"}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2168,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 117,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2168,
+    "completion_tokens": 117,
+    "total_tokens": 2285,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2165,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004010768773723046,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0008,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.022024
+ },
+ {
+  "id": "hard_40039_krw_endpoint_krw_endpoint_half",
+  "split": "hard",
+  "group": "krw_endpoint",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "relperm_endpoint",
+  "variant": "krw_endpoint_half",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "relperm_endpoint",
+   "diagnosis": "At residual oil saturation (Sw = 0.83), SWOF gives a water relative permeability of 0.275, half the specified 0.55.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "SWOF",
+     "factor": 2,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"relperm_endpoint\",\n  \"diagnosis\": \"At residual oil saturation (Sw = 0.83), SWOF gives a water relative permeability of 0.275, half the specified 0.55.\",\n  \"edits\": [\n    {\"op\": \"scale\", \"keyword\": \"SWOF\", \"factor\": 2, \"column\": 2}\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2134,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 97,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2134,
+    "completion_tokens": 97,
+    "total_tokens": 2231,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2131,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 4.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 5.447638274386472e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0009,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.020952
+ },
+ {
+  "id": "hard_40043_owc_layer_owc_layer_up",
+  "split": "hard",
+  "group": "owc_layer",
+  "model": "gpt-6.2-astra",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_layer_up",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "EQUIL places the oil-water contact at 2331.1 m within the producer\u2019s third completed layer, whereas the logged contact at 2334.6 m lies below all producer completions.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2331.6 236.1 2334.6 0 2269 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"EQUIL places the oil-water contact at 2331.1 m within the producer\u2019s third completed layer, whereas the logged contact at 2334.6 m lies below all producer completions.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  2331.6 236.1 2334.6 0 2269 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2090,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 127,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2090,
+    "completion_tokens": 127,
+    "total_tokens": 2217,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 2087,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  "latency": 3.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00012964489612122182,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0019,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "https://api.openai.com/v1",
+   "model": "gpt-6.2-astra",
+   "max_completion_tokens": 32768,
+   "reasoning_effort": "medium"
+  },
+  "route": "https://api.openai.com/v1",
+  "cost_usd": 0.0218
+ }
+]

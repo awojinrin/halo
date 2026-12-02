@@ -58,7 +58,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 2 | OpenRouter | Gemini 3.8 Flash, test + hard, 160 cases, thinking unbounded, JSON mode; every answer through OpenRouter (the free tier answered none: 503 on all 6 attempts) | $2.949: test $0.0182 a case ($2.178), hard $0.0193 a case ($0.771); the dearest case $0.082 |
 | Dec 2 | OpenRouter | Qwen3.6-35B-A3B, test + hard, 160 cases, FP8 providers (CoreWeave 155, PrimeIntellect 4, AkashML 1), thinking budget 16,384 | $1.238: test $0.0070 a case ($0.836), hard $0.0100 a case ($0.402) |
 | Dec 2 | OpenRouter | GPT-OSS-120B, test + hard, 160 cases, BF16 providers (Crusoe 143, DeepInfra 17), reasoning effort high | $0.410: test $0.0024 a case ($0.282), hard $0.0032 a case ($0.128) |
-| | | OpenRouter total (key usage) | $0.0572 |
+| Dec 2 | OpenAI | gpt-6.2-astra, hard only, 40 cases, Chat Completions, reasoning effort medium; 85,775 tokens in (none cached), 4,826 out | $0.879, $0.022 a case, from list prices ($8 in, $40 out per 1M); the OpenAI usage page not checked |
+| | | OpenRouter total (key usage, read from the key on Dec 2) | $4.654 of the $12 key limit |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -229,6 +230,20 @@ The larger open peer, through OpenRouter on BF16 providers. Same prompt and samp
 
 Both open peers fix about twice as many test decks as base Lightning but edit almost every healthy deck, and neither does better than 3 of 32 on hard. Flash alone tells a healthy deck from a faulty one.
 
+## gpt-6.2-astra on hard, Dec 2
+
+The frontier reference, on hard only, through OpenAI's Chat Completions with the participant's key. Same prompt as base Lightning. The API takes no temperature or top_p for this model, so none was sent. Reasoning effort was `medium`, and the token cap was 32,768. At that effort the model barely reasons: 10 of 40 answers used any reasoning tokens, at most 42. Its answers ran a median of 122 tokens, at most 172.
+
+| Hard tier | Base Lightning, thinking 16k | Base Lightning, no-think | Gemini 3.8 Flash | gpt-6.2-astra, effort medium |
+|---|---|---|---|---|
+| Faulty decks fixed | 1/32 | 0/32 | 30/32 | 31/32 |
+| Healthy decks, false alarms | 6/8 | 7/8 | 0/8 | 0/8 |
+| Class right (faulty) | 4/32 | 0/32 | 29/32 | 31/32 |
+| Output tokens | 697,330 | 54,456 | 185,042 | 4,826 |
+| Cost | Modal GPU | Modal GPU | $0.771 | $0.879 |
+
+A frontier model solves nearly all of hard with almost no reasoning. Base Lightning thinks for about 17,000 tokens a case on hard and fixes 1 of 32. gpt-6.2-astra's outputs are a reference only and never training data. All six columns for test and hard: `deckfix/results/comparison_test+hard.md`.
+
 ## LoRA SFT smoke on Modal, Dec 2
 
 The whole SFT path runs on Modal: train, save, serve, grade. `deckfix/sft_modal.py` runs Halo's `nemotron-3.5-lightning-ep8-lora.yaml` recipe (`deckfix/sft/smoke-lora.yaml`, smoke changes marked) on one 8xH100 node, on Halo's `hopper-1.3.0` image with this branch's `halo/` and `scripts/` in place of the image's copy (`uv.lock` is unchanged since 1.3.0).
@@ -257,5 +272,5 @@ What it means for the Lightning plan:
 
 ## Next step
 
-- **Dec 3:** run Gemini Flash (free tier first) and up to two open peers once each on test and hard. The peers are Qwen3.6-35B-A3B and GPT-OSS, after checking their OpenRouter listing and price. Run one frontier model on hard only, with the participant's OpenAI key. Follow the spend rules above.
+- **Dec 3 baselines: done on Dec 2.** Gemini Flash, Qwen3.6-35B-A3B and GPT-OSS-120B ran on test and hard, and gpt-6.2-astra on hard (sections above). Hosted spend: OpenRouter $4.654, OpenAI $0.879.
 - Then SFT on `train` with thinking off, from `sft/rationale/train.jsonl`: each answer opens with a rationale built from the case's own numbers (`deckfix/src/rationale.py`; median 167 Lightning tokens). The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
