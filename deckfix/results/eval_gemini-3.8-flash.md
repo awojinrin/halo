@@ -1,14 +1,14 @@
 ## gemini-3.8-flash
 
-- Answered: 29/33 (the rest hit API errors and are left out of every rate below)
-- Silent faults fixed (valid): 16/16
-- Silent faults, edited and ran but still wrong: 0/16
-- Silent faults, called healthy: 0/16
-- Silent fault class correct: 16/16
+- Answered: 30/33 (the rest hit API errors and are left out of every rate below)
+- Silent faults fixed (valid): 17/17
+- Silent faults, edited and ran but still wrong: 0/17
+- Silent faults, called healthy: 0/17
+- Silent fault class correct: 17/17
 - Pilot-found silent faults (wrapped completion, forced-through run) fixed: 4/4
 - Crash faults fixed (valid): 3/3
 - Healthy decks: false alarms 0/5
-- Tokens in/out: 72289/106183
+- Tokens in/out: 74666/107522
 
 | case | group | truth | model's class | verdict | valid | runs | ref err | diagnosis |
 |---|---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@
 | c5_perm_div1000_105 | silent | permeability_scale | permeability_scale | faulty | yes | yes | 0.000 | Permeability in PERMX was entered in Darcy rather than milliDarcy, underestimating reservoir permeability by a factor of 1000. |
 | c5_perm_div1000_106 | silent | permeability_scale | permeability_scale | faulty | yes | yes | 0.000 | Horizontal permeability was specified in Darcy instead of milliDarcy, resulting in values a factor of 1000 too low. |
 | c5_perm_div1000_108 | silent | permeability_scale | permeability_scale | faulty | yes | yes | 0.000 | Permeabilities were specified in Darcy instead of milliDarcy, underestimating reservoir permeability by a factor of 1000. |
-| c5_perm_x1000_107 | silent | permeability_scale | None | None | no | yes | 0.804 | API error |
+| c5_perm_x1000_107 | silent | permeability_scale | permeability_scale | faulty | yes | yes | 0.000 | Horizontal permeability was entered in microdarcy (30,000 to 600,000) rather than millidarcy (30 to 600 mD). |
 | c6_density_swap_109 | silent | fluid_density | None | None | no | yes | 0.413 | API error |
 | c6_density_swap_110 | silent | fluid_density | fluid_density | faulty | yes | yes | 0.000 | Surface oil and water densities in the DENSITY keyword are inverted, making oil denser than water and causing the oil column to initialize a |
 | c6_density_swap_111 | silent | fluid_density | None | None | no | yes | 0.595 | API error |

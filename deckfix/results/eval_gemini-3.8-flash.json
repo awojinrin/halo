@@ -1458,54 +1458,73 @@
   "truth": "permeability_scale",
   "variant": "perm_x1000",
   "answer": {
-   "verdict": null,
-   "fault_class": null,
-   "diagnosis": null,
-   "edits": [],
-   "parse_error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do | quota: GenerateRequestsPerDayPerProjectPerModel-FreeTier | retry in 82116s"
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "Horizontal permeability was entered in microdarcy (30,000 to 600,000) rather than millidarcy (30 to 600 mD).",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    }
+   ],
+   "parse_error": null
   },
-  "raw": "",
-  "usage": {},
-  "latency": 0,
-  "api_error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do | quota: GenerateRequestsPerDayPerProjectPerModel-FreeTier | retry in 82116s",
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"permeability_scale\",\n  \"diagnosis\": \"Horizontal permeability was entered in microdarcy (30,000 to 600,000) rather than millidarcy (30 to 600 mD).\",\n  \"edits\": [\n    {\n      \"op\": \"scale\",\n      \"keyword\": \"PERMX\",\n      \"factor\": 0.001\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2377,
+   "candidatesTokenCount": 118,
+   "totalTokenCount": 3716,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2377
+    }
+   ],
+   "thoughtsTokenCount": 1221,
+   "serviceTier": "standard"
+  },
+  "latency": 34.6,
+  "api_error": null,
   "attempts": [
-   "429 GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+   "503",
+   "200"
   ],
-  "class_correct": false,
+  "class_correct": true,
   "false_alarm": false,
-  "valid": false,
+  "valid": true,
   "grade": {
-   "edit_log": [],
-   "n_edits": 0,
+   "edit_log": [
+    "ok: scale PERMX"
+   ],
+   "n_edits": 1,
    "rc": 0,
    "messages": [],
    "gate_runs": true,
-   "consistency_flags": [
-    "median permeability 165600 mD is far outside the brief's 30-600 mD"
-   ],
-   "gate_consistency": false,
-   "matbal_err": 0.0007589603570083794,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00032697674642685943,
    "gate_matbal": true,
    "ref_errors": {
-    "FOPR": 0.80381,
-    "FOPT": 0.59953,
-    "FPR": 0.42712,
-    "WBHP:PROD": 0.48271,
-    "WBHP:INJ": 0.54039,
-    "FWPR": 0.09246
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
    },
-   "ref_max_err": 0.80381,
-   "gate_ref": false,
+   "ref_max_err": 0.0,
+   "gate_ref": true,
    "shutin": {
     "ok": true,
-    "dsw": 0.0007,
+    "dsw": 0.001,
     "dp": 0.0
    },
    "gate_equilibrium": true,
    "gate_minimal": true,
    "minimal_why": [],
-   "valid": false,
-   "ran_but_wrong": true
+   "valid": true,
+   "ran_but_wrong": false
   }
  },
  {
