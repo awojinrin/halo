@@ -3,6 +3,8 @@
   modal run sft_modal.py::doctor                  one H100: host arch, driver, and the image's GPU stack (cents)
   DECKFIX_SFT_CONFIG=sft/full-lora.yaml DECKFIX_SFT_DATA=<jsonl> modal run sft_modal.py::check_config   CPU only
   DECKFIX_SFT_CONFIG=sft/full-lora.yaml DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=24 modal run sft_modal.py::train
+  DECKFIX_SFT_CONFIG=sft/resft-lora.yaml DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=30 modal run sft_modal.py::train
+  DECKFIX_SFT_CONFIG=sft/resft-lora-1epoch.yaml DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=18 modal run sft_modal.py::train
 Runs Halo's published Hopper image with this repo's halo/ and scripts/ in place of the image's copy. The base weights
 come from the deckfix-hf-cache volume; checkpoints go to the deckfix-ckpt volume, never to git. A folded save
 (merge_expert_lora_on_save) is a servable checkpoint: serve_modal.py serves it with DECKFIX_SERVE_CKPT.
@@ -84,7 +86,7 @@ print("config parses: max_steps", cfg.max_steps, "epochs", cfg.num_train_epochs,
       "packing", cfg.packing, "ep", dist.expert_parallel_size, "lora_r", model.lora_r, "save_steps", cfg.save_steps)
 # which steps save, through transformers' own flow callback, for a few lengths of run
 from transformers.trainer_callback import DefaultFlowCallback, TrainerControl, TrainerState
-for total in ([cfg.max_steps] if cfg.max_steps > 0 else [3 * e for e in (60, 90, 120)]):
+for total in ([cfg.max_steps] if cfg.max_steps > 0 else [int(cfg.num_train_epochs) * e for e in (90, 120, 160)]):
     state = TrainerState()
     state.max_steps = total
     state.compute_steps(cfg, total)

@@ -1,4 +1,4 @@
-"""Fault injectors for the 8 standard classes and the hard tier's relative-permeability class.
+"""Fault injectors for the 8 standard classes, the hard tier's relative-permeability class and four train-only classes.
 
 Each injector returns a Fault: the edits that inject it and the ground-truth edits
 that undo it. Both use the same edit language a model answers in (deck.py), so the
@@ -23,6 +23,15 @@ CLASSES = {
     8: "contact_depth",
     9: "relperm_endpoint",
 }
+# Classes for training and validation only. The eval prompt lists CLASSES, so these stay out of it and the frozen
+# splits' prompts are unchanged; an answer may still name one.
+EXTRA_CLASSES = {
+    10: "porosity_scale",
+    11: "well_controls",
+    12: "thickness_scale",
+    13: "phase_declaration",
+}
+CLASS_NAMES = CLASSES | EXTRA_CLASSES
 CRASH = {1, 2, 3}
 SILENT = {4, 5, 6, 7, 8}
 # Hard-tier variants, settled by a unit factor or by a fact the detailed brief states (gen.generate(detail=True)).
@@ -44,7 +53,7 @@ class Fault:
 
     @property
     def name(self) -> str:
-        return CLASSES[self.cls]
+        return CLASS_NAMES[self.cls]
 
 
 def _body(deck: Deck, kw: str) -> str:
@@ -62,6 +71,10 @@ def variants(cls: int, meta: dict) -> list[str]:
         6: ["density_swap"],
         7: ["oil_visc_pas", "water_visc_pas"] if gen else ["water_visc_pas"],
         8: ["owc_wrong_unit", "owc_elevation"],
+        10: ["poro_percent", "poro_div10"] if gen else [],
+        11: ["prod_bhp_above_initial", "prod_bhp_x10"] if gen else [],
+        12: ["dz_x10", "dz_div10"] if gen else [],
+        13: ["water_missing", "gas_for_water"] if gen else [],
     }.get(cls, [])
 
 
@@ -212,6 +225,39 @@ def make(cls: int, variant: str, text: str, meta: dict) -> Fault:
         return Fault(8, variant, "oil-water contact entered as an elevation (negative) instead of a depth",
                      [{"op": "scale", "keyword": "EQUIL", "factor": -1, "column": 3}],
                      [{"op": "replace", "keyword": "EQUIL", "body": body}])
+
+    if cls == 10:
+        f = 100.0 if variant == "poro_percent" else 0.1
+        desc = "porosity entered in percent, 100x the fraction" if f > 1 else "porosity 10x too low, a decimal slip"
+        return Fault(10, variant, desc, [{"op": "scale", "keyword": "PORO", "factor": f}],
+                     [{"op": "scale", "keyword": "PORO", "factor": 1 / f}])
+
+    if cls == 11:
+        body = _body(d, "WCONPROD")
+        first, rest = body.split("\n", 1)
+        bhp = first.replace("/", " / ").split()[-2]
+        new = fmt(round(meta["p_init"] * 1.2, 1)) if variant == "prod_bhp_above_initial" else fmt(float(bhp) * 10)
+        head, tail = first.rsplit(bhp, 1)
+        bad = head + new + tail + "\n" + rest
+        assert bad != body, "producer BHP fault not applied"
+        return Fault(11, variant, "producer's minimum bottom-hole pressure set above the initial reservoir pressure, "
+                     "so it cannot flow", [{"op": "replace", "keyword": "WCONPROD", "body": bad}],
+                     [{"op": "replace", "keyword": "WCONPROD", "body": body}])
+
+    if cls == 12:
+        f = 10.0 if variant == "dz_x10" else 0.1
+        return Fault(12, variant, f"layer thicknesses in DZ {'10x too large' if f > 1 else '10x too small'}, a decimal slip",
+                     [{"op": "scale", "keyword": "DZ", "factor": f}],
+                     [{"op": "scale", "keyword": "DZ", "factor": 1 / f}])
+
+    if cls == 13:
+        if variant == "water_missing":
+            return Fault(13, variant, "RUNSPEC does not declare the WATER phase of this oil-water model",
+                         [{"op": "delete", "keyword": "WATER"}],
+                         [{"op": "insert", "after": "OIL", "keyword": "WATER", "body": ""}])
+        return Fault(13, variant, "RUNSPEC declares GAS where this oil-water model needs WATER",
+                     [{"op": "rename", "keyword": "WATER", "new": "GAS"}],
+                     [{"op": "rename", "keyword": "GAS", "new": "WATER"}])
 
     raise ValueError(f"no injector for class {cls} variant {variant}")
 

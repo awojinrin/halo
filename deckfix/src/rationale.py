@@ -1,8 +1,9 @@
-"""Short rationales for SFT targets: built from ground truth, citing only what the prompt shows.
+"""Checklist rationales for SFT targets: built from ground truth, citing only what the prompt shows.
 
-A rationale runs the checks an engineer would run on the deck, the brief and the run, quoting numbers as the prompt
-prints them, then names the class and the fix. It never says how the fault was made. Every derived number (a ratio,
-a difference, a percentage) is recorded with its inputs, so a test can confirm each cited number.
+A rationale reads the run, then walks every check an engineer would run on the deck against the brief, in one fixed
+order, each with its numbers and the comparison it makes, then names the class and the fix. It never says how the
+fault was made. Every derived number (a ratio, difference, percentage or sum) is recorded with its inputs, so a test
+can confirm each cited number.
 """
 from __future__ import annotations
 
@@ -16,9 +17,12 @@ from deck import Deck, data_tokens, fmt, summarized
 import llm
 
 NUMBER_RE = re.compile(r"(?<![\w.])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?")
-# a unit-conversion magnitude the rationale may state without it being printed ("1000 times below any oil")
-CONSTANTS = {1000.0}
+# numbers a rationale may state without the prompt printing them: a unit-conversion magnitude ("1000 times below any
+# oil") and the plausible viscosity ranges below
+OIL_CP, BRINE_CP = (0.5, 1000.0), (0.2, 1.5)
+CONSTANTS = {1000.0, *OIL_CP, *BRINE_CP}
 CLOSE = 0.02  # relative agreement for "matches the brief"
+DECLARATIONS = {"FIELD", "METRIC", "OIL", "WATER", "GAS"}  # renaming one is a declaration fault, not a typo
 
 
 def numbers_in(text: str) -> list[float]:
@@ -27,14 +31,16 @@ def numbers_in(text: str) -> list[float]:
 
 @dataclass(frozen=True)
 class Derived:
-    """A number computed from two prompt numbers: kind is ratio (a/b), diff (|a-b|) or pct (100|a-b|/b)."""
+    """A number computed from prompt numbers: ratio (a/b), diff (|a-b|), pct (100|a-b|/b) or sum (of all of them)."""
     kind: str
-    a: float
-    b: float
+    args: tuple[float, ...]
     text: str
 
 
-def compute(kind: str, a: float, b: float) -> float:
+def compute(kind: str, *args: float) -> float:
+    if kind == "sum":
+        return sum(args)
+    a, b = args
     return {"ratio": lambda: a / b, "diff": lambda: abs(a - b), "pct": lambda: 100 * abs(a - b) / abs(b)}[kind]()
 
 
@@ -56,11 +62,11 @@ class View:
     curves: list[dict[str, str]]
     derived: list[Derived] = field(default_factory=list)
 
-    def d(self, kind: str, a: str, b: str) -> str:
-        """A derived number from two prompt numbers, recorded for the test."""
-        av, bv = float(a.replace(",", "")), float(b.replace(",", ""))
-        text = show(compute(kind, av, bv))
-        self.derived.append(Derived(kind, av, bv, text))
+    def d(self, kind: str, *nums: str) -> str:
+        """A derived number from prompt numbers, recorded for the test."""
+        args = tuple(float(x.replace(",", "")) for x in nums)
+        text = show(compute(kind, *args))
+        self.derived.append(Derived(kind, args, text))
         return text
 
     def tokens(self, kw: str, occurrence: int = 1) -> list[str] | None:
@@ -93,6 +99,8 @@ BRIEF_RE = {
     "swc": r"connate water saturation ([\d.]+)", "sor": r"residual oil saturation ([\d.]+)",
     "krw": r"water relative permeability ([\d.]+) at residual oil",
     "owc": r"contact at ([\d,]+\.\d) (?:m|ft)",
+    "H": r"gross thickness about ([\d,]+) (?:m|ft)",
+    "phimin": r"Porosity ([\d.]+) to", "phimax": r"Porosity [\d.]+ to ([\d.]+);",
 }
 
 
@@ -300,15 +308,21 @@ def check_viscosity(v: View):
         if _f(mu) < 0.05:
             return False, [f"PVDO gives an oil viscosity of {mu} cP, 1000 times below any oil: it was entered in Pa.s.",
                            f"The oil viscosity column of PVDO starts at {mu} cP, a Pa.s value typed as cP."]
-        out.append(f"oil viscosity {mu} cP")
+        if not OIL_CP[0] <= _f(mu) <= OIL_CP[1]:
+            return False, [f"PVDO's oil viscosity {mu} cP lies outside the {fmt(OIL_CP[0])} to {fmt(OIL_CP[1])} cP "
+                           f"of dead oils."]
+        out.append(f"oil {mu} cP (dead oil runs {fmt(OIL_CP[0])} to {fmt(OIL_CP[1])} cP)")
     if w and len(w) >= 4:
         if _f(w[3]) < 0.05:
             return False, [f"PVTW gives a water viscosity of {w[3]} cP, 1000 times below any brine: it was entered "
                            f"in Pa.s.", f"The brine viscosity in PVTW is {w[3]} cP, a Pa.s value typed as cP."]
-        out.append(f"water viscosity {w[3]} cP")
+        if not BRINE_CP[0] <= _f(w[3]) <= BRINE_CP[1]:
+            return False, [f"PVTW's water viscosity {w[3]} cP lies outside the {fmt(BRINE_CP[0])} to "
+                           f"{fmt(BRINE_CP[1])} cP of brines."]
+        out.append(f"water {w[3]} cP (brine runs {fmt(BRINE_CP[0])} to {fmt(BRINE_CP[1])} cP)")
     if not out:
         return None
-    return True, [f"Viscosities are plausible ({' and '.join(out)}).", f"The {' and '.join(out)} are in range."]
+    return True, [f"Viscosities are in range: {' and '.join(out)}.", f"Viscosity: {' and '.join(out)}, both plausible."]
 
 
 def check_grid(v: View):
@@ -328,13 +342,17 @@ def check_grid(v: View):
             return False, [f"COMPDAT completes PROD at I = {i}, outside the {nx}-cell grid; the brief puts the "
                            f"producer in the opposite corner.",
                            f"The producer's completion (I = {i}) lies past the last column (NX = {nx})."]
-    return True, [f"DIMENS {nx} {ny} {nz} matches the arrays ({poro['n']} values) and the wells sit inside the grid.",
-                  f"Grid and wells agree: {poro['n']} cells for DIMENS {nx} {ny} {nz}."]
+    at = ""
+    if comp and "'PROD'" in comp:
+        i, j = comp[comp.index("'PROD'") + 1:comp.index("'PROD'") + 3]
+        at = f", and PROD completes at I {i}, J {j}, inside NX {nx} and NY {ny}"
+    return True, [f"DIMENS {nx} {ny} {nz} makes {poro['n']} cells, the {poro['n']} values PORO holds{at}.",
+                  f"Grid and wells agree: PORO has {poro['n']} values for DIMENS {nx} {ny} {nz}{at}."]
 
 
 def check_structure(v: View):
     fix = v.case["truth"]["fix"]
-    ren = next((e for e in fix if e["op"] == "rename" and e["keyword"] not in ("FIELD", "METRIC")), None)
+    ren = next((e for e in fix if e["op"] == "rename" and e["keyword"] not in DECLARATIONS), None)
     if ren:
         return False, [f"{ren['keyword']} is not a deck keyword; it is {ren['new']} misspelt, so its data never load.",
                        f"The deck has an unknown keyword, {ren['keyword']}, a typo for {ren['new']}."]
@@ -344,12 +362,85 @@ def check_structure(v: View):
     if v.deck.has("DENSITY") and "/" not in "".join(v.deck.get("DENSITY").body):
         return False, ["The DENSITY record has no closing slash, so the parser reads into the next keyword.",
                        "DENSITY's record is not terminated with a slash."]
-    return None
+    return True, ["Every keyword is spelled right and sits in its section, and each record closes with a slash.",
+                  "Structure: known keywords, each in its section, every record closed."]
 
 
-CHECKS = dict(units=check_units, top=check_top, pressure=check_pressure, contact=check_contact, perm=check_perm,
-              density=check_density, injection=check_injection, krw=check_krw, rock=check_rock, bo=check_bo,
-              viscosity=check_viscosity, grid=check_grid, structure=check_structure)
+def check_phases(v: View):
+    declared = [k for k in ("OIL", "WATER", "GAS") if v.deck.has(k) and v.deck.get(k).section == "RUNSPEC"]
+    tables = " and ".join(k for k in ("SWOF", "PVTW") if v.deck.has(k))
+    if declared == ["OIL", "WATER"]:
+        return True, [f"RUNSPEC declares OIL and WATER, the two phases of the brief's oil-water waterflood and of "
+                      f"its {tables} tables.", f"Phases: OIL and WATER in RUNSPEC, as the oil-water brief and the "
+                      f"{tables} tables need."]
+    if "GAS" in declared:
+        return False, [f"RUNSPEC declares {' and '.join(declared)} but not WATER; the brief says there is no free gas, "
+                       f"and the {tables} tables and the water injector need a water phase.",
+                       f"The phases are wrong: RUNSPEC has {' and '.join(declared)}, the brief an oil-water waterflood "
+                       f"with no free gas."]
+    return False, [f"RUNSPEC declares only {' and '.join(declared) or 'no phase'}, yet the brief is an oil-water "
+                   f"waterflood and the deck has {tables} tables and a water injector: WATER is missing.",
+                   f"WATER is not declared in RUNSPEC, though {tables} and the injector describe water."]
+
+
+def check_thickness(v: View):
+    dz = v.array("DZ")
+    if not dz or not dz["layers"] or "H" not in v.brief:
+        return None
+    dl, h = v.brief["dl"], v.brief["H"]
+    total = v.d("sum", *dz["layers"])
+    layers = ", ".join(dz["layers"])
+    if _near(total, h, 0.1):
+        return True, [f"DZ layer means {layers} add up to {total} {dl}, the brief's gross thickness of about {h} {dl}.",
+                      f"Thickness: the DZ layers ({layers}) sum to {total}, against about {h} {dl} in the brief."]
+    r = v.d("ratio", total, h)
+    return False, [f"DZ layer means {layers} add up to {total} {dl}, but the brief gives a gross thickness of about "
+                   f"{h} {dl}: {r} times too {'thick' if _f(total) > _f(h) else 'thin'}, a decimal slip.",
+                   f"The layers are the wrong thickness: DZ sums to {total} against the brief's {h} {dl}, a factor "
+                   f"of {r}."]
+
+
+def check_porosity(v: View):
+    phi = v.array("PORO")
+    if not phi or "phimin" not in v.brief:
+        return None
+    lo, hi = v.brief["phimin"], v.brief["phimax"]
+    if _f(lo) - 0.006 <= _f(phi["min"]) and _f(phi["max"]) <= _f(hi) + 0.006:
+        return True, [f"PORO runs {phi['min']} to {phi['max']}, inside the brief's {lo} to {hi}.",
+                      f"Porosity fits the brief: PORO {phi['min']} to {phi['max']} against {lo} to {hi}."]
+    r = v.d("ratio", phi["max"], hi)
+    if _f(phi["max"]) > 1:
+        return False, [f"PORO runs {phi['min']} to {phi['max']}, but porosity is a fraction and the brief gives {lo} "
+                       f"to {hi}: {r} times too high, so it was entered in percent.",
+                       f"PORO values {phi['min']} to {phi['max']} exceed 1, {r} times the brief's maximum of {hi}: "
+                       f"percent typed as a fraction."]
+    return False, [f"PORO runs {phi['min']} to {phi['max']}, while the brief gives {lo} to {hi}: {r} times the "
+                   f"stated maximum, a decimal slip.",
+                   f"Porosity is too low: PORO {phi['min']} to {phi['max']} against the brief's {lo} to {hi}, a factor "
+                   f"of {r}."]
+
+
+def check_producer(v: View):
+    prod = v.tokens("WCONPROD")
+    if not prod or "p" not in v.brief or not NUMBER_RE.fullmatch(prod[-1]):
+        return None
+    bhp, p, pl = prod[-1], v.brief["p"], v.brief["pl"]
+    if _f(bhp) < _f(p):
+        return True, [f"WCONPROD limits PROD's bottom-hole pressure to {bhp}, below the brief's initial {p} {pl}, so "
+                      f"it can flow.", f"The producer's BHP limit {bhp} sits under the initial pressure of about "
+                      f"{p} {pl}."]
+    d = v.d("diff", bhp, p)
+    return False, [f"WCONPROD sets PROD's minimum bottom-hole pressure to {bhp}, {d} {pl} above the brief's initial "
+                   f"pressure of about {p} {pl}, so the well cannot flow.",
+                   f"The producer's BHP limit {bhp} exceeds the initial reservoir pressure ({p} {pl}) by {d} {pl}: "
+                   f"PROD cannot draw the reservoir down."]
+
+
+CHECKS = dict(  # the checklist, in the order every rationale walks it
+    structure=check_structure, phases=check_phases, units=check_units, grid=check_grid, top=check_top,
+    thickness=check_thickness, porosity=check_porosity, perm=check_perm, krw=check_krw, viscosity=check_viscosity,
+    bo=check_bo, density=check_density, rock=check_rock, pressure=check_pressure, contact=check_contact,
+    injection=check_injection, producer=check_producer)
 FAILS = {  # truth variant -> the check that must fail on its deck
     "unit_swap": "units", "perm_div1000": "perm", "perm_x1000": "perm", "density_swap": "density",
     "owc_wrong_unit": "contact", "owc_elevation": "contact", "owc_layer_up": "contact", "owc_layer_down": "contact",
@@ -358,6 +449,9 @@ FAILS = {  # truth variant -> the check that must fail on its deck
     "dimens_mismatch": "grid", "completion_outside": "grid", "oil_visc_pas": "viscosity", "water_visc_pas": "viscosity",
     "equil_pressure_unit": "pressure", "density_unit": "density", "tops_unit": "top", "inj_rate_unit": "injection",
     "krw_endpoint_half": "krw",
+    "poro_percent": "porosity", "poro_div10": "porosity", "prod_bhp_above_initial": "producer",
+    "prod_bhp_x10": "producer", "dz_x10": "thickness", "dz_div10": "thickness",
+    "water_missing": "phases", "gas_for_water": "phases",
 }
 
 
@@ -426,8 +520,8 @@ def fix_phrase(v: View, edits: list[dict]) -> str:
     return " and ".join(out)
 
 
-OPENERS = ["", "Checking the deck against the brief and the run.", "Compare the deck's values with the brief first.",
-           "Start with units and magnitudes, then the run.", "Reading the deck against the brief."]
+OPENERS = ["", "Checking the run, then every part of the deck against the brief.", "Run first, then the checklist.",
+           "Reading the run and then the deck against the brief, check by check."]
 FAULTY_CLOSE = ["So the deck is faulty ({cls}). Fix: {fix}.", "Conclusion: {cls}. The smallest fix is to {fix}.",
                 "This is a {cls} fault; the fix is to {fix}.",
                 "Verdict: faulty, {cls}. To fix it, {fix}.", "Class {cls}: {fix}."]
@@ -435,7 +529,6 @@ HEALTHY_CLOSE = ["Nothing contradicts the brief, so the deck is healthy and need
                  "Every check agrees with the brief: healthy, no edits.",
                  "The deck matches the engineer's intent; verdict healthy, no edits.",
                  "No fault found, so I return no edits.", "All consistent: the deck is healthy."]
-PASSING_LEAD = ["Other checks pass. ", "Nothing else is off. ", "Elsewhere the deck agrees with the brief. ", ""]
 
 
 def build(case: dict) -> tuple[str, list[Derived]]:
@@ -449,23 +542,14 @@ def build(case: dict) -> tuple[str, list[Derived]]:
         r = results[name]
         if r is None or r[0]:
             raise ValueError(f"{case['id']}: check {name} does not show the {case['truth']['variant']} fault")
-    passing = [n for n, r in results.items() if r and r[0] and n not in failing]
     stray = [n for n, r in results.items() if r and not r[0] and n not in failing]
     if stray:
         raise ValueError(f"{case['id']}: checks {stray} fail on a deck whose faults are {variants}")
-    parts = [rng.choice(OPENERS)]
+    parts = [rng.choice(OPENERS), run_sentence(v, rng)]
+    parts += [rng.choice(r[1]) for r in results.values() if r]
     if not failing:
-        picks = rng.sample(passing, min(len(passing), rng.choice([3, 4])))
-        parts += [rng.choice(results[n][1]) for n in picks]
-        parts.append(run_sentence(v, rng))
         parts.append(rng.choice(HEALTHY_CLOSE))
     else:
-        parts += [rng.choice(results[n][1]) for n in failing]
-        side = rng.sample(passing, min(len(passing), rng.choice([1, 2])))
-        if side:
-            parts.append(rng.choice(PASSING_LEAD) + " ".join(rng.choice(results[n][1]) for n in side))
-        run = run_sentence(v, rng)
-        parts.insert(1 if rng.random() < 0.3 else len(parts), run)
         names = case["truth"]["name"]
         cls = " and ".join(names) if isinstance(names, list) else names
         parts.append(rng.choice(FAULTY_CLOSE).format(cls=cls, fix=fix_phrase(v, case["truth"]["fix"])))

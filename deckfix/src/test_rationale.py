@@ -2,8 +2,9 @@
 
   python test_rationale.py [SPLIT ...]   default: all four splits
 
-For each case: every number the rationale cites is printed in the prompt, is in the fix it proposes, or is a ratio,
-difference or percentage of two prompt numbers recomputed here; no hidden fact (how the fault was made) is named; the
+For each case: every number the rationale cites is printed in the prompt, is in the fix it proposes, is a stated
+constant, or is a ratio, difference, percentage or sum of prompt numbers (or of numbers derived before it) recomputed
+here; no hidden fact (how the fault was made) is named; the
 answer with the rationale parses to the same verdict, class and edits as without it; and the frozen splits' stored
 prompts equal what `llm.build_prompt` makes today, so the eval prompt is unchanged.
 """
@@ -31,11 +32,11 @@ def check(case: dict) -> list[str]:
     prompt = set(R.numbers_in(case["prompt"]))
     fix = set(R.numbers_in(json.dumps(case["truth"]["fix"])))
     shown = set()
-    for d in derived:
-        if not (_match(d.a, prompt) and _match(d.b, prompt)):
-            problems.append(f"derived {d.kind} inputs {d.a}, {d.b} are not prompt numbers")
-        if abs(float(d.text.replace(",", "")) - R.compute(d.kind, d.a, d.b)) > 0.006 * abs(R.compute(d.kind, d.a, d.b)):
-            problems.append(f"derived {d.kind}({d.a}, {d.b}) printed as {d.text}")
+    for d in derived:  # in order: an input may be a number an earlier derivation printed (a ratio of a sum)
+        if not all(_match(x, prompt) or _match(x, shown) for x in d.args):
+            problems.append(f"derived {d.kind} inputs {d.args} are not all prompt or earlier derived numbers")
+        if abs(float(d.text.replace(",", "")) - R.compute(d.kind, *d.args)) > 0.006 * abs(R.compute(d.kind, *d.args)):
+            problems.append(f"derived {d.kind}{d.args} printed as {d.text}")
         shown.add(float(d.text.replace(",", "")))
     for x in R.numbers_in(text):
         if not (_match(x, prompt) or _match(x, fix) or _match(x, shown) or x in R.CONSTANTS):

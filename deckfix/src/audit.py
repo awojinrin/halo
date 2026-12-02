@@ -149,6 +149,11 @@ BRIEF_FACT = {  # variant: (meta field the fix depends on, how the brief states 
     "krw_endpoint_half": ("krwmax", "water relative permeability at residual oil"),
     "oil_visc_pas": (None, "units: 1000x below any oil (Pa.s typed as cP)"),
     "water_visc_pas": (None, "units: 1000x below any brine (Pa.s typed as cP)"),
+    "poro_percent": (None, "porosity range, a fraction"), "poro_div10": (None, "porosity range, a fraction"),
+    "dz_x10": ("H", "gross thickness"), "dz_div10": ("H", "gross thickness"),
+    "prod_bhp_above_initial": ("p_init", "pressure at datum"), "prod_bhp_x10": ("p_init", "pressure at datum"),
+    "water_missing": (None, "oil-water waterflood, no free gas"),
+    "gas_for_water": (None, "oil-water waterflood, no free gas"),
 }
 
 

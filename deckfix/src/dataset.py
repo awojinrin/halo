@@ -35,18 +35,23 @@ HEALTHY_SHARE = 0.2
 OVERSAMPLE = 1.2       # seeds generated per kept case, to cover cases the self-check drops
 # convergence drops about a third: its negative-rock-compressibility variant rarely changes the run
 GROUP_OVERSAMPLE = {"c3": 1.6}
-TRAIN_CLASSES = [1, 3, 4, 5, 6, 8]   # 2 (grid_and_wells) and 7 (viscosity_scale) appear only in test
-TWO_FAULT_CLASSES = [5, 6, 7, 8]      # one keyword each, so two of them never touch the same keyword
+# 2 (grid_and_wells) and 7 (viscosity_scale) appear only in test; 10, 12 and 13 only in train and val
+TRAIN_CLASSES = [1, 3, 4, 5, 6, 8, 10, 12, 13]
+PROBE_CLASSES = [11]                  # val only: a class no training row shows, to measure transfer
+# one keyword each, so two of them never touch the same keyword: hard's mix, and train's, which leaves out 7
+TWO_FAULT_CLASSES = {"hard": [5, 6, 7, 8], "train": [5, 6, 8, 10, 12], "val": [5, 6, 8, 10, 12]}
 
 
 def _groups(split: str) -> dict[str, int]:
-    """Kept-case target per group: 'healthy', 'c<cls>' for one fault, or a hard-tier kind."""
+    """Kept-case target per group: 'healthy', 'c<cls>' for one fault, 'two_fault', or a hard-tier kind."""
     if split == "hard":
         return {"healthy": 8, "two_fault": 8, "unit_slip": 8, "owc_layer": 8, "krw_endpoint": 8}
-    total, classes = {"train": (4000, TRAIN_CLASSES), "val": (400, TRAIN_CLASSES),
-                      "test": (120, list(F.CLASSES)[:8])}[split]
-    healthy = round(total * HEALTHY_SHARE)
-    return {"healthy": healthy} | {f"c{c}": round((total - healthy) / len(classes)) for c in classes}
+    if split == "test":
+        classes = list(F.CLASSES)[:8]
+        return {"healthy": 24} | {f"c{c}": 12 for c in classes}
+    healthy, per_group, probe = {"train": (1200, 480, 0), "val": (100, 36, 54)}[split]
+    return ({"healthy": healthy} | {f"c{c}": per_group for c in TRAIN_CLASSES} | {"two_fault": per_group}
+            | {f"c{c}": probe for c in PROBE_CLASSES if probe})
 
 
 FIRST_SEED = {"train": 10_000, "val": 20_000, "test": 30_000, "hard": 40_000}
@@ -85,7 +90,7 @@ def _faults_for(spec: dict, text: str, meta: dict) -> list[F.Fault]:
         cls = int(g[1:])
         return [F.make(cls, rng.choice(F.variants(cls, meta)), text, meta)]
     if g == "two_fault":
-        a, b = rng.sample(TWO_FAULT_CLASSES, 2)
+        a, b = rng.sample(TWO_FAULT_CLASSES[spec["split"]], 2)
         return [F.make(c, rng.choice(F.variants(c, meta)), text, meta) for c in (a, b)]
     cls, variants = {"unit_slip": (4, F.HARD_VARIANTS[4]), "owc_layer": (8, F.HARD_VARIANTS[8]),
                      "krw_endpoint": (9, F.HARD_VARIANTS[9])}[g]

@@ -116,7 +116,7 @@ DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::check_co
 DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::train          # 8xH100, hard timeout 25 min (DECKFIX_SFT_TIMEOUT_MIN)
 ```
 
-`DECKFIX_SFT_CONFIG` picks the YAML: `sft/smoke-lora.yaml` (the default, the pipeline smoke) or `sft/full-lora.yaml` (3 epochs on all of train, folded saves at epochs 2 and 3). The recipe folds its adapters into each save, so a checkpoint is servable as it is: `DECKFIX_SERVE_CKPT=<dir on the volume> DECKFIX_SERVED_NAME=<name> bash modal_eval.sh eval vllm-<name>-nothink --split val --ids <id,...>` serves it and asks the given cases. Check checkpoints on `val` only: test and hard are for baselines and the chosen checkpoint's final eval.
+`DECKFIX_SFT_CONFIG` picks the YAML: `sft/smoke-lora.yaml` (the default, the pipeline smoke) or `sft/full-lora.yaml` (3 epochs on all of train, folded saves at epochs 2 and 3), or the re-SFT on the checklist rows: `sft/resft-lora.yaml` (2 epochs, saves at epochs 1 and 2) and its one-epoch, single-save fallback `sft/resft-lora-1epoch.yaml`. The recipe folds its adapters into each save, so a checkpoint is servable as it is: `DECKFIX_SERVE_CKPT=<dir on the volume> DECKFIX_SERVED_NAME=<name> bash modal_eval.sh eval vllm-<name>-nothink --split val --ids <id,...>` serves it and asks the given cases. Check checkpoints on `val` only: test and hard are for baselines and the chosen checkpoint's final eval.
 
 ## Files
 

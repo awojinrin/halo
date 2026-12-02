@@ -1,0 +1,69 @@
+# Fallback re-SFT of deckfix from base, if the Modal credit never comes: resft-lora.yaml cut to 1 epoch with one
+# folded save at the end, about 14 minutes of 8xH100. Differences from Halo's
+# examples/sft/nemotron_h/nemotron-3.5-lightning-ep8-lora.yaml are marked "deckfix".
+# Launch: modal run sft_modal.py::train (see its docstring)
+
+# --- Model ---
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+moe_balancing: bias_update
+
+# --- Dataset ---
+dataset: /data/train.jsonl            # {"id", "prompt": [system, user, assistant]}, the eval's exact turns
+conversation_field: prompt
+
+# --- Parallelism & MoE precision ---
+expert_parallel_size: 8
+fp32_grad_reduce: true
+
+# --- LoRA (the recipe's targets and rank) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+- up_proj
+- down_proj
+merge_expert_lora_on_save: true       # the save is a servable checkpoint (~59 GiB)
+
+# --- Attention & sequence ---
+# Checklist rows run about 3,300 tokens rendered, so a 16,384 pack holds about four or five.
+packing: true
+max_length: 16384
+
+# --- Training schedule ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1        # deckfix: 8 packed rows a step, about 160 steps an epoch
+num_train_epochs: 1
+
+# --- Optimizer & LR schedule ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 6                       # deckfix: about 4% of the steps
+
+# --- Checkpointing & evaluation ---
+save_strategy: steps
+save_steps: 100000                    # deckfix: past the last step, so only the end of training saves
+save_total_limit: 2
+save_only_model: true
+eval_strategy: "no"                   # deckfix: scored on val with vLLM after training
+output_dir: /ckpt/lightning-lora-resft1
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+enable_efficiency_metrics: true
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 0
+
+# --- Tokens & chat template ---
+# The hub template renders an assistant turn with no reasoning as <think></think> plus its text: the same tokens that
+# follow thinking-off inference's generation prompt, so the loss covers <think></think>, the JSON and <|im_end|>.
+pad_token: <unk>
+assistant_message_template: "<|im_start|>assistant\n"
