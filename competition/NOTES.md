@@ -55,6 +55,7 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 2 | Modal | SFT smoke on 8xH100: 14 LoRA steps, folded save; launch 09:44:23, exit 09:51:54 CST (about 6 min of container) | about $3.5-4.2 at about $0.56/min, paid from Modal's included plan credit |
 | Dec 2 | Modal | Serving the smoke checkpoint on one H100 for 3 cases: 4 min (09:52:12 to 09:56:24 CST) | about $0.28, paid from Modal's included plan credit |
 | Dec 2 | Modal | Billing page check: cycle usage $9.90, matching the rows above; paid from the Starter plan's included $30, $0 charged; $20.10 left; $20 usage limit; competition credit not yet applied | - |
+| Dec 2 | OpenRouter | Gemini 3.8 Flash, test + hard, 160 cases, thinking unbounded, JSON mode; every answer through OpenRouter (the free tier answered none: 503 on all 6 attempts) | $2.949: test $0.0182 a case ($2.178), hard $0.0193 a case ($0.771); the dearest case $0.082 |
 | | | OpenRouter total (key usage) | $0.0572 |
 
 ## Where to query base Nemotron 3.5 Lightning
@@ -176,6 +177,23 @@ Cost and time:
 Harness fixes found by this run:
 - Modal's proxy answers a request older than 150 s with a 303 to a result URL. The client now follows it for as long as the request runs; urllib's default failed every request over 750 s.
 - A model's `replace` body given as a list crashed grading. A malformed edit field is now skipped and logged, like other malformed edits.
+
+## Gemini 3.8 Flash on test and hard, Dec 2
+
+Flash ran all 160 frozen cases through OpenRouter's Google endpoints, with the pilot's settings: the same prompt, JSON mode, thinking unbounded under the 32,768-token cap, the API's default sampling. Every row records its route. Results: `deckfix/results/eval_test+hard_gemini-3.8-flash.{json,md}`; the per-split table is `deckfix/results/comparison_test+hard.md`.
+
+| | Base Lightning, thinking 16k | Base Lightning, thinking off | Gemini 3.8 Flash |
+|---|---|---|---|
+| Test: faulty decks fixed | 21/96 | 2/96 | 96/96 |
+| Test: healthy decks, false alarms | 17/24 | 23/24 | 0/24 |
+| Test: class right (faulty) | 26/96 | 27/96 | 84/96 |
+| Hard: faulty decks fixed | 1/32 | 0/32 | 30/32 |
+| Hard: healthy decks, false alarms | 6/8 | 7/8 | 0/8 |
+| Hard: class right (faulty) | 4/32 | 0/32 | 29/32 |
+| Unparseable (test + hard) | 19 | 10 | 1 |
+| Output tokens (test + hard) | 2.65M | 0.18M | 0.71M |
+
+Flash fixes nearly every deck, so the gap between base Lightning and a strong model is wide on both tiers. One sample per case at its default temperature.
 
 ## LoRA SFT smoke on Modal, Dec 2
 
