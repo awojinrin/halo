@@ -1,0 +1,1227 @@
+{
+ "split": "test",
+ "frozen": true,
+ "seeds": [
+  30000,
+  30162
+ ],
+ "cases": 120,
+ "groups": {
+  "healthy": 24,
+  "c1": 12,
+  "c2": 12,
+  "c4": 12,
+  "c5": 12,
+  "c6": 12,
+  "c7": 12,
+  "c8": 12,
+  "c3": 12
+ },
+ "short_of_target": {},
+ "dropped": {
+  "c3: unfixed deck passes the grader": 5
+ },
+ "split_sha256": "f61c3306e62b7f6ff486ebd1e772f4597c4b0ffbb77051834257ca2d5d71992c",
+ "entries": [
+  {
+   "id": "test_30000_healthy_healthy",
+   "seed": 30000,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 36041,
+   "sha256": "5a2cdafd95eb7f8ab2210c9d783654a79cb90666ee1f58d0988157975ee7a5e2"
+  },
+  {
+   "id": "test_30001_c1_typo",
+   "seed": 30001,
+   "group": "c1",
+   "cls": 1,
+   "variant": "typo",
+   "mode": "repair",
+   "bytes": 13566,
+   "sha256": "f88c91150e7f9d4353060e6a69ae4a64b1620a069f36d8aa849ae7c48ae58e73"
+  },
+  {
+   "id": "test_30002_c2_completion_outside",
+   "seed": 30002,
+   "group": "c2",
+   "cls": 2,
+   "variant": "completion_outside",
+   "mode": "audit",
+   "bytes": 35777,
+   "sha256": "95c62602d5d4dd3c9d1fab76cfd43d7db583619b60a550ebcc481927bfee07d5"
+  },
+  {
+   "id": "test_30004_c4_unit_swap",
+   "seed": 30004,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 29064,
+   "sha256": "fb7b470dfdbc953dae07e1612485a53019c160bcf5fc5073a0d923a05a62eca3"
+  },
+  {
+   "id": "test_30005_c5_perm_x1000",
+   "seed": 30005,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 40470,
+   "sha256": "3793745966687f301043a878eb2d450817595805de1c30335c4ad5d59e8cca0d"
+  },
+  {
+   "id": "test_30006_c6_density_swap",
+   "seed": 30006,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 33166,
+   "sha256": "45f044f5cf969bfce1256ee9b6aedf448a4506e06375e8489a7a18284d63b8f8"
+  },
+  {
+   "id": "test_30007_c7_water_visc_pas",
+   "seed": 30007,
+   "group": "c7",
+   "cls": 7,
+   "variant": "water_visc_pas",
+   "mode": "audit",
+   "bytes": 33767,
+   "sha256": "3a8754eb76c6fd120512da9e2ed39e2dfe6bc617d54d19f695c251ddb227d4c2"
+  },
+  {
+   "id": "test_30008_c8_owc_elevation",
+   "seed": 30008,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_elevation",
+   "mode": "audit",
+   "bytes": 23465,
+   "sha256": "8cde26f8ccd932ce9c97628599ea7f8b770eea41f6a6795c82e1d8688d57d85d"
+  },
+  {
+   "id": "test_30009_healthy_healthy",
+   "seed": 30009,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 29283,
+   "sha256": "620dc363be8a47b16cabdb594dda73e42d2b599828b39b2f4da259e35a78d9c9"
+  },
+  {
+   "id": "test_30010_c1_slash",
+   "seed": 30010,
+   "group": "c1",
+   "cls": 1,
+   "variant": "slash",
+   "mode": "repair",
+   "bytes": 13081,
+   "sha256": "03ee2f57c10a161f2c73bb20224605b415165f7a9e02d74fc123529545a582b5"
+  },
+  {
+   "id": "test_30011_c2_dimens_mismatch",
+   "seed": 30011,
+   "group": "c2",
+   "cls": 2,
+   "variant": "dimens_mismatch",
+   "mode": "repair",
+   "bytes": 12845,
+   "sha256": "680d6840289e4f3004a908699fd3e730f62c3e8c1fb99a51766824f7ac0a385a"
+  },
+  {
+   "id": "test_30012_c3_inj_rate_x1000",
+   "seed": 30012,
+   "group": "c3",
+   "cls": 3,
+   "variant": "inj_rate_x1000",
+   "mode": "audit",
+   "bytes": 42603,
+   "sha256": "d9588d82da530feb6cfabd3277dad071b462b3012d13615fd478f46f8856bd75"
+  },
+  {
+   "id": "test_30013_c4_unit_swap",
+   "seed": 30013,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 37467,
+   "sha256": "f3f3c2f896be1fbfa130f0606ac8ca559d844c99d465eaa88b37339e81f9d568"
+  },
+  {
+   "id": "test_30014_c5_perm_x1000",
+   "seed": 30014,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 34743,
+   "sha256": "fa7cbe2893ecd3fc38e68714154debecbfd1f8d08eb0c52567d210fc202e7525"
+  },
+  {
+   "id": "test_30015_c6_density_swap",
+   "seed": 30015,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 29573,
+   "sha256": "e8f53fd64e4b805f6979364dcd474212d101b2787a0971a8282b757fbc14e40d"
+  },
+  {
+   "id": "test_30016_c7_oil_visc_pas",
+   "seed": 30016,
+   "group": "c7",
+   "cls": 7,
+   "variant": "oil_visc_pas",
+   "mode": "audit",
+   "bytes": 56974,
+   "sha256": "43c69a2789bcac15f437e9f846ba71043402a9d065f0d88d07c8309927f166f2"
+  },
+  {
+   "id": "test_30017_c8_owc_elevation",
+   "seed": 30017,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_elevation",
+   "mode": "audit",
+   "bytes": 21995,
+   "sha256": "a98c2848778b9a788a61d488ddacdaf4faf3aac4b36a241deb8b6da5f2abedd8"
+  },
+  {
+   "id": "test_30018_healthy_healthy",
+   "seed": 30018,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 38085,
+   "sha256": "26299e305d7ef7f6d057e47a581fedd530ae518ded7e6ee941cda7795c9d5e2f"
+  },
+  {
+   "id": "test_30019_c1_section",
+   "seed": 30019,
+   "group": "c1",
+   "cls": 1,
+   "variant": "section",
+   "mode": "repair",
+   "bytes": 11383,
+   "sha256": "bd4d4f9d8d4d35124a089f9020e0fd139781a58e775ac3794e377dcbf3ec0680"
+  },
+  {
+   "id": "test_30020_c2_completion_outside",
+   "seed": 30020,
+   "group": "c2",
+   "cls": 2,
+   "variant": "completion_outside",
+   "mode": "audit",
+   "bytes": 34713,
+   "sha256": "a8d7555552a6cf1ba6d3068e1c4ac3f381203f4acdab574e3a827f8cb2457480"
+  },
+  {
+   "id": "test_30022_c4_unit_swap",
+   "seed": 30022,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 36004,
+   "sha256": "162687e8ab181922159651d52132ae491d0e2d7c5c984c55c2e23298d54970b8"
+  },
+  {
+   "id": "test_30023_c5_perm_div1000",
+   "seed": 30023,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_div1000",
+   "mode": "audit",
+   "bytes": 34086,
+   "sha256": "1d0e644da6addf871be888c7c3fe94c7c00e82f297da70f08108cbe9d84934c2"
+  },
+  {
+   "id": "test_30024_c6_density_swap",
+   "seed": 30024,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 33131,
+   "sha256": "e6aea11eada6cf86fbf0e0f6d696c9342a2019e0c0611ab1ad956472c36dec47"
+  },
+  {
+   "id": "test_30025_c7_water_visc_pas",
+   "seed": 30025,
+   "group": "c7",
+   "cls": 7,
+   "variant": "water_visc_pas",
+   "mode": "audit",
+   "bytes": 34996,
+   "sha256": "aa3e65acc4cd69e78893fcda085d36ec4aaa3dd35877afb31a8b695bde94a832"
+  },
+  {
+   "id": "test_30026_c8_owc_elevation",
+   "seed": 30026,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_elevation",
+   "mode": "audit",
+   "bytes": 26262,
+   "sha256": "1f2f641b40296c5995bff66eca07b5b4e53cc50d49416503c8a2ef473b76528b"
+  },
+  {
+   "id": "test_30027_healthy_healthy",
+   "seed": 30027,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 32506,
+   "sha256": "a8a06f3ea0431f519acf3b67cee8596ee37721c44a4d18550421a9a33c6745b5"
+  },
+  {
+   "id": "test_30028_c1_section",
+   "seed": 30028,
+   "group": "c1",
+   "cls": 1,
+   "variant": "section",
+   "mode": "repair",
+   "bytes": 13593,
+   "sha256": "7d0b7fb264a7e63ba2d182396f324de796513cc671935ad50a3a4976f8c87cfc"
+  },
+  {
+   "id": "test_30029_c2_completion_outside",
+   "seed": 30029,
+   "group": "c2",
+   "cls": 2,
+   "variant": "completion_outside",
+   "mode": "audit",
+   "bytes": 35965,
+   "sha256": "e9051554684a9bbc29b7c7b7a8e9acc1bd005c9c1291f62faad6ea9fc1ddf1b4"
+  },
+  {
+   "id": "test_30030_c3_inj_rate_x1000",
+   "seed": 30030,
+   "group": "c3",
+   "cls": 3,
+   "variant": "inj_rate_x1000",
+   "mode": "audit",
+   "bytes": 41151,
+   "sha256": "5628b6ab201a250f13d2a0b416ed104381282ddc06457b1e15d98e2701a47b3a"
+  },
+  {
+   "id": "test_30031_c4_unit_swap",
+   "seed": 30031,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 27926,
+   "sha256": "8dadbbb6deef5d18957c44fe4a9a3e4bb70beb037bc6bd61895d3f1e1a02a517"
+  },
+  {
+   "id": "test_30032_c5_perm_x1000",
+   "seed": 30032,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 30063,
+   "sha256": "ac2e20bd52918629ecd341719e368e876c28dae030f893ebf66cb7c35de1ee35"
+  },
+  {
+   "id": "test_30033_c6_density_swap",
+   "seed": 30033,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 30383,
+   "sha256": "5aad7dea96994582abd2a8c2d95b59a6d319be47129ba8a1ce0c0d3edb842202"
+  },
+  {
+   "id": "test_30034_c7_water_visc_pas",
+   "seed": 30034,
+   "group": "c7",
+   "cls": 7,
+   "variant": "water_visc_pas",
+   "mode": "audit",
+   "bytes": 33214,
+   "sha256": "a247bf3373eeafd8563191edcb2feec66bbb5a2199c896fc07c665986e92347c"
+  },
+  {
+   "id": "test_30035_c8_owc_elevation",
+   "seed": 30035,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_elevation",
+   "mode": "audit",
+   "bytes": 23485,
+   "sha256": "ff2d2f09bee70cb4423ec4ed4b02c9f083f2f2e986addb3cb9a905a5296ae32d"
+  },
+  {
+   "id": "test_30036_healthy_healthy",
+   "seed": 30036,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 38003,
+   "sha256": "423f2c376a76d86e8e6f117307e271e6d84d30cd6d7321689275087683ed9eed"
+  },
+  {
+   "id": "test_30037_c1_slash",
+   "seed": 30037,
+   "group": "c1",
+   "cls": 1,
+   "variant": "slash",
+   "mode": "repair",
+   "bytes": 13074,
+   "sha256": "a7b167147f4e62618f93f9f5537351f9459f0de77f1683d0b53bd79ee41403d6"
+  },
+  {
+   "id": "test_30038_c2_dimens_mismatch",
+   "seed": 30038,
+   "group": "c2",
+   "cls": 2,
+   "variant": "dimens_mismatch",
+   "mode": "repair",
+   "bytes": 10794,
+   "sha256": "80dea903f44381570f3d7fbd782cb93956cdfb1122efcfb0ce8ce57f4d8f0e83"
+  },
+  {
+   "id": "test_30039_c3_bo_increasing",
+   "seed": 30039,
+   "group": "c3",
+   "cls": 3,
+   "variant": "bo_increasing",
+   "mode": "repair",
+   "bytes": 13334,
+   "sha256": "7b273a544a353ec17c518a31d15757f8c77462ad80a08e0fa6754caad81b27bc"
+  },
+  {
+   "id": "test_30040_c4_unit_swap",
+   "seed": 30040,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 25909,
+   "sha256": "bf3e486d9387841a487d64b0d072b9ba70d1a7b5eb583f045ad04fc15647e714"
+  },
+  {
+   "id": "test_30041_c5_perm_div1000",
+   "seed": 30041,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_div1000",
+   "mode": "audit",
+   "bytes": 40208,
+   "sha256": "176f4bddcdabaaecf909056ba2692782375512f14abfa97c89dac2ef9f346fc9"
+  },
+  {
+   "id": "test_30042_c6_density_swap",
+   "seed": 30042,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 32220,
+   "sha256": "49bee8e2ce613edb7d33f36c63aeed60c5eda85ff20617ec2c4de057f30678bf"
+  },
+  {
+   "id": "test_30043_c7_water_visc_pas",
+   "seed": 30043,
+   "group": "c7",
+   "cls": 7,
+   "variant": "water_visc_pas",
+   "mode": "audit",
+   "bytes": 35472,
+   "sha256": "0c28a5908ebbc2620daff3bff62a0d9afb389df20dbedabc09c632633e6c10b8"
+  },
+  {
+   "id": "test_30044_c8_owc_wrong_unit",
+   "seed": 30044,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_wrong_unit",
+   "mode": "audit",
+   "bytes": 39062,
+   "sha256": "9c89b6f8184fe4a399f96f44da5243d5e1f7933746540e82b34ce569bf235294"
+  },
+  {
+   "id": "test_30045_healthy_healthy",
+   "seed": 30045,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 32855,
+   "sha256": "b35ca020f9a6e0d391a2b6d301e1aff0d9871bcc21fe65ce1339b17edd4c5281"
+  },
+  {
+   "id": "test_30046_c1_typo",
+   "seed": 30046,
+   "group": "c1",
+   "cls": 1,
+   "variant": "typo",
+   "mode": "repair",
+   "bytes": 11616,
+   "sha256": "135015641556c8429333a03468b0daa9c7e3ce9f27d0a3c265239bb245a89908"
+  },
+  {
+   "id": "test_30047_c2_dimens_mismatch",
+   "seed": 30047,
+   "group": "c2",
+   "cls": 2,
+   "variant": "dimens_mismatch",
+   "mode": "repair",
+   "bytes": 10824,
+   "sha256": "a31e71244fc57353ac9c1c9a0e9c72850ec12279825a8bab5883afe4d600eea6"
+  },
+  {
+   "id": "test_30048_c3_bo_increasing",
+   "seed": 30048,
+   "group": "c3",
+   "cls": 3,
+   "variant": "bo_increasing",
+   "mode": "repair",
+   "bytes": 10712,
+   "sha256": "b4ff729265165d00e7d1b94d941620f1b3c01c8a41a4d0e45e1921be5a9c6daa"
+  },
+  {
+   "id": "test_30049_c4_unit_swap",
+   "seed": 30049,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 30330,
+   "sha256": "cd80104752d680f41ba914640613176df4e4776f39a041fde38cd15430f23d47"
+  },
+  {
+   "id": "test_30050_c5_perm_x1000",
+   "seed": 30050,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 44307,
+   "sha256": "0a875cbc3404144eb14d47d3e52b714a9b9ae8ae63538c8108146f82c20ee5ef"
+  },
+  {
+   "id": "test_30051_c6_density_swap",
+   "seed": 30051,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 27702,
+   "sha256": "e8abb9be598ead39a7e4b2fa6b7ecc16bd74d9f6f0ecc3ce246957f0769aa75f"
+  },
+  {
+   "id": "test_30052_c7_oil_visc_pas",
+   "seed": 30052,
+   "group": "c7",
+   "cls": 7,
+   "variant": "oil_visc_pas",
+   "mode": "audit",
+   "bytes": 93937,
+   "sha256": "b2717d49c89e0f10a4eb3f1afa7ba99834184920fcd409472010f9ffd36e2dc5"
+  },
+  {
+   "id": "test_30053_c8_owc_wrong_unit",
+   "seed": 30053,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_wrong_unit",
+   "mode": "audit",
+   "bytes": 34011,
+   "sha256": "2811d7af9055783712f93be45e0c1f524a8d9a4fc1026b7e0cd537e0e252068b"
+  },
+  {
+   "id": "test_30054_healthy_healthy",
+   "seed": 30054,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 37379,
+   "sha256": "e2239d9e5fbc404b1f539d3a5a7ce63206014a24bb008eb309d01aeeab3ba03f"
+  },
+  {
+   "id": "test_30055_c1_typo",
+   "seed": 30055,
+   "group": "c1",
+   "cls": 1,
+   "variant": "typo",
+   "mode": "repair",
+   "bytes": 10705,
+   "sha256": "59e4d0376f665078552464ebb037b4425d2a3cd68fa4ed2dad8d6f101e3dae4f"
+  },
+  {
+   "id": "test_30056_c2_dimens_mismatch",
+   "seed": 30056,
+   "group": "c2",
+   "cls": 2,
+   "variant": "dimens_mismatch",
+   "mode": "repair",
+   "bytes": 10046,
+   "sha256": "26470da112a6c067cce571bb97cf59eb9ad0ecbd1943203ec3e56e866c422c1b"
+  },
+  {
+   "id": "test_30057_c3_bo_increasing",
+   "seed": 30057,
+   "group": "c3",
+   "cls": 3,
+   "variant": "bo_increasing",
+   "mode": "repair",
+   "bytes": 11575,
+   "sha256": "cbf84322c95877cc6a7281b53dd392cac2fa332fdfc8d86bd91b372e8062b54a"
+  },
+  {
+   "id": "test_30058_c4_unit_swap",
+   "seed": 30058,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 32241,
+   "sha256": "010c1e0235304460e42231bc3a3611e8f70cba8f9902d6f0d96ac8cf9a5628e8"
+  },
+  {
+   "id": "test_30059_c5_perm_x1000",
+   "seed": 30059,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 36261,
+   "sha256": "8049f0064ec490321aded1ad4442e4076c6e0e42e7f369e4a257165d9a3dd8e7"
+  },
+  {
+   "id": "test_30060_c6_density_swap",
+   "seed": 30060,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 25205,
+   "sha256": "392616c229734ef4bc10878344467b4801b85d04df9a937c2002a21ad7ae86cf"
+  },
+  {
+   "id": "test_30061_c7_water_visc_pas",
+   "seed": 30061,
+   "group": "c7",
+   "cls": 7,
+   "variant": "water_visc_pas",
+   "mode": "audit",
+   "bytes": 30288,
+   "sha256": "69626fac325063371c43e73491058d42af959cadfc92131bb0e176d8124b5b3e"
+  },
+  {
+   "id": "test_30062_c8_owc_wrong_unit",
+   "seed": 30062,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_wrong_unit",
+   "mode": "audit",
+   "bytes": 30112,
+   "sha256": "6053f7a4508006ff598a13ffa1263837447abc4b6ba57dbb3e0717cffebbab47"
+  },
+  {
+   "id": "test_30063_healthy_healthy",
+   "seed": 30063,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 32392,
+   "sha256": "10899ebbbe492d1731c1db5eb768c35cc2e3b6bef5b647633edefe96b8ec1a10"
+  },
+  {
+   "id": "test_30064_c1_slash",
+   "seed": 30064,
+   "group": "c1",
+   "cls": 1,
+   "variant": "slash",
+   "mode": "repair",
+   "bytes": 11980,
+   "sha256": "eb01866b5c4762f4ecbeb33f8973946f7666f59a66b1b75228cca9920fc37c85"
+  },
+  {
+   "id": "test_30065_c2_dimens_mismatch",
+   "seed": 30065,
+   "group": "c2",
+   "cls": 2,
+   "variant": "dimens_mismatch",
+   "mode": "repair",
+   "bytes": 12692,
+   "sha256": "71346b97f8a596bf32a5b7f22ad952f36233f04fcd1b6458bd974707bf79c613"
+  },
+  {
+   "id": "test_30066_c3_bo_increasing",
+   "seed": 30066,
+   "group": "c3",
+   "cls": 3,
+   "variant": "bo_increasing",
+   "mode": "repair",
+   "bytes": 12645,
+   "sha256": "9eac5fe5fb7f3322a9e63d75843d1b6fae1fb0e5e1032758ed0a6862f7fe384e"
+  },
+  {
+   "id": "test_30067_c4_unit_swap",
+   "seed": 30067,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 31619,
+   "sha256": "0f82549cd4bea22259ee6107c5aea66767baa9e5c76aa7e20c0c56d15a2585ba"
+  },
+  {
+   "id": "test_30068_c5_perm_x1000",
+   "seed": 30068,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 38755,
+   "sha256": "0bb1de9c6ff0192f881efdbfcfe2e2808f485a3ac52928c1e727e5a12426e78b"
+  },
+  {
+   "id": "test_30069_c6_density_swap",
+   "seed": 30069,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 25932,
+   "sha256": "6b4d1ac121e9e1199eb7ae3fffcaa6b0999bcc1bd57d56d5d3a547990ec2f2f2"
+  },
+  {
+   "id": "test_30070_c7_oil_visc_pas",
+   "seed": 30070,
+   "group": "c7",
+   "cls": 7,
+   "variant": "oil_visc_pas",
+   "mode": "audit",
+   "bytes": 29142,
+   "sha256": "76a733cfe47c28d6abbb63d77084ac6a91e853b5e063feb345397e431df91717"
+  },
+  {
+   "id": "test_30071_c8_owc_elevation",
+   "seed": 30071,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_elevation",
+   "mode": "audit",
+   "bytes": 29334,
+   "sha256": "4f3084c00680779ae13a94d0cd12a7c2763ec555eb3201b4bb218234672eec63"
+  },
+  {
+   "id": "test_30072_healthy_healthy",
+   "seed": 30072,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 28247,
+   "sha256": "ae44d086f26f4617c5c8aaebdb05d0ad58ce93e4778ace1f82d81b24c2b62024"
+  },
+  {
+   "id": "test_30073_c1_section",
+   "seed": 30073,
+   "group": "c1",
+   "cls": 1,
+   "variant": "section",
+   "mode": "repair",
+   "bytes": 12637,
+   "sha256": "9488bd29f3fc5907139b3851edd94466206df1edb579b90fede8db79b574ee35"
+  },
+  {
+   "id": "test_30074_c2_completion_outside",
+   "seed": 30074,
+   "group": "c2",
+   "cls": 2,
+   "variant": "completion_outside",
+   "mode": "audit",
+   "bytes": 30304,
+   "sha256": "3f22a89b29bedb542fccbbddfff442f646fbc80c6db07064529364184cb4daf2"
+  },
+  {
+   "id": "test_30075_c3_inj_rate_x1000",
+   "seed": 30075,
+   "group": "c3",
+   "cls": 3,
+   "variant": "inj_rate_x1000",
+   "mode": "audit",
+   "bytes": 47044,
+   "sha256": "a26a2c0c460f390084fa9dfce62f6c84f180a692d4c9d13feab9c7ec274294df"
+  },
+  {
+   "id": "test_30076_c4_unit_swap",
+   "seed": 30076,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 31749,
+   "sha256": "c43dd88fe1b8999f9c98f4b47082819dd162a35202d2b9b9d3683cd9f7c89e59"
+  },
+  {
+   "id": "test_30077_c5_perm_x1000",
+   "seed": 30077,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 29149,
+   "sha256": "de598ebb144c4bdb8a468d0a32ad6dc9fdea6f0c5d89f67a186c3fc133058a22"
+  },
+  {
+   "id": "test_30078_c6_density_swap",
+   "seed": 30078,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 29993,
+   "sha256": "fb9ea254db7cc9ea5dd1fa2a4e24cc3bc37a7d1733c84ff3e3c569d1e37b8905"
+  },
+  {
+   "id": "test_30079_c7_oil_visc_pas",
+   "seed": 30079,
+   "group": "c7",
+   "cls": 7,
+   "variant": "oil_visc_pas",
+   "mode": "audit",
+   "bytes": 58686,
+   "sha256": "badb8df0a08f2881f70e674ceabd690fa4fd860dbb9674a591854242835c8221"
+  },
+  {
+   "id": "test_30080_c8_owc_wrong_unit",
+   "seed": 30080,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_wrong_unit",
+   "mode": "audit",
+   "bytes": 26809,
+   "sha256": "5b0033b3fbb986b507af88560aeeb778934587278acd78242cf1d8b565e7c437"
+  },
+  {
+   "id": "test_30081_healthy_healthy",
+   "seed": 30081,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 29122,
+   "sha256": "9371888068309c3aea6aa011d121f1b8af2f4d96f1f0d89914ca700ca203faf4"
+  },
+  {
+   "id": "test_30082_c1_section",
+   "seed": 30082,
+   "group": "c1",
+   "cls": 1,
+   "variant": "section",
+   "mode": "repair",
+   "bytes": 12743,
+   "sha256": "53f9532337954c5d02f6ffe92a7322803a7b7cb38fee407b48252338acbe8f5c"
+  },
+  {
+   "id": "test_30083_c2_dimens_mismatch",
+   "seed": 30083,
+   "group": "c2",
+   "cls": 2,
+   "variant": "dimens_mismatch",
+   "mode": "repair",
+   "bytes": 10879,
+   "sha256": "267cf1cd562df1c436871306ece540f5af78babc513369e27f912f2a4d7ddf2d"
+  },
+  {
+   "id": "test_30085_c4_unit_swap",
+   "seed": 30085,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 33829,
+   "sha256": "46e104fa5eb2bfd09c9ad93425da047bb2801acdfde545fcbfa3ab9c6f2279f8"
+  },
+  {
+   "id": "test_30086_c5_perm_x1000",
+   "seed": 30086,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 31404,
+   "sha256": "75ca19527c101949a4dc382fda019b7989a1bde8c32dad6c1474d2b05ecfa0b6"
+  },
+  {
+   "id": "test_30087_c6_density_swap",
+   "seed": 30087,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 31290,
+   "sha256": "ad9464cedf1e38b0709bdabf67a1b9643a30ba521c359bf9fd34418edb94f505"
+  },
+  {
+   "id": "test_30088_c7_water_visc_pas",
+   "seed": 30088,
+   "group": "c7",
+   "cls": 7,
+   "variant": "water_visc_pas",
+   "mode": "audit",
+   "bytes": 29875,
+   "sha256": "83dc2d00bda90d74e76088c6e4533d52a854d3e525beda494b7567929c87f9b2"
+  },
+  {
+   "id": "test_30089_c8_owc_elevation",
+   "seed": 30089,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_elevation",
+   "mode": "audit",
+   "bytes": 25038,
+   "sha256": "7686a94cdc0690d3680ac81051d721e95ddf9d8c5077749fabcaeaa8467aaa44"
+  },
+  {
+   "id": "test_30090_healthy_healthy",
+   "seed": 30090,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 29810,
+   "sha256": "6294187620b563c4639df00c6ddb67b83cf21953adf7bd7b3009a6b7c606b582"
+  },
+  {
+   "id": "test_30091_c1_slash",
+   "seed": 30091,
+   "group": "c1",
+   "cls": 1,
+   "variant": "slash",
+   "mode": "repair",
+   "bytes": 12207,
+   "sha256": "ec7c371ca907fa2183867a54ed6c74ed6771581b57aa46ef03a78399d0973127"
+  },
+  {
+   "id": "test_30092_c2_completion_outside",
+   "seed": 30092,
+   "group": "c2",
+   "cls": 2,
+   "variant": "completion_outside",
+   "mode": "audit",
+   "bytes": 29906,
+   "sha256": "efbf8140e0a0426e21097f6177d587b83b6610d0a652a2de123e8001ae724403"
+  },
+  {
+   "id": "test_30093_c3_inj_rate_x1000",
+   "seed": 30093,
+   "group": "c3",
+   "cls": 3,
+   "variant": "inj_rate_x1000",
+   "mode": "audit",
+   "bytes": 37120,
+   "sha256": "017ebe47523a5ef3d24cd3a88c57574e2f7fd02d887871c8da8759b265b36ef8"
+  },
+  {
+   "id": "test_30094_c4_unit_swap",
+   "seed": 30094,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 35103,
+   "sha256": "51a42c396b8e5f8444551e8b3ce8a213f6906c7b2efb8e0cc5f2778831ce8800"
+  },
+  {
+   "id": "test_30095_c5_perm_x1000",
+   "seed": 30095,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 37045,
+   "sha256": "49adb39def783798ea82852544a3a1598727af7566e6c16d06ab32799e090653"
+  },
+  {
+   "id": "test_30096_c6_density_swap",
+   "seed": 30096,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 24886,
+   "sha256": "9e48f95f96c2be7dde08b7276dac304cbbdec41174c6b01372ce9cb1a271f3dd"
+  },
+  {
+   "id": "test_30097_c7_water_visc_pas",
+   "seed": 30097,
+   "group": "c7",
+   "cls": 7,
+   "variant": "water_visc_pas",
+   "mode": "audit",
+   "bytes": 39266,
+   "sha256": "18cf809ad23aab47725f148b4adfa0344b6c1c337cceb8a8acfe2a1ac534d2b1"
+  },
+  {
+   "id": "test_30098_c8_owc_wrong_unit",
+   "seed": 30098,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_wrong_unit",
+   "mode": "audit",
+   "bytes": 23367,
+   "sha256": "bd1ad20aeb4f4ab2c1d2aabe30b2a06684b0999ddc78d5b4be06414f17467bdb"
+  },
+  {
+   "id": "test_30099_healthy_healthy",
+   "seed": 30099,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 27354,
+   "sha256": "a528e2a3cb8268693d4a0098c79643432b9cf175b92059238231bb08103d9d11"
+  },
+  {
+   "id": "test_30100_c1_typo",
+   "seed": 30100,
+   "group": "c1",
+   "cls": 1,
+   "variant": "typo",
+   "mode": "repair",
+   "bytes": 12624,
+   "sha256": "4bfba2b10f69a34f135034474c0b40944f0cf6fdb16539c5c2f0e8442a134e2f"
+  },
+  {
+   "id": "test_30101_c2_completion_outside",
+   "seed": 30101,
+   "group": "c2",
+   "cls": 2,
+   "variant": "completion_outside",
+   "mode": "audit",
+   "bytes": 36308,
+   "sha256": "fb2aa9dc70efee7518548668a0120d676e7c44e7e5aab00e689698d7a88e1294"
+  },
+  {
+   "id": "test_30102_c3_inj_rate_x1000",
+   "seed": 30102,
+   "group": "c3",
+   "cls": 3,
+   "variant": "inj_rate_x1000",
+   "mode": "audit",
+   "bytes": 38401,
+   "sha256": "1875d7401ce8283f119ee5ef8e3942453fe557bcb075d9ca0320eb1e8eca5f3a"
+  },
+  {
+   "id": "test_30103_c4_unit_swap",
+   "seed": 30103,
+   "group": "c4",
+   "cls": 4,
+   "variant": "unit_swap",
+   "mode": "audit",
+   "bytes": 34689,
+   "sha256": "ea3401a11c79de0fe24e909dd381fb3a92337857df2e33ac3e323c4ee62d4f64"
+  },
+  {
+   "id": "test_30104_c5_perm_x1000",
+   "seed": 30104,
+   "group": "c5",
+   "cls": 5,
+   "variant": "perm_x1000",
+   "mode": "audit",
+   "bytes": 30165,
+   "sha256": "6446b24623d78e44ea2a57fa8c3235adacd4530745bbd1a9001ed8df8da8ba7a"
+  },
+  {
+   "id": "test_30105_c6_density_swap",
+   "seed": 30105,
+   "group": "c6",
+   "cls": 6,
+   "variant": "density_swap",
+   "mode": "audit",
+   "bytes": 37746,
+   "sha256": "f1d84991188e15f9bbbb51a3bb2832a8f1304371a3172feca69c9ce588036841"
+  },
+  {
+   "id": "test_30106_c7_oil_visc_pas",
+   "seed": 30106,
+   "group": "c7",
+   "cls": 7,
+   "variant": "oil_visc_pas",
+   "mode": "audit",
+   "bytes": 41251,
+   "sha256": "2051f97397c722d94d9118c5136e3cfded2a466d3a96293fa22e2a68e39e9052"
+  },
+  {
+   "id": "test_30107_c8_owc_elevation",
+   "seed": 30107,
+   "group": "c8",
+   "cls": 8,
+   "variant": "owc_elevation",
+   "mode": "audit",
+   "bytes": 29064,
+   "sha256": "8a69d802c76054fe07c4f2ffe9c74dd2127df416ec9e0fe449244309977cc5f5"
+  },
+  {
+   "id": "test_30108_healthy_healthy",
+   "seed": 30108,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 31773,
+   "sha256": "c85412675c26b6b3ae1ad4efd16a10fdca5522300f52d7a74f184334166a22c7"
+  },
+  {
+   "id": "test_30111_c3_bo_increasing",
+   "seed": 30111,
+   "group": "c3",
+   "cls": 3,
+   "variant": "bo_increasing",
+   "mode": "repair",
+   "bytes": 12264,
+   "sha256": "139019b9b10b6332e45d4acc0eb51c6cc2d79d350fd539aacfb22c0eef1ab12f"
+  },
+  {
+   "id": "test_30117_healthy_healthy",
+   "seed": 30117,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 27424,
+   "sha256": "bc5ed9af88571acd0f424340c6f2aa7b9ea29f2596a2086e8307f3d47852a922"
+  },
+  {
+   "id": "test_30126_healthy_healthy",
+   "seed": 30126,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 39169,
+   "sha256": "362629bf96258b1c0b55dba456dfa85daa61e1677e0412d3cdffe55abe6115c7"
+  },
+  {
+   "id": "test_30129_c3_inj_rate_x1000",
+   "seed": 30129,
+   "group": "c3",
+   "cls": 3,
+   "variant": "inj_rate_x1000",
+   "mode": "audit",
+   "bytes": 52455,
+   "sha256": "5d12fe9e125b0b4aceaebc0f64ca4df17dcde331f11f8689d3d88c29f50a2838"
+  },
+  {
+   "id": "test_30135_healthy_healthy",
+   "seed": 30135,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 36132,
+   "sha256": "00c6d28004ca578fd370d16581ad6aed52c0037687d2f0438f6f37af383fb631"
+  },
+  {
+   "id": "test_30138_c3_inj_rate_x1000",
+   "seed": 30138,
+   "group": "c3",
+   "cls": 3,
+   "variant": "inj_rate_x1000",
+   "mode": "audit",
+   "bytes": 46189,
+   "sha256": "8869c3ad346dddcfac45551d25eaef7078a6efb8333fe6654ee98cb094748ece"
+  },
+  {
+   "id": "test_30144_healthy_healthy",
+   "seed": 30144,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 30301,
+   "sha256": "cf94697dbeccaac4c065d299c43937d2bf150fe9ee79e8ec3b8209c3a2e9793b"
+  },
+  {
+   "id": "test_30146_healthy_healthy",
+   "seed": 30146,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 32362,
+   "sha256": "80143c535b5f93839e78e8115c885d113db45d3a6bfcd8540521bfee25a0753a"
+  },
+  {
+   "id": "test_30148_healthy_healthy",
+   "seed": 30148,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 29140,
+   "sha256": "cbadfd938f80e3d2628fd78ab2f4457c745a1182ae360e11805b605a63e6a44d"
+  },
+  {
+   "id": "test_30150_healthy_healthy",
+   "seed": 30150,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 35998,
+   "sha256": "7d619679a2bf7fabe001a157b506564c0e36def17da98559ca7cdeb64d2565c5"
+  },
+  {
+   "id": "test_30152_healthy_healthy",
+   "seed": 30152,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 31368,
+   "sha256": "be55d4cb6ea2b8a96fa64e50618070cbe14f66ab214adf80cd11bcab85d6d513"
+  },
+  {
+   "id": "test_30154_healthy_healthy",
+   "seed": 30154,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 29181,
+   "sha256": "d1455b38549c7df59946dd554251f7d3633ebc5340bd9806ec6ef4f677f032c8"
+  },
+  {
+   "id": "test_30155_healthy_healthy",
+   "seed": 30155,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 35861,
+   "sha256": "bc29f5c52861f8b801c7d1d94dd7a310f6dfe5121695fe36e40d611ac45fe3d7"
+  },
+  {
+   "id": "test_30156_healthy_healthy",
+   "seed": 30156,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 29631,
+   "sha256": "dc1b32f6cdaf5198250117bf6b38ba0845cec4d025a14f79da42476242aabcfd"
+  }
+ ]
+}

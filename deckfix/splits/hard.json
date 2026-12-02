@@ -1,0 +1,447 @@
+{
+ "split": "hard",
+ "frozen": true,
+ "seeds": [
+  40000,
+  40054
+ ],
+ "cases": 40,
+ "groups": {
+  "healthy": 8,
+  "two_fault": 8,
+  "unit_slip": 8,
+  "owc_layer": 8,
+  "krw_endpoint": 8
+ },
+ "short_of_target": {},
+ "dropped": {
+  "owc_layer: injector: owc_layer_down: the moved contact would leave the ": 3
+ },
+ "split_sha256": "472fcbe21adb2eaea9dbc4acd5d438ac7c84580e57058f61cf2f726802c7363d",
+ "entries": [
+  {
+   "id": "hard_40000_healthy_healthy",
+   "seed": 40000,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 36667,
+   "sha256": "5694044fa5ba466dbaf1323f6d9bf215068a5468d9c2e3812ecc6de3f3ccadce"
+  },
+  {
+   "id": "hard_40001_two_fault_perm_x1000_owc_elevation",
+   "seed": 40001,
+   "group": "two_fault",
+   "cls": [
+    5,
+    8
+   ],
+   "variant": "perm_x1000+owc_elevation",
+   "mode": "audit",
+   "bytes": 24469,
+   "sha256": "3ceed5aaeb2dad8af090e23e3695012ea937a244fb45333e8d9744536c67ad15"
+  },
+  {
+   "id": "hard_40002_unit_slip_equil_pressure_unit",
+   "seed": 40002,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "equil_pressure_unit",
+   "mode": "audit",
+   "bytes": 42692,
+   "sha256": "0246f50fdf4060fad8b71cfc5fd3eeac7848b205b7d903d1059a41ff78e8cb62"
+  },
+  {
+   "id": "hard_40003_owc_layer_owc_layer_up",
+   "seed": 40003,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_up",
+   "mode": "audit",
+   "bytes": 31810,
+   "sha256": "a59f4d07aef7b26454fda1b5650d7bc29731e88fa364d1ffc51e2991908b2591"
+  },
+  {
+   "id": "hard_40004_krw_endpoint_krw_endpoint_half",
+   "seed": 40004,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 29504,
+   "sha256": "62c8369cbe4b9fd1ec904277e33fd27d25a4eb178c4c39d348a834b8a0ceddd3"
+  },
+  {
+   "id": "hard_40005_healthy_healthy",
+   "seed": 40005,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 36601,
+   "sha256": "84b768ad9b77b8fa6dbff7f363867043086f81396f6678254d47b2aa3ec4d17f"
+  },
+  {
+   "id": "hard_40006_two_fault_perm_div1000_oil_visc_pas",
+   "seed": 40006,
+   "group": "two_fault",
+   "cls": [
+    5,
+    7
+   ],
+   "variant": "perm_div1000+oil_visc_pas",
+   "mode": "audit",
+   "bytes": 31611,
+   "sha256": "3a961abf0b3f45f3f9aa404620ecad82148236685886928b864f0071f868bc78"
+  },
+  {
+   "id": "hard_40007_unit_slip_inj_rate_unit",
+   "seed": 40007,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "inj_rate_unit",
+   "mode": "audit",
+   "bytes": 28673,
+   "sha256": "78c9165565924b78bb8689ce283ca9a4695d3b63e4beeaee3003da9b02865b30"
+  },
+  {
+   "id": "hard_40008_owc_layer_owc_layer_up",
+   "seed": 40008,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_up",
+   "mode": "audit",
+   "bytes": 35340,
+   "sha256": "7515878b6dad298c479bda4a95e621469702893a27a64440f2a1f1cf3ad1b7d6"
+  },
+  {
+   "id": "hard_40009_krw_endpoint_krw_endpoint_half",
+   "seed": 40009,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 38930,
+   "sha256": "67bb40a81bd8e1a8c43cca14a035c97ef2094c98cf03cb7ff45ba3e4d100ccf9"
+  },
+  {
+   "id": "hard_40010_healthy_healthy",
+   "seed": 40010,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 32288,
+   "sha256": "9d225917617d15264e669409aadd73495a82cb62989f7f1f0b45db6c4ec0151f"
+  },
+  {
+   "id": "hard_40011_two_fault_density_swap_owc_elevation",
+   "seed": 40011,
+   "group": "two_fault",
+   "cls": [
+    6,
+    8
+   ],
+   "variant": "density_swap+owc_elevation",
+   "mode": "audit",
+   "bytes": 34075,
+   "sha256": "455432bc57f03a8ac11b52b6f557fb22008184d69298c7633b2234d05408d4ed"
+  },
+  {
+   "id": "hard_40012_unit_slip_inj_rate_unit",
+   "seed": 40012,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "inj_rate_unit",
+   "mode": "audit",
+   "bytes": 36234,
+   "sha256": "a679e2a41dee6d611ef6f1ef6f65c38cc418203524886b02b3936904999949b0"
+  },
+  {
+   "id": "hard_40013_owc_layer_owc_layer_down",
+   "seed": 40013,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_down",
+   "mode": "audit",
+   "bytes": 36833,
+   "sha256": "477681202da769ffa27ac79e65017fc2f7ebc2aa3654985e24b3c64e8b5fadf9"
+  },
+  {
+   "id": "hard_40014_krw_endpoint_krw_endpoint_half",
+   "seed": 40014,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 37792,
+   "sha256": "a4beba7534f7b7ac785820a0a8a11cd144a7814676886a5a6d864bfe0c07584b"
+  },
+  {
+   "id": "hard_40015_healthy_healthy",
+   "seed": 40015,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 33942,
+   "sha256": "87906454433bf271a7381811ef16caa92cc500d985e82ecbe8a5c089ceea9df8"
+  },
+  {
+   "id": "hard_40016_two_fault_density_swap_perm_x1000",
+   "seed": 40016,
+   "group": "two_fault",
+   "cls": [
+    6,
+    5
+   ],
+   "variant": "density_swap+perm_x1000",
+   "mode": "audit",
+   "bytes": 24377,
+   "sha256": "888fd7852b39f3c2fb0ba09697ec9bf95fcad98781a051c9891190bd7a566c56"
+  },
+  {
+   "id": "hard_40017_unit_slip_density_unit",
+   "seed": 40017,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "density_unit",
+   "mode": "audit",
+   "bytes": 27704,
+   "sha256": "338f2af4cb5e1b6bf958c55d42adc5f28bf68f9945eebc2ba05a52615b74a3ab"
+  },
+  {
+   "id": "hard_40019_krw_endpoint_krw_endpoint_half",
+   "seed": 40019,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 29960,
+   "sha256": "506dcf3c79454dd2a247963c44898e8c218bfdbfd95e7f7a90b047979d1b2071"
+  },
+  {
+   "id": "hard_40020_healthy_healthy",
+   "seed": 40020,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 32414,
+   "sha256": "0f02ef14d44cb2e4c12872ef97c8bb1d0496327b3e778783557e72017537d91a"
+  },
+  {
+   "id": "hard_40021_two_fault_perm_x1000_water_visc_pas",
+   "seed": 40021,
+   "group": "two_fault",
+   "cls": [
+    5,
+    7
+   ],
+   "variant": "perm_x1000+water_visc_pas",
+   "mode": "audit",
+   "bytes": 37225,
+   "sha256": "e02b4cf42feed7ae4153c1cbdcc171331a433c04ce2034e88195c99ea8c4e25b"
+  },
+  {
+   "id": "hard_40022_unit_slip_inj_rate_unit",
+   "seed": 40022,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "inj_rate_unit",
+   "mode": "audit",
+   "bytes": 29221,
+   "sha256": "f0af6b00f43720c026393f83cd471d59165a8d361395e564477c5472fd0be6ae"
+  },
+  {
+   "id": "hard_40023_owc_layer_owc_layer_up",
+   "seed": 40023,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_up",
+   "mode": "audit",
+   "bytes": 30357,
+   "sha256": "13e936c7a2c0925e5982f13f743e3208711a9ffe9d4a487f95d3ea2a14c7d269"
+  },
+  {
+   "id": "hard_40024_krw_endpoint_krw_endpoint_half",
+   "seed": 40024,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 36553,
+   "sha256": "7dd6401619b8025b79fe2e44ed2453f477f2f2c565282604fb76bd4c6fee1032"
+  },
+  {
+   "id": "hard_40025_healthy_healthy",
+   "seed": 40025,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 37066,
+   "sha256": "2fe220e8575a723da2f2e03814733679e8eaaee884e698416026cd81184b06df"
+  },
+  {
+   "id": "hard_40026_two_fault_perm_x1000_oil_visc_pas",
+   "seed": 40026,
+   "group": "two_fault",
+   "cls": [
+    5,
+    7
+   ],
+   "variant": "perm_x1000+oil_visc_pas",
+   "mode": "audit",
+   "bytes": 443524,
+   "sha256": "ddd4fdf9af2d704b155307f27777888f42b120f11b792e0da856b77e782ee7d4"
+  },
+  {
+   "id": "hard_40027_unit_slip_tops_unit",
+   "seed": 40027,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "tops_unit",
+   "mode": "audit",
+   "bytes": 33997,
+   "sha256": "ed941b12aa5ad4508c60094f488350e02139edc3d7a7e110a6d89b9cd7e67713"
+  },
+  {
+   "id": "hard_40028_owc_layer_owc_layer_up",
+   "seed": 40028,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_up",
+   "mode": "audit",
+   "bytes": 31294,
+   "sha256": "e9745a2ccf6575ff7e397b17c917f19b4926524c814022ba1143fc73a9a7ddbd"
+  },
+  {
+   "id": "hard_40029_krw_endpoint_krw_endpoint_half",
+   "seed": 40029,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 38417,
+   "sha256": "a70592d3cd0ade0804ccac59adf81650ee346867d4b05cd9b917f40314033f1c"
+  },
+  {
+   "id": "hard_40030_healthy_healthy",
+   "seed": 40030,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 36961,
+   "sha256": "b42a2e218b5b2e7a54ec19bdfa6b8f534b1a7287abec07d50b1ba2f3b1c4b981"
+  },
+  {
+   "id": "hard_40031_two_fault_owc_elevation_density_swap",
+   "seed": 40031,
+   "group": "two_fault",
+   "cls": [
+    8,
+    6
+   ],
+   "variant": "owc_elevation+density_swap",
+   "mode": "audit",
+   "bytes": 38393,
+   "sha256": "85e4ebb3b64aad966f692efd9e33bc28bff27e55342ecb1b9271d905a7ff4a6f"
+  },
+  {
+   "id": "hard_40032_unit_slip_inj_rate_unit",
+   "seed": 40032,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "inj_rate_unit",
+   "mode": "audit",
+   "bytes": 29662,
+   "sha256": "a76b65a0f0e1f5286bfd6520ee16e24e580ca2c23f2f198636fc029b7f10c17c"
+  },
+  {
+   "id": "hard_40033_owc_layer_owc_layer_up",
+   "seed": 40033,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_up",
+   "mode": "audit",
+   "bytes": 34656,
+   "sha256": "664981deff4203a599fe0468126bd023db152e7f707be1988457b5304814d5d6"
+  },
+  {
+   "id": "hard_40034_krw_endpoint_krw_endpoint_half",
+   "seed": 40034,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 32483,
+   "sha256": "8afd213069711f9a0872fddf53303afca89d2c9493f9c905ca2ef40050619af1"
+  },
+  {
+   "id": "hard_40035_healthy_healthy",
+   "seed": 40035,
+   "group": "healthy",
+   "cls": 0,
+   "variant": "healthy",
+   "mode": "audit",
+   "bytes": 34593,
+   "sha256": "410503efac9dd753afcafc46c7b4e83b044e229feaf7a936ad81f0a8ec0b67ac"
+  },
+  {
+   "id": "hard_40036_two_fault_perm_x1000_owc_elevation",
+   "seed": 40036,
+   "group": "two_fault",
+   "cls": [
+    5,
+    8
+   ],
+   "variant": "perm_x1000+owc_elevation",
+   "mode": "audit",
+   "bytes": 25048,
+   "sha256": "35b7eb1102a11128ecd539a4780086f33bd81c38c28be21f4655b8bba2faef7d"
+  },
+  {
+   "id": "hard_40037_unit_slip_equil_pressure_unit",
+   "seed": 40037,
+   "group": "unit_slip",
+   "cls": 4,
+   "variant": "equil_pressure_unit",
+   "mode": "audit",
+   "bytes": 37033,
+   "sha256": "348f948d2f351b7f604fc63dfdbc520fa4f575d6bfd8411da16ebab3435d4522"
+  },
+  {
+   "id": "hard_40038_owc_layer_owc_layer_down",
+   "seed": 40038,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_down",
+   "mode": "audit",
+   "bytes": 36467,
+   "sha256": "e789044efa0cb3880d57deacd349566a1da8d0b0f6c8c20c0ffb82819be6be0d"
+  },
+  {
+   "id": "hard_40039_krw_endpoint_krw_endpoint_half",
+   "seed": 40039,
+   "group": "krw_endpoint",
+   "cls": 9,
+   "variant": "krw_endpoint_half",
+   "mode": "audit",
+   "bytes": 32312,
+   "sha256": "028e878e837fc3c183b8d35e310755932ddb007a2d99aca73d9eeeda5f834a77"
+  },
+  {
+   "id": "hard_40043_owc_layer_owc_layer_up",
+   "seed": 40043,
+   "group": "owc_layer",
+   "cls": 8,
+   "variant": "owc_layer_up",
+   "mode": "audit",
+   "bytes": 34981,
+   "sha256": "fcdfe9babac6eff24ba645742874d31366992a0b4599e25e66d5dd7c52a80091"
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "value_diversity": {
+  "contact_depth | replace EQUIL": {
+   "n": 598,
+   "distinct": 598,
+   "top_share": 0.002
+  },
+  "convergence | replace PVDO": {
+   "n": 273,
+   "distinct": 273,
+   "top_share": 0.004
+  },
+  "convergence | replace WCONINJE": {
+   "n": 316,
+   "distinct": 316,
+   "top_share": 0.003
+  },
+  "convergence | scale ROCK": {
+   "n": 9,
+   "distinct": 1,
+   "top_share": 1.0
+  },
+  "deck_structure | delete SWOF": {
+   "n": 205,
+   "distinct": 1,
+   "top_share": 1.0
+  },
+  "deck_structure | insert SWOF": {
+   "n": 205,
+   "distinct": 1,
+   "top_share": 1.0
+  },
+  "deck_structure | rename DENSTIY": {
+   "n": 188,
+   "distinct": 1,
+   "top_share": 1.0
+  },
+  "deck_structure | replace DENSITY": {
+   "n": 205,
+   "distinct": 205,
+   "top_share": 0.005
+  },
+  "fluid_density | replace DENSITY": {
+   "n": 598,
+   "distinct": 598,
+   "top_share": 0.002
+  },
+  "grid_and_wells | replace COMPDAT": {
+   "n": 6,
+   "distinct": 6,
+   "top_share": 0.167
+  },
+  "grid_and_wells | replace DIMENS": {
+   "n": 6,
+   "distinct": 6,
+   "top_share": 0.167
+  },
+  "permeability_scale | scale PERMX": {
+   "n": 598,
+   "distinct": 2,
+   "top_share": 0.508
+  },
+  "unit_system | rename FIELD": {
+   "n": 292,
+   "distinct": 1,
+   "top_share": 1.0
+  },
+  "unit_system | rename METRIC": {
+   "n": 306,
+   "distinct": 1,
+   "top_share": 1.0
+  },
+  "viscosity_scale | replace PVDO": {
+   "n": 5,
+   "distinct": 5,
+   "top_share": 0.2
+  },
+  "viscosity_scale | replace PVTW": {
+   "n": 7,
+   "distinct": 7,
+   "top_share": 0.143
+  }
+ },
+ "lookup_baseline": {
+  "val": {
+   "valid": 158,
+   "n": 398,
+   "faulty_valid": 78,
+   "faulty_n": 318,
+   "per_class": {
+    "contact_depth": "0/53",
+    "convergence": "3/53",
+    "deck_structure": "20/53",
+    "fluid_density": "4/53",
+    "healthy": "80/80",
+    "permeability_scale": "26/53",
+    "unit_system": "25/53"
+   }
+  },
+  "hard": {
+   "valid": 8,
+   "n": 40,
+   "faulty_valid": 0,
+   "faulty_n": 32,
+   "per_class": {
+    "contact_depth": "0/8",
+    "contact_depth+fluid_density": "0/1",
+    "fluid_density+contact_depth": "0/1",
+    "fluid_density+permeability_scale": "0/1",
+    "healthy": "8/8",
+    "permeability_scale+contact_depth": "0/2",
+    "permeability_scale+viscosity_scale": "0/3",
+    "relperm_endpoint": "0/8",
+    "unit_system": "0/8"
+   }
+  }
+ },
+ "base_diversity": {
+  "per_split": {
+   "train": {
+    "cases": 3998,
+    "base_decks": 3998,
+    "param_sets": 3998
+   },
+   "val": {
+    "cases": 398,
+    "base_decks": 398,
+    "param_sets": 398
+   },
+   "test": {
+    "cases": 120,
+    "base_decks": 120,
+    "param_sets": 120
+   },
+   "hard": {
+    "cases": 40,
+    "base_decks": 40,
+    "param_sets": 40
+   }
+  },
+  "overlaps": {
+   "train~val": {
+    "base_decks": 0,
+    "param_sets": 0,
+    "normalized_decks": 0
+   },
+   "train~test": {
+    "base_decks": 0,
+    "param_sets": 0,
+    "normalized_decks": 0
+   },
+   "train~hard": {
+    "base_decks": 0,
+    "param_sets": 0,
+    "normalized_decks": 0
+   },
+   "val~test": {
+    "base_decks": 0,
+    "param_sets": 0,
+    "normalized_decks": 0
+   },
+   "val~hard": {
+    "base_decks": 0,
+    "param_sets": 0,
+    "normalized_decks": 0
+   },
+   "test~hard": {
+    "base_decks": 0,
+    "param_sets": 0,
+    "normalized_decks": 0
+   }
+  },
+  "nearest_train_jaccard": {
+   "val": {
+    "max": 0.134,
+    "median": 0.08
+   },
+   "test": {
+    "max": 0.132,
+    "median": 0.077
+   },
+   "hard": {
+    "max": 0.125,
+    "median": 0.075
+   }
+  },
+  "train_pair_jaccard": {
+   "median": 0.046,
+   "max": 0.096
+  },
+  "train_nearest_neighbour_jaccard": {
+   "median": 0.077,
+   "max": 0.136
+  }
+ },
+ "brief_facts": {
+  "density_swap": {
+   "stated_as": "oil API gravity (oil lighter than brine)",
+   "n": 601,
+   "distinct_values": 487
+  },
+  "density_unit": {
+   "stated_as": "oil API gravity",
+   "n": 1,
+   "distinct_values": 1
+  },
+  "equil_pressure_unit": {
+   "stated_as": "pressure at datum",
+   "n": 2,
+   "distinct_values": 2
+  },
+  "inj_rate_unit": {
+   "stated_as": "injection balancing production",
+   "n": 4,
+   "distinct_values": null
+  },
+  "krw_endpoint_half": {
+   "stated_as": "water relative permeability at residual oil",
+   "n": 8,
+   "distinct_values": 8
+  },
+  "oil_visc_pas": {
+   "stated_as": "units: 1000x below any oil (Pa.s typed as cP)",
+   "n": 7,
+   "distinct_values": null
+  },
+  "owc_elevation": {
+   "stated_as": "logged oil-water contact",
+   "n": 277,
+   "distinct_values": 275
+  },
+  "owc_layer_down": {
+   "stated_as": "logged oil-water contact",
+   "n": 2,
+   "distinct_values": 2
+  },
+  "owc_layer_up": {
+   "stated_as": "logged oil-water contact",
+   "n": 6,
+   "distinct_values": 6
+  },
+  "owc_wrong_unit": {
+   "stated_as": "logged oil-water contact",
+   "n": 325,
+   "distinct_values": 325
+  },
+  "perm_div1000": {
+   "stated_as": "permeability range in mD",
+   "n": 295,
+   "distinct_values": 4
+  },
+  "perm_x1000": {
+   "stated_as": "permeability range in mD",
+   "n": 309,
+   "distinct_values": 4
+  },
+  "tops_unit": {
+   "stated_as": "reservoir top depth",
+   "n": 1,
+   "distinct_values": 1
+  },
+  "unit_swap": {
+   "stated_as": "depths and pressure in the deck's units",
+   "n": 598,
+   "distinct_values": 533
+  },
+  "water_visc_pas": {
+   "stated_as": "units: 1000x below any brine (Pa.s typed as cP)",
+   "n": 8,
+   "distinct_values": null
+  }
+ }
+}
