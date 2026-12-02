@@ -1,0 +1,2 @@
+# deckfix runs in WSL/Linux: keep LF so bash scripts and OPM decks read the same everywhere
+* text=auto eol=lf
