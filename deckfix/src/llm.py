@@ -47,10 +47,16 @@ def build_prompt(case: dict) -> str:
             "engineer's brief. Some decks are healthy: if this one is, return no edits. If it has a fault, fix it.")
     classes = ", ".join(list(CLASSES.values()) + ["healthy"])
     msgs = "\n".join(case["run"]["messages"][:25]) or "(none)"
+    # the hard tier holds decks with two faults, so its wording allows several (and never says how many)
+    scope = ("The deck may have more than one fault; every fault is in the deck, not in the brief. Fix all of them "
+             "with the smallest edits that restore\nthe physics the engineer intended." if case.get("tier") == "hard" else
+             "The deck has at most one fault, and it is in the deck, not in the brief. Make the smallest fix that "
+             "restores\nthe physics the engineer intended.")
+    fault_class = ('"<one class from the list, or a list of classes if there is more than one fault>"'
+                   if case.get("tier") == "hard" else '"<one class from the list>"')
     return f"""## Task
 {task}
-The deck has at most one fault, and it is in the deck, not in the brief. Make the smallest fix that restores
-the physics the engineer intended. Do not shut wells or shorten the schedule.
+{scope} Do not shut wells or shorten the schedule.
 
 ## Engineer's brief
 {case['brief']}
@@ -74,7 +80,7 @@ Key results:
 
 ## Answer
 Return only a JSON object:
-{{"verdict": "healthy" or "faulty", "fault_class": "<one class from the list>", "diagnosis": "<one sentence>", "edits": [<edit operations>]}}
+{{"verdict": "healthy" or "faulty", "fault_class": {fault_class}, "diagnosis": "<one sentence>", "edits": [<edit operations>]}}
 """
 
 

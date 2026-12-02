@@ -1,4 +1,4 @@
-"""Fault injectors for the 8 classes.
+"""Fault injectors for the 8 standard classes and the hard tier's relative-permeability class.
 
 Each injector returns a Fault: the edits that inject it and the ground-truth edits
 that undo it. Both use the same edit language a model answers in (deck.py), so the
@@ -10,6 +10,7 @@ import random
 from dataclasses import dataclass, field
 
 from deck import Deck, numeric_values, fmt
+from gen import BBL_PER_M3, FT_PER_M, LBFT3_PER_KGM3, PSI_PER_BAR
 
 CLASSES = {
     1: "deck_structure",
@@ -20,9 +21,17 @@ CLASSES = {
     6: "fluid_density",
     7: "viscosity_scale",
     8: "contact_depth",
+    9: "relperm_endpoint",
 }
 CRASH = {1, 2, 3}
 SILENT = {4, 5, 6, 7, 8}
+# Hard-tier variants, settled by a unit factor or by a fact the detailed brief states (gen.generate(detail=True)).
+# They stay out of variants(), so the pilot's sort and case building are unchanged.
+HARD_VARIANTS = {
+    4: ["equil_pressure_unit", "density_unit", "tops_unit", "inj_rate_unit"],
+    8: ["owc_layer_up", "owc_layer_down"],
+    9: ["krw_endpoint_half"],
+}
 
 
 @dataclass
@@ -53,7 +62,7 @@ def variants(cls: int, meta: dict) -> list[str]:
         6: ["density_swap"],
         7: ["oil_visc_pas", "water_visc_pas"] if gen else ["water_visc_pas"],
         8: ["owc_wrong_unit", "owc_elevation"],
-    }[cls]
+    }.get(cls, [])
 
 
 def make(cls: int, variant: str, text: str, meta: dict) -> Fault:
@@ -121,6 +130,45 @@ def make(cls: int, variant: str, text: str, meta: dict) -> Fault:
             return Fault(3, variant, "oil formation volume factor increases with pressure (column reversed)",
                          [{"op": "replace", "keyword": "PVDO", "body": new}],
                          [{"op": "replace", "keyword": "PVDO", "body": body}])
+
+    if cls == 4 and variant in HARD_VARIANTS[4]:
+        metric = meta["units"] == "METRIC"
+        kw, col, f, what = {
+            "equil_pressure_unit": ("EQUIL", 2, PSI_PER_BAR, ("datum pressure", "psi", "bar")),
+            "density_unit": ("DENSITY", None, LBFT3_PER_KGM3, ("surface densities", "lb/ft3", "kg/m3")),
+            "tops_unit": ("TOPS", None, FT_PER_M, ("reservoir top depths", "feet", "metres")),
+            "inj_rate_unit": ("WCONINJE", 5, BBL_PER_M3, ("injection rate", "bbl/day", "m3/day")),
+        }[variant]
+        f = f if metric else 1 / f
+        desc = f"{what[0]} entered in {what[1] if metric else what[2]} in a {meta['units']} deck"
+        body = _body(d, kw)
+        inject = {"op": "scale", "keyword": kw, "factor": f} | ({"column": col} if col else {})
+        return Fault(4, variant, desc, [inject], [{"op": "replace", "keyword": kw, "body": body}])
+
+    if cls == 8 and variant in HARD_VARIANTS[8]:
+        # the contact moves by the thickness of the layer it sits in, staying inside the reservoir
+        body = _body(d, "EQUIL")
+        depth, k = meta["top"], 0
+        while k < meta["nz"] - 1 and depth + meta["dz"][k] < meta["owc"]:
+            depth += meta["dz"][k]
+            k += 1
+        shift = -meta["dz"][k] if variant == "owc_layer_up" else meta["dz"][k]
+        new = meta["owc"] + shift
+        if not meta["top"] < new < meta["top"] + meta["H"]:
+            raise ValueError(f"{variant}: the moved contact would leave the reservoir")
+        toks = body.replace("/", "").split()
+        toks[2] = f"{new:.1f}"
+        where = "up" if shift < 0 else "down"
+        unit = "m" if meta["units"] == "METRIC" else "ft"
+        return Fault(8, variant, f"oil-water contact one layer ({abs(shift):g} {unit}) {where} from the logged contact",
+                     [{"op": "replace", "keyword": "EQUIL", "body": "  " + " ".join(toks) + " /"}],
+                     [{"op": "replace", "keyword": "EQUIL", "body": body}])
+
+    if cls == 9:
+        body = _body(d, "SWOF")
+        return Fault(9, variant, "water relative permeability halved: its endpoint contradicts the core analysis",
+                     [{"op": "scale", "keyword": "SWOF", "factor": 0.5, "column": 2}],
+                     [{"op": "replace", "keyword": "SWOF", "body": body}])
 
     if cls == 4:
         old, new = ("METRIC", "FIELD") if meta["units"] == "METRIC" else ("FIELD", "METRIC")
