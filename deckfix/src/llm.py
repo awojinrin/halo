@@ -116,6 +116,12 @@ ENDPOINTS = {
         {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}, "reasoning_budget": REASONING_BUDGET}),
 }
 VLLM_PREFIX = "vllm-"  # vllm-<served-model-name>: a vLLM server at VLLM_BASE_URL (Modal, or a local trained model)
+NOTHINK = "-nothink"   # vllm-<served-model-name>-nothink: the same server with thinking off
+
+
+def is_self_hosted(model: str) -> bool:
+    """A route on our own vLLM server: no quota or daily cap, so its requests may run concurrently."""
+    return model.startswith(VLLM_PREFIX)
 
 
 def find_endpoint(model: str) -> Endpoint | None:
@@ -128,19 +134,40 @@ def find_endpoint(model: str) -> Endpoint | None:
         return Endpoint("https://openrouter.ai/api/v1", f"google/{model}", "OPENROUTER_API_KEY",
                         {"response_format": {"type": "json_object"},
                          "provider": {"order": ["google-vertex", "google-ai-studio"]}})
-    if model.startswith(VLLM_PREFIX):
-        return Endpoint(os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1"), model[len(VLLM_PREFIX):],
-                        "VLLM_API_KEY", {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True},
-                                         # enforced by the server's reasoning parser on Model Runner V2
-                                         "thinking_token_budget": REASONING_BUDGET},
-                        key_required=False)
+    if is_self_hosted(model):
+        served = model[len(VLLM_PREFIX):]
+        thinking = ({"chat_template_kwargs": {"enable_thinking": False}} if served.endswith(NOTHINK) else
+                    # the budget is enforced by the server's reasoning parser on Model Runner V2
+                    {"chat_template_kwargs": {"enable_thinking": True}, "thinking_token_budget": REASONING_BUDGET})
+        return Endpoint(os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1"), served.removesuffix(NOTHINK),
+                        "VLLM_API_KEY", {**LIGHTNING_SAMPLING, **thinking}, key_required=False)
     return None
+
+
+def request_settings(model: str) -> dict:
+    """The sampling and thinking fields every request for a model carries, recorded beside its results."""
+    ep = find_endpoint(model)
+    if ep is None:
+        return dict(route="gemini-api", model=model, maxOutputTokens=MAX_OUTPUT_TOKENS,
+                    sampling="API default", responseMimeType=None if model.startswith("gemma") else "application/json")
+    return dict(route="vllm" if is_self_hosted(model) else ep.base_url, model=ep.model,
+                max_tokens=MAX_OUTPUT_TOKENS, **ep.extra)
+
+
+class _FollowPolling(urllib.request.HTTPRedirectHandler):
+    """Modal's web proxy answers a request older than 150 s with a 303 to a result URL, and again each 150 s until the
+    answer is ready; urllib's default stops after 4 repeats of one URL, failing any request longer than 750 s."""
+    max_repeats = 100
+    max_redirections = 100
+
+
+_OPENER = urllib.request.build_opener(_FollowPolling)
 
 
 def _post(url: str, body: dict, headers: dict, timeout: int = 600) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", **headers})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with _OPENER.open(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
 

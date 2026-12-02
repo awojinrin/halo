@@ -4,19 +4,26 @@
                                     which grader gates catch each, and check the ground-truth fix passes
   python pilot.py cases             build the frontier test set (silent faults, healthy controls, crash faults)
   python pilot.py eval MODEL [...]  ask a model to audit/repair each case, apply its edits, grade them
-  python pilot.py resume MODEL ...  re-ask only the cases that hit API errors
-  python pilot.py regrade MODEL ... re-score stored answers with the current harness (no API calls)
+        [--split test,hard]         the frozen dataset splits instead of the 33 pilot cases
+        [--concurrency N]           N requests in flight, self-hosted vllm-* routes only
+  python pilot.py resume MODEL ...  re-ask only the cases that hit API errors (same options)
+  python pilot.py regrade MODEL ... re-score stored answers with the current harness (no API calls; --split)
   python pilot.py check [CASE ...]  grade every case's ground-truth fix; all must pass (no API calls)
 """
 from __future__ import annotations
 
+import argparse
 import json
+import multiprocessing
+import os
 import random
 import sys
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+import dataset as D
 from deck import apply_edits
 import faults as F
 import gen
@@ -149,95 +156,245 @@ def cmd_cases() -> None:
 UNFIXABLE = {"array_count"}  # missing array values are unknowable from the summarized deck: breaks the one-fix rule
 
 
+def case_base(case: dict) -> tuple[str, dict]:
+    """The clean base deck a case was made from: a dataset seed in its own units, or a pilot base name."""
+    return D.base(case["seed"]) if "seed" in case else base(case["base"])
+
+
+def _same_class(answer, truth) -> bool:
+    if isinstance(truth, list):  # a two-fault deck: the classes in any order
+        return isinstance(answer, list) and sorted(map(str, answer)) == sorted(truth)
+    return answer == truth
+
+
 def score(model: str, case: dict, ans: dict, resp: dict) -> dict:
-    text, meta = base(case["base"])
+    text, meta = case_base(case)
     wd = sim.RUN_ROOT / "eval" / model / case["id"]
     ref = grade.reference(text, meta, wd)
     g = grade.evaluate(case["deck"], ans["edits"], ref, meta, wd)
     healthy = case["truth"]["cls"] == 0
     group = "excluded" if case["truth"]["variant"] in UNFIXABLE else case["group"]
-    return dict(id=case["id"], group=group, model=model, mode=case["mode"], truth=case["truth"]["name"],
-                variant=case["truth"]["variant"], answer=ans, raw=resp.get("text", "")[:4000], usage=resp.get("usage", {}),
-                latency=resp.get("latency", 0), api_error=resp.get("error"), attempts=resp.get("attempts"),
-                class_correct=(ans["fault_class"] == case["truth"]["name"]),
+    return dict(id=case["id"], split=case.get("split", "pilot"), group=group, model=model, mode=case["mode"],
+                truth=case["truth"]["name"], variant=case["truth"]["variant"], answer=ans,
+                raw=resp.get("text", "")[:4000], usage=resp.get("usage", {}), latency=resp.get("latency", 0),
+                api_error=resp.get("error"), attempts=resp.get("attempts"),
+                class_correct=_same_class(ans["fault_class"], case["truth"]["name"]),
                 false_alarm=healthy and bool(ans["edits"]),
                 valid=(g["valid"] and (not healthy or not ans["edits"])),
                 grade=g)
 
 
 RAW = RES / "raw"  # every successful API answer, saved before grading so a harness error never costs quota
+_log_lock = threading.Lock()
+
+
+def ask(model: str, case: dict) -> dict:
+    """The model's response to a case: the cached answer if there is one, else one request, cached on success."""
+    cache = RAW / model / f"{case['id']}.json"
+    if cache.exists():
+        return json.loads(cache.read_text()) | dict(cached=True)
+    resp = llm.call(model, case["prompt"])
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    if not resp["error"]:
+        cache.write_text(json.dumps(resp))
+    # one line per case with every attempt, so quota use can be accounted for afterwards
+    with _log_lock, (RAW / model / "requests.log").open("a") as log:
+        log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {case['id']} attempts={resp.get('attempts')} "
+                  f"error={(resp['error'] or '')[:160]!r}\n")
+    return resp
+
+
+def grade_answer(model: str, case: dict, resp: dict) -> dict:
+    ans = llm.parse_answer(resp["text"]) if not resp["error"] else dict(
+        verdict=None, fault_class=None, diagnosis=None, edits=[], parse_error=resp["error"])
+    return score(model, case, ans, resp) | dict(settings=llm.request_settings(model))
 
 
 def eval_case(model: str, case: dict) -> dict:
-    cache = RAW / model / f"{case['id']}.json"
-    if cache.exists():
-        resp = json.loads(cache.read_text())
-    else:
-        resp = llm.call(model, case["prompt"])
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        # one line per case with every attempt, so quota use can be accounted for afterwards
-        with (RAW / model / "requests.log").open("a") as log:
-            log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {case['id']} attempts={resp.get('attempts')} "
-                      f"error={(resp['error'] or '')[:160]!r}\n")
-        if not resp["error"]:
-            cache.write_text(json.dumps(resp))
-    ans = llm.parse_answer(resp["text"]) if not resp["error"] else dict(
-        verdict=None, fault_class=None, diagnosis=None, edits=[], parse_error=resp["error"])
-    return score(model, case, ans, resp)
+    return grade_answer(model, case, ask(model, case))
 
 
-def load_cases() -> dict:
-    return {json.loads(p.read_text())["id"]: json.loads(p.read_text()) for p in sorted((RES / "cases").glob("*.json"))}
+def load_cases(splits: list[str] | None = None) -> dict:
+    """The pilot's 33 cases, or the cases of dataset splits after checking each file against its manifest."""
+    if not splits:
+        return {json.loads(p.read_text())["id"]: json.loads(p.read_text()) for p in sorted((RES / "cases").glob("*.json"))}
+    out = {}
+    for split in splits:
+        root = ROOT / "data" if (ROOT / "data" / split).is_dir() else D.DATA  # frozen splits are committed
+        if not D.cmd_verify(split, root):
+            raise SystemExit(f"{split}: case files under {root} do not match the manifest")
+        out |= {json.loads(p.read_bytes())["id"]: json.loads(p.read_bytes()) for p in sorted((root / split).glob("*.json"))}
+    return out
 
 
-def cmd_eval(models: list[str], resume: bool = False) -> None:
-    """Ask each model about every case. With resume, only cases that hit an API error (or are missing) are re-asked."""
+def results_path(model: str, splits: list[str] | None) -> Path:
+    return RES / (f"eval_{'+'.join(splits)}_{model}.json" if splits else f"eval_{model}.json")
+
+
+STOP_AFTER_ERRORS = 3  # errors in a row that stop a batch: past that, more requests only burn quota
+
+
+def _stop_reason(error: str | None, errors_in_row: int) -> str | None:
+    if error and llm.DAILY_CAP in error:
+        return "daily cap reached"
+    if error and error.startswith("HTTP 402"):
+        return "out of credit (HTTP 402)"
+    if errors_in_row >= STOP_AFTER_ERRORS:
+        return f"{errors_in_row} errors in a row"
+    return None
+
+
+# Assumed aggregate decode rate of one H100 serving Lightning at a full batch, for the pre-batch estimate only; the
+# run prints the measured rate. GPU spend so far and its cap come from modal_eval.sh.
+LOAD_TOKENS_PER_S = 2000
+
+
+def _gpu_spend() -> tuple[float, float, float] | None:
+    """(USD spent so far, USD per minute, USD cap) of the GPU serving this run, or None when no GPU is metered."""
+    if "DECKFIX_GPU_START" not in os.environ:
+        return None
+    per_min = float(os.environ["DECKFIX_GPU_USD_PER_MIN"])
+    return ((time.time() - float(os.environ["DECKFIX_GPU_START"])) / 60 * per_min, per_min,
+            float(os.environ["DECKFIX_GPU_MAX_USD"]))
+
+
+def _out_tokens(resp: dict) -> int:
+    u = resp.get("usage") or {}
+    return u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
+
+
+def _eval_concurrent(todo: dict[str, list[dict]], done: dict[str, dict], save, n: int) -> str | None:
+    """Every model's cases on one self-hosted server, n requests in flight, graded by OPM in a process pool as
+    answers arrive. One smoke request per model and a cost estimate come first; the batch stops on 3 errors in a
+    row or when the GPU spend reaches its cap. Returns why it stopped early, or None."""
+    def keep(r: dict) -> None:
+        done[r["model"]][r["id"]] = r
+        save(r["model"])
+        status = ("API error " + r["api_error"][:120]) if r["api_error"] else ("valid" if r["valid"] else "not valid")
+        print(f"  {r['model']} {r['id']}: {status}, {_out_tokens(r)} out tokens", flush=True)
+
+    with ThreadPoolExecutor(n) as asker, ProcessPoolExecutor(os.cpu_count(),
+                                                              mp_context=multiprocessing.get_context("spawn")) as grader:
+        t0 = time.time()
+        smoke = {m: asker.submit(ask, m, cs[0]) for m, cs in todo.items() if cs}
+        resp = {m: f.result() for m, f in smoke.items()}
+        tokens = 0
+        for m, r in resp.items():
+            print(f"{m}: smoke {todo[m][0]['id']}: error={r['error']} latency={r['latency']} s "
+                  f"finish={r['usage'].get('finish_reason')} out tokens={_out_tokens(r)}", flush=True)
+            if r["error"]:
+                raise SystemExit(f"{m}: the smoke request failed; nothing else was asked")
+            tokens += _out_tokens(r) * (len(todo[m]) - 1)
+        est_min = tokens / LOAD_TOKENS_PER_S / 60
+        print(f"estimate: {tokens:,} more output tokens, about {est_min:.0f} GPU-minutes at an assumed "
+              f"{LOAD_TOKENS_PER_S:,} tokens/s over {n} sequences", flush=True)
+        spend = _gpu_spend()
+        if spend:
+            spent, per_min, cap = spend
+            total = spent + est_min * per_min
+            print(f"GPU: ${spent:.2f} so far, about ${total:.2f} at the end (cap ${cap:.2f})", flush=True)
+            if total > cap:
+                raise SystemExit(f"the estimate is over the ${cap:.2f} cap: stopping before the batch")
+        graded = [grader.submit(grade_answer, m, todo[m][0], r) for m, r in resp.items()]
+
+        # short answers first, so a stop at the cap loses the fewest cases
+        order = sorted(resp, key=lambda m: _out_tokens(resp[m]))
+        t1 = time.time()
+        futs = {asker.submit(ask, m, c): (m, c) for m in order for c in todo[m][1:]}
+        errors_in_row, fresh_tokens, stop = 0, 0, None
+        for f in as_completed(futs):
+            m, c = futs[f]
+            r = f.result()
+            errors_in_row = errors_in_row + 1 if r["error"] else 0
+            fresh_tokens += 0 if r.get("cached") else _out_tokens(r)
+            graded.append(grader.submit(grade_answer, m, c, r))
+            spend = _gpu_spend()
+            stop = _stop_reason(r["error"], errors_in_row) or (
+                spend and spend[0] >= spend[2] and f"GPU spend reached the ${spend[2]:.2f} cap")
+            if stop:
+                for g in futs:
+                    g.cancel()
+                break
+        asker.shutdown(wait=True)  # requests already running still return and are cached
+        asked = time.time() - t1
+        if os.environ.get("DECKFIX_ASKED"):  # tells modal_eval.sh the server is no longer needed
+            Path(os.environ["DECKFIX_ASKED"]).touch()
+        print(f"{'stopped: ' + stop if stop else 'all requests answered'}; batch took {asked:.0f} s, "
+              f"{fresh_tokens / max(asked, 1):,.0f} output tokens/s measured; {time.time() - t0:.0f} s since the smoke",
+              flush=True)
+        for g in as_completed(graded):
+            keep(g.result())
+    return stop or None
+
+
+def cmd_eval(models: list[str], splits: list[str] | None = None, concurrency: int = 1, resume: bool = False) -> None:
+    """Ask each model about every case. With resume, only cases that hit an API error (or are missing) are re-asked.
+    concurrency > 1 is for self-hosted routes only: hosted quotas and caps must stop a batch at once."""
+    if concurrency > 1 and not all(llm.is_self_hosted(m) for m in models):
+        raise SystemExit(f"--concurrency is for {llm.VLLM_PREFIX}* routes only; hosted routes run one at a time")
     sim.require_opm()  # grading needs the opm summary reader: fail before spending any API quota
-    cases = load_cases()
+    cases = load_cases(splits)
+    todo, done = {}, {}
     for model in models:
-        path = RES / f"eval_{model}.json"
+        path = results_path(model, splits)
         old = {r["id"]: r for r in json.loads(path.read_text())} if (resume and path.exists()) else {}
-        todo = [c for cid, c in cases.items() if cid not in old or old[cid]["api_error"]]
-        if not todo:
+        todo[model] = [c for cid, c in cases.items() if cid not in old or old[cid]["api_error"]]
+        done[model] = dict(old)
+        if not todo[model]:
             print(f"{model}: nothing to ask")
             continue
         # preflight, no quota spent: grade a cached answer if there is one, else run a reference deck
-        cached = [c for c in todo if (RAW / model / f"{c['id']}.json").exists()]
+        cached = [c for c in todo[model] if (RAW / model / f"{c['id']}.json").exists()]
         if cached:
             eval_case(model, cached[0])
         else:
-            text, meta = base(todo[0]["base"])
+            text, meta = case_base(todo[model][0])
             grade.reference(text, meta, sim.RUN_ROOT / "eval" / model / "_preflight")
-        print(f"{model}: preflight ok; asking {len(todo)} cases one at a time", flush=True)
+        print(f"{model}: preflight ok; {len(todo[model])} cases to ask, settings {llm.request_settings(model)}",
+              flush=True)
 
-        done = dict(old)
-        def save():
-            path.write_text(json.dumps([done[cid] for cid in cases if cid in done], indent=1))
-        for i, c in enumerate(todo, 1):
-            r = eval_case(model, c)  # sequential: a grading error stops the run after one call, not many
-            done[c["id"]] = r
-            save()  # progress survives a crash or a stop
-            status = ("API error " + r["api_error"][:150]) if r["api_error"] else ("valid" if r["valid"] else "not valid")
-            print(f"  [{i}/{len(todo)}] {c['id']}: {status} (attempts {r.get('attempts')})", flush=True)
-            if r["api_error"] and llm.DAILY_CAP in r["api_error"]:
-                print(f"{model}: daily cap reached, stopping. {len(todo) - i} cases left for after the reset.")
-                break
-        report(model, [done[cid] for cid in cases if cid in done])
-
-
-def cmd_regrade(models: list[str]) -> None:
-    """Re-score stored answers with the current harness (no API calls)."""
-    cases = load_cases()
+    def save(model: str) -> None:  # progress survives a crash or a stop
+        results_path(model, splits).write_text(json.dumps([done[model][cid] for cid in cases if cid in done[model]],
+                                                          indent=1))
+    stopped = None
+    if concurrency > 1:
+        stopped = _eval_concurrent({m: cs for m, cs in todo.items() if cs}, done, save, concurrency)
+    else:
+        for model, cs in todo.items():
+            errors_in_row = 0
+            for i, c in enumerate(cs, 1):
+                r = eval_case(model, c)  # sequential: a grading error stops the run after one call, not many
+                done[model][c["id"]] = r
+                save(model)
+                status = ("API error " + r["api_error"][:150]) if r["api_error"] else ("valid" if r["valid"] else "not valid")
+                print(f"  [{i}/{len(cs)}] {c['id']}: {status} (attempts {r.get('attempts')})", flush=True)
+                errors_in_row = errors_in_row + 1 if r["api_error"] else 0
+                stop = _stop_reason(r["api_error"], errors_in_row)
+                if stop:
+                    print(f"{model}: {stop}, stopping. {len(cs) - i} cases left.")
+                    stopped = stop
+                    break
     for model in models:
-        path = RES / f"eval_{model}.json"
+        rows = [done[model][cid] for cid in cases if cid in done[model]]
+        if rows:
+            (split_report if splits else report)(model, rows, splits)
+    if stopped:
+        raise SystemExit(f"stopped early: {stopped}; `resume` asks only what is left")
+
+
+def cmd_regrade(models: list[str], splits: list[str] | None = None) -> None:
+    """Re-score stored answers with the current harness (no API calls)."""
+    cases = load_cases(splits)
+    for model in models:
+        path = results_path(model, splits)
         old = json.loads(path.read_text())
         def redo(r):
             resp = dict(text=r["raw"], usage=r["usage"], latency=r["latency"], error=r["api_error"])
-            return score(model, cases[r["id"]], r["answer"], resp)
+            return score(model, cases[r["id"]], r["answer"], resp) | dict(settings=llm.request_settings(model))
         with ThreadPoolExecutor(POOL) as ex:
             rows = list(ex.map(redo, old))
         path.write_text(json.dumps(rows, indent=1))
-        report(model, rows)
+        (split_report if splits else report)(model, rows, splits)
 
 
 def cmd_check(ids: list[str]) -> None:
@@ -261,7 +418,23 @@ def cmd_check(ids: list[str]) -> None:
         raise SystemExit(1)
 
 
-def report(model: str, rows: list[dict]) -> None:
+def _case_table(rows: list[dict]) -> list[str]:
+    lines = ["| case | group | truth | model's class | verdict | valid | runs | ref err | diagnosis |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        g = r["grade"]
+        err = f"{g['ref_max_err']:.3f}" if g.get("ref_max_err") is not None else "-"
+        diag = (r["answer"].get("diagnosis") or (r["api_error"] and "API error") or r["answer"].get("parse_error") or "")[:140].replace("|", "/")
+        lines.append(f"| {r['id']} | {r['group']} | {r['truth']} | {r['answer'].get('fault_class')} | {r['answer'].get('verdict')} | "
+                     f"{'yes' if r['valid'] else 'no'} | {'yes' if g['gate_runs'] else 'no'} | {err} | {diag} |")
+    return lines
+
+
+def _tokens(rows: list[dict]) -> str:
+    return f"{sum(r['usage'].get('promptTokenCount', 0) for r in rows)}/{sum(_out_tokens(r) for r in rows)}"
+
+
+def report(model: str, rows: list[dict], splits: list[str] | None = None) -> None:
     ans = [r for r in rows if not r["api_error"]]
     def sel(group):
         return [r for r in ans if r["group"] == group]
@@ -277,19 +450,48 @@ def report(model: str, rows: list[dict]) -> None:
              f"- Pilot-found silent faults (wrapped completion, forced-through run) fixed: {rate(found, 'valid')}",
              f"- Crash faults fixed (valid): {rate(crash, 'valid')}",
              f"- Healthy decks: false alarms {sum(r['false_alarm'] for r in healthy)}/{len(healthy)}",
-             f"- Tokens in/out: {sum(r['usage'].get('promptTokenCount', 0) for r in ans)}/"
-             f"{sum(r['usage'].get('candidatesTokenCount', 0) + r['usage'].get('thoughtsTokenCount', 0) for r in ans)}",
-             "", "| case | group | truth | model's class | verdict | valid | runs | ref err | diagnosis |",
-             "|---|---|---|---|---|---|---|---|---|"]
-    for r in rows:
-        g = r["grade"]
-        err = f"{g['ref_max_err']:.3f}" if g.get("ref_max_err") is not None else "-"
-        diag = (r["answer"].get("diagnosis") or (r["api_error"] and "API error") or r["answer"].get("parse_error") or "")[:140].replace("|", "/")
-        lines.append(f"| {r['id']} | {r['group']} | {r['truth']} | {r['answer'].get('fault_class')} | {r['answer'].get('verdict')} | "
-                     f"{'yes' if r['valid'] else 'no'} | {'yes' if g['gate_runs'] else 'no'} | {err} | {diag} |")
+             f"- Tokens in/out: {_tokens(ans)}", ""] + _case_table(rows)
     md = "\n".join(lines) + "\n"
     (RES / f"eval_{model}.md").write_text(md)
     print(md)
+
+
+def split_report(model: str, rows: list[dict], splits: list[str]) -> None:
+    """Per split: faulty decks fixed, healthy false alarms, class right, truncated and unparseable answers; then per
+    group and per case."""
+    ans = [r for r in rows if not r["api_error"]]
+    settings = next((r["settings"] for r in rows if r.get("settings")), llm.request_settings(model))
+    lines = [f"## {model} on {' + '.join(splits)}", "", f"- Request settings: `{json.dumps(settings)}`",
+             f"- Answered: {len(ans)}/{len(rows)} (the rest hit API errors and are left out of every rate below)", "",
+             "| split | faulty fixed | healthy false alarms | class right (faulty) | cut by the token cap | unparseable | tokens in/out |",
+             "|---|---|---|---|---|---|---|"]
+    for s in splits:
+        rs = [r for r in ans if r["split"] == s]
+        faulty, healthy = [r for r in rs if r["truth"] != "healthy"], [r for r in rs if r["truth"] == "healthy"]
+        lines.append(f"| {s} | {sum(r['valid'] for r in faulty)}/{len(faulty)} | "
+                     f"{sum(r['false_alarm'] for r in healthy)}/{len(healthy)} | "
+                     f"{sum(r['class_correct'] for r in faulty)}/{len(faulty)} | "
+                     f"{sum(r['usage'].get('finish_reason') == 'length' for r in rs)} | "
+                     f"{sum(bool(r['answer'].get('parse_error')) for r in rs)} | {_tokens(rs)} |")
+    lines += ["", "| split | group | valid | class right |", "|---|---|---|---|"]
+    for s in splits:
+        for g in sorted({r["group"] for r in ans if r["split"] == s}):
+            rs = [r for r in ans if r["split"] == s and r["group"] == g]
+            lines.append(f"| {s} | {g} | {sum(r['valid'] for r in rs)}/{len(rs)} | {sum(r['class_correct'] for r in rs)}/{len(rs)} |")
+    lines += [""] + _case_table(rows)
+    md = "\n".join(lines) + "\n"
+    results_path(model, splits).with_suffix(".md").write_text(md)
+    print("\n".join(lines[:len(splits) + 8]))
+
+
+def _eval_args(argv: list[str]) -> argparse.Namespace:
+    p = argparse.ArgumentParser(prog="pilot.py eval|resume|regrade")
+    p.add_argument("models", nargs="+")
+    p.add_argument("--split", help="comma-separated dataset splits (test,hard); default: the 33 pilot cases")
+    p.add_argument("--concurrency", type=int, default=1, help=f"requests in flight, {llm.VLLM_PREFIX}* routes only")
+    a = p.parse_args(argv)
+    a.splits = a.split.split(",") if a.split else None
+    return a
 
 
 if __name__ == "__main__":
@@ -298,12 +500,12 @@ if __name__ == "__main__":
         cmd_sort()
     elif cmd == "cases":
         cmd_cases()
-    elif cmd == "eval":
-        cmd_eval(sys.argv[2:] or ["gemini-pro-latest"])
-    elif cmd == "resume":
-        cmd_eval(sys.argv[2:], resume=True)
+    elif cmd in ("eval", "resume"):
+        a = _eval_args(sys.argv[2:])
+        cmd_eval(a.models, a.splits, a.concurrency, resume=cmd == "resume")
     elif cmd == "regrade":
-        cmd_regrade(sys.argv[2:])
+        a = _eval_args(sys.argv[2:])
+        cmd_regrade(a.models, a.splits)
     elif cmd == "check":
         cmd_check(sys.argv[2:])
     else:

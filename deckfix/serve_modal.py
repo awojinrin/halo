@@ -2,9 +2,12 @@
 
 Runs Halo's published vLLM image with the Nemotron-H serving flags, so the server enforces `thinking_token_budget`.
 `modal serve serve_modal.py` keeps it up only while the command runs; the server takes requests with VLLM_API_KEY.
+One container at most, taking as many requests as vLLM batches; it exits after MAX_CONTAINER_S whatever the client does.
 """
 import os
+import signal
 import subprocess
+import threading
 
 import modal
 
@@ -13,6 +16,7 @@ SERVED_NAME = "lightning-base"
 PORT = 8000
 MAX_MODEL_LEN = 40960  # a ~3k-token prompt plus the 32,768-token output cap
 MAX_NUM_SEQS = 64
+MAX_CONTAINER_S = 32 * 60  # hard cap on one container's life, about $2.2 of H100 time: a lost client can't leave it up
 VLLM_PYTHONPATH = "/opt/vllm_patches:/opt/nccl_compat"  # the image's own PYTHONPATH, which loads its vLLM patches
 MODAL_DEPS = "/opt/modal_deps"
 
@@ -29,15 +33,22 @@ hf_cache = modal.Volume.from_name("deckfix-hf-cache", create_if_missing=True)
 app = modal.App("deckfix-vllm")
 
 
-@app.function(image=image, gpu="H100", volumes={"/hf": hf_cache}, timeout=3600, scaledown_window=300,
-              secrets=[modal.Secret.from_local_environ(["VLLM_API_KEY"])])
-@modal.concurrent(max_inputs=32)
+# max_containers=1 and max_inputs=MAX_NUM_SEQS: requests past vLLM's batch queue on the one H100 instead of starting
+# a second one. timeout bounds each request; scaledown_window stops an idle container.
+@app.function(image=image, gpu="H100", volumes={"/hf": hf_cache}, timeout=1200, scaledown_window=120,
+              max_containers=1, secrets=[modal.Secret.from_local_environ(["VLLM_API_KEY"])])
+@modal.concurrent(max_inputs=MAX_NUM_SEQS)
 @modal.web_server(port=PORT, startup_timeout=1800)
 def serve() -> None:
-    subprocess.Popen([
+    proc = subprocess.Popen([
         "vllm", "serve", MODEL, "--served-model-name", SERVED_NAME, "--host", "0.0.0.0", "--port", str(PORT),
         "--moe-backend", "triton", "--reasoning-parser", "nemotron_v3", "--mamba-ssm-cache-dtype", "float32",
         "--max-model-len", str(MAX_MODEL_LEN), "--gpu-memory-utilization", "0.92",
         # each decode sequence holds one Mamba cache block, and one H100 fits 919 beside the weights
         "--max-num-seqs", str(MAX_NUM_SEQS),
     ], env={**os.environ, "PYTHONPATH": VLLM_PYTHONPATH})  # vLLM reads VLLM_API_KEY and refuses requests without it
+
+    def end_container() -> None:
+        proc.send_signal(signal.SIGTERM)
+        os._exit(1)
+    threading.Timer(MAX_CONTAINER_S, end_container).start()
