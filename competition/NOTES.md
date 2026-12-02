@@ -63,6 +63,10 @@ Base Lightning was scored on all 33 cases in both bounded modes. The table is in
 
 Base Lightning calls almost every deck faulty, and most of its edits go to the wells (`WELSPECS`, `COMPDAT`, `WCONINJE`) whatever the fault. In thinking mode every answer finished inside the budget. These numbers come from one sample per case at temperature 1.0, so small differences between the two modes are within noise.
 
+## Gemini 3.8 Flash re-runs, Dec 1
+
+The pilot left 4 Gemini cases unanswered. A `resume` on Dec 1 answered `c5_perm_x1000_107` (valid), so Gemini now stands at 17/17 silent faults fixed, 4/4 pilot-found, 3/3 crash and 0/5 false alarms on 30 of 33 cases. The other three, `c6_density_swap_109`, `c6_density_swap_111` and `c8_owc_wrong_unit_118`, returned HTTP 503 ("high demand") on every attempt: 4 on Nov 29 and 4 on Dec 1, the last two 20 minutes apart. Each 503 came back within seconds, and every other case that got a 503 succeeded on its retry, so these three prompts look rejected rather than unlucky. Dec 1 used 14 of the free tier's 20 daily requests for `gemini-3.8-flash`, if failed attempts count.
+
 ## Next step
 
 Build the SFT data. The training set must not overlap these 33 eval cases: generate it with new seeds and base decks, and check for near duplicates. Choose the thinking mode the trained model is evaluated in, and evaluate the base the same way. The 16k-budget Modal run is the comparable baseline for a thinking model, and thinking off for a non-thinking one.
