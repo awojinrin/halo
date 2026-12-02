@@ -8,7 +8,8 @@
         [--concurrency N]           N requests in flight, self-hosted vllm-* routes only
         [--ids ID,...]              only these cases (a plumbing check)
   python pilot.py resume MODEL ...  re-ask only the cases that hit API errors (same options)
-  python pilot.py regrade MODEL ... re-score stored answers with the current harness (no API calls; --split)
+  python pilot.py regrade MODEL ... re-score stored answers with the current harness (no API calls; --split;
+                                    --keep-runs reuses the stored simulator grades)
   python pilot.py check [CASE ...]  grade every case's ground-truth fix; all must pass (no API calls)
 """
 from __future__ import annotations
@@ -168,20 +169,23 @@ def _same_class(answer, truth) -> bool:
     return answer == truth
 
 
-def score(model: str, case: dict, ans: dict, resp: dict) -> dict:
-    text, meta = case_base(case)
-    wd = sim.RUN_ROOT / "eval" / model / case["id"]
-    ref = grade.reference(text, meta, wd)
-    g = grade.evaluate(case["deck"], ans["edits"], ref, meta, wd)
+def score(model: str, case: dict, ans: dict, resp: dict, g: dict | None = None) -> dict:
+    """One graded row; g, a stored simulator grade of the same answer, skips the runs."""
+    if g is None:
+        text, meta = case_base(case)
+        wd = sim.RUN_ROOT / "eval" / model / case["id"]
+        g = grade.evaluate(case["deck"], ans["edits"], grade.reference(text, meta, wd), meta, wd)
     healthy = case["truth"]["cls"] == 0
-    group = "excluded" if case["truth"]["variant"] in UNFIXABLE else case["group"]
+    # a healthy deck is passed only by an answer that parses, says healthy and edits nothing
+    kept = healthy and not ans.get("parse_error") and ans["verdict"] == "healthy" and not ans["edits"]
+    group ="excluded" if case["truth"]["variant"] in UNFIXABLE else case["group"]
     return dict(id=case["id"], split=case.get("split", "pilot"), group=group, model=model, mode=case["mode"],
                 truth=case["truth"]["name"], variant=case["truth"]["variant"], answer=ans,
                 raw=resp.get("text", "")[:4000], usage=resp.get("usage", {}), latency=resp.get("latency", 0),
                 api_error=resp.get("error"), attempts=resp.get("attempts"),
                 class_correct=_same_class(ans["fault_class"], case["truth"]["name"]),
-                false_alarm=healthy and bool(ans["edits"]),
-                valid=(g["valid"] and (not healthy or not ans["edits"])),
+                false_alarm=healthy and not kept,
+                valid=g["valid"] and (kept or not healthy),
                 grade=g)
 
 
@@ -419,15 +423,22 @@ def cmd_eval(models: list[str], splits: list[str] | None = None, concurrency: in
         raise SystemExit(f"stopped early: {stopped}; `resume` asks only what is left")
 
 
-def cmd_regrade(models: list[str], splits: list[str] | None = None) -> None:
-    """Re-score stored answers with the current harness (no API calls)."""
+def cmd_regrade(models: list[str], splits: list[str] | None = None, keep_runs: bool = False) -> None:
+    """Re-score stored answers with the current harness (no API calls). keep_runs reuses each stored simulator grade,
+    for a change to the scoring rules alone."""
     cases = load_cases(splits)
     for model in models:
         path = results_path(model, splits)
         old = json.loads(path.read_text())
         def redo(r):
-            resp = dict(text=r["raw"], usage=r["usage"], latency=r["latency"], error=r["api_error"])
-            return score(model, cases[r["id"]], r["answer"], resp) | dict(settings=llm.request_settings(model))
+            resp = dict(text=r["raw"], usage=r["usage"], latency=r["latency"], error=r["api_error"],
+                        attempts=r.get("attempts"))
+            if keep_runs:
+                return score(model, cases[r["id"]], r["answer"], resp, r["grade"]) | {
+                    k: r[k] for k in ("settings", "route", "cost_usd") if k in r}
+            # settings, route and cost describe the request that was made, so they carry over unchanged
+            kept = {k: r[k] for k in ("settings", "route", "cost_usd") if k in r}
+            return score(model, cases[r["id"]], r["answer"], resp) | (kept or dict(settings=llm.request_settings(model)))
         with ThreadPoolExecutor(POOL) as ex:
             rows = list(ex.map(redo, old))
         path.write_text(json.dumps(rows, indent=1))
@@ -527,6 +538,8 @@ def _eval_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--split", help="comma-separated dataset splits (test,hard); default: the 33 pilot cases")
     p.add_argument("--concurrency", type=int, default=1, help=f"requests in flight, {llm.VLLM_PREFIX}* routes only")
     p.add_argument("--ids", help="comma-separated case ids: ask only these (a plumbing check, not a reported number)")
+    p.add_argument("--keep-runs", action="store_true",
+                   help="regrade only: keep each answer's stored simulator grade and re-apply only the scoring rules")
     a = p.parse_args(argv)
     a.splits = a.split.split(",") if a.split else None
     return a
@@ -543,7 +556,7 @@ if __name__ == "__main__":
         cmd_eval(a.models, a.splits, a.concurrency, resume=cmd == "resume", ids=a.ids.split(",") if a.ids else None)
     elif cmd == "regrade":
         a = _eval_args(sys.argv[2:])
-        cmd_regrade(a.models, a.splits)
+        cmd_regrade(a.models, a.splits, a.keep_runs)
     elif cmd == "check":
         cmd_check(sys.argv[2:])
     else:

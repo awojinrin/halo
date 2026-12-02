@@ -943,8 +943,8 @@
    "200"
   ],
   "class_correct": false,
-  "false_alarm": false,
-  "valid": true,
+  "false_alarm": true,
+  "valid": false,
   "grade": {
    "edit_log": [],
    "n_edits": 0,

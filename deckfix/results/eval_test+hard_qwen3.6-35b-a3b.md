@@ -5,7 +5,7 @@
 
 | split | faulty fixed | healthy false alarms | class right (faulty) | cut by the token cap | unparseable | tokens in/out |
 |---|---|---|---|---|---|---|
-| test | 40/96 | 23/24 | 49/96 | 0 | 1 | 302818/909105 |
+| test | 40/96 | 24/24 | 49/96 | 0 | 1 | 302818/909105 |
 | hard | 1/32 | 8/8 | 11/32 | 0 | 0 | 105730/430382 |
 
 | split | group | valid | class right |
@@ -18,7 +18,7 @@
 | test | c6 | 2/12 | 7/12 |
 | test | c7 | 0/12 | 0/12 |
 | test | c8 | 4/12 | 9/12 |
-| test | healthy | 1/24 | 0/24 |
+| test | healthy | 0/24 | 0/24 |
 | hard | healthy | 0/8 | 0/8 |
 | hard | krw_endpoint | 1/8 | 3/8 |
 | hard | owc_layer | 0/8 | 4/8 |
@@ -35,7 +35,7 @@
 | test_30006_c6_density_swap | c6 | fluid_density | fluid_density | faulty | no | yes | 1.161 | The EQUIL keyword incorrectly specifies the oil density as 2171 kg/m³, which corresponds to rock density; this density inversion makes oil h |
 | test_30007_c7_water_visc_pas | c7 | viscosity_scale | contact_depth | faulty | no | yes | 1.193 | The EQUIL keyword incorrectly specifies zero pressure at the oil-water contact and places an erroneous value in the ZOWC column, contradicti |
 | test_30008_c8_owc_elevation | c8 | contact_depth | contact_depth | faulty | yes | yes | 0.000 | The oil-water contact depth in the EQUIL keyword carries a negative sign, placing it above the pressure datum and causing the entire reservo |
-| test_30009_healthy_healthy | healthy | healthy | None | None | yes | yes | 0.000 | no JSON object |
+| test_30009_healthy_healthy | healthy | healthy | None | None | no | yes | 0.000 | no JSON object |
 | test_30010_c1_slash | c1 | deck_structure | fluid_density | faulty | yes | yes | 0.000 | The DENSITY keyword record contains a malformed token count that violates the parser's expectation for three density values, causing an unre |
 | test_30011_c2_dimens_mismatch | c2 | grid_and_wells | grid_and_wells | faulty | yes | yes | 0.000 | The DIMENS keyword incorrectly specifies 6 layers (780 cells), while all grid and property arrays contain data for only 5 layers (650 cells) |
 | test_30012_c3_inj_rate_x1000 | c3 | convergence | unit_system | faulty | yes | yes | 0.000 | The injector rate is three orders of magnitude larger than the producer rate, causing immediate reservoir overpressure and solver divergence |

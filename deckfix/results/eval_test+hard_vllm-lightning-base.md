@@ -5,8 +5,8 @@
 
 | split | faulty fixed | healthy false alarms | class right (faulty) | cut by the token cap | unparseable | tokens in/out |
 |---|---|---|---|---|---|---|
-| test | 21/96 | 17/24 | 26/96 | 2 | 13 | 303334/1949887 |
-| hard | 1/32 | 6/8 | 4/32 | 1 | 6 | 105495/697330 |
+| test | 21/96 | 21/24 | 26/96 | 2 | 13 | 303334/1949887 |
+| hard | 1/32 | 7/8 | 4/32 | 1 | 6 | 105495/697330 |
 
 | split | group | valid | class right |
 |---|---|---|---|
@@ -18,8 +18,8 @@
 | test | c6 | 0/12 | 0/12 |
 | test | c7 | 0/12 | 0/12 |
 | test | c8 | 1/12 | 5/12 |
-| test | healthy | 7/24 | 2/24 |
-| hard | healthy | 2/8 | 0/8 |
+| test | healthy | 3/24 | 2/24 |
+| hard | healthy | 1/8 | 0/8 |
 | hard | krw_endpoint | 1/8 | 3/8 |
 | hard | owc_layer | 0/8 | 1/8 |
 | hard | two_fault | 0/8 | 0/8 |
@@ -137,14 +137,14 @@
 | test_30117_healthy_healthy | healthy | healthy | grid_and_wells | faulty | no | yes | 0.000 | The BOX keyword restricts the active grid to only the first layer (K1=K2=1), but the reservoir has 3 layers, the injector is completed in al |
 | test_30126_healthy_healthy | healthy | healthy | relperm_endpoint | faulty | no | no | - | The SWOF table contains four data columns per line, but the engineer's brief specifies only three relative permeability endpoints (connate w |
 | test_30129_c3_inj_rate_x1000 | c3 | convergence | permeability_scale | faulty | no | yes | 281.242 | The vertical-to-horizontal permeability ratio is intended to be about 0.05, but the COPY and MULTIPLY sequence incorrectly applies the scali |
-| test_30135_healthy_healthy | healthy | healthy | permeability_scale | faulty | yes | yes | 0.000 | Vertical-to-horizontal permeability ratio is set to 0.1 by scaling PERMZ after COPY from PERMX, but the brief specifies a uniform ratio of 0 |
+| test_30135_healthy_healthy | healthy | healthy | permeability_scale | faulty | no | yes | 0.000 | Vertical-to-horizontal permeability ratio is set to 0.1 by scaling PERMZ after COPY from PERMX, but the brief specifies a uniform ratio of 0 |
 | test_30138_c3_inj_rate_x1000 | c3 | convergence | permeability_scale | faulty | no | yes | 0.981 | Injection and production liquid rates are imbalanced by a factor of ~1000 (injector ~9.3e6 vs producer ~9.3e3 STB/day), violating the engine |
 | test_30144_healthy_healthy | healthy | healthy | contact_depth | faulty | no | yes | 0.000 | The EQUIL initial condition specifies a reference pressure of 250.2 bar at 2341.5 m, but the brief requires normally pressured 250 bar at 23 |
-| test_30146_healthy_healthy | healthy | healthy | relperm_endpoint | faulty | yes | yes | 0.000 | The SWOF relative permeability table endpoints do not match the engineer's brief: connate water saturation is correctly 0.20, but residual o |
+| test_30146_healthy_healthy | healthy | healthy | relperm_endpoint | faulty | no | yes | 0.000 | The SWOF relative permeability table endpoints do not match the engineer's brief: connate water saturation is correctly 0.20, but residual o |
 | test_30148_healthy_healthy | healthy | healthy | grid_and_wells | faulty | no | yes | 0.000 | The GRID BOX keyword restricts active cells to a single layer (k1=k2=1), but the deck defines 3 layers with porous/perm data for all 312 cel |
-| test_30150_healthy_healthy | healthy | healthy | None | None | yes | yes | 0.000 | Extra data: line 1 column 50 (char 49) |
+| test_30150_healthy_healthy | healthy | healthy | None | None | no | yes | 0.000 | Extra data: line 1 column 50 (char 49) |
 | test_30152_healthy_healthy | healthy | healthy | grid_and_wells | faulty | no | no | - | Producer well completed in all layers (1*) instead of above the oil-water contact as required by the engineer's brief. |
-| test_30154_healthy_healthy | healthy | healthy | None | None | yes | yes | 0.000 | Invalid control character at: line 1 column 439 (char 438) |
+| test_30154_healthy_healthy | healthy | healthy | None | None | no | yes | 0.000 | Invalid control character at: line 1 column 439 (char 438) |
 | test_30155_healthy_healthy | healthy | healthy | permeability_scale | faulty | no | no | - | The vertical-to-horizontal permeability ratio is set to 0.05 via MULTIPLY PERMZ 0.05 after COPY PERMX PERMZ, but the COPY PERMX PERMZ alread |
 | test_30156_healthy_healthy | healthy | healthy | permeability_scale | faulty | no | yes | 0.000 | Vertical-to-horizontal permeability ratio is set to 0.05 after copying PERMX to PERMZ, but the copy operation sets PERMZ equal to PERMX befo |
 | hard_40000_healthy_healthy | healthy | healthy | None | healthy | yes | yes | 0.000 | The deck correctly implements all specified reservoir properties, well completions, PVT, relative permeability, and schedule. No physical fa |
@@ -166,7 +166,7 @@
 | hard_40016_two_fault_density_swap_perm_x1000 | two_fault | ['fluid_density', 'permeability_scale'] | ['grid_and_wells', 'permeability_scale'] | faulty | no | yes | 0.541 | The BOX keyword restricts simulation to only the top layer (K=1) while the brief requires 3 layers; additionally, PERMX permeabilities are 1 |
 | hard_40017_unit_slip_density_unit | unit_slip | unit_system | ['unit_system', 'fluid_density', 'contact_depth'] | faulty | no | yes | 0.750 | The SOLUTION EQUIL keyword specifies an initial pressure of 1713.4 bar, which is ~10× the normally pressured 180 bar at 1713 m, and an oil A |
 | hard_40019_krw_endpoint_krw_endpoint_half | krw_endpoint | relperm_endpoint | None | None | no | yes | 0.477 | Extra data: line 1 column 63 (char 62) |
-| hard_40020_healthy_healthy | healthy | healthy | None | None | yes | yes | 0.000 | Expecting ',' delimiter: line 7 column 66 (char 1118) |
+| hard_40020_healthy_healthy | healthy | healthy | None | None | no | yes | 0.000 | Expecting ',' delimiter: line 7 column 66 (char 1118) |
 | hard_40021_two_fault_perm_x1000_water_visc_pas | two_fault | ['permeability_scale', 'viscosity_scale'] | deck_structure, convergence | faulty | no | yes | 3.928 | BOX keyword restricts property application to single layer (k=1) despite 5-layer grid, and injection/production rates are mismatched with ba |
 | hard_40022_unit_slip_inj_rate_unit | unit_slip | unit_system | relperm_endpoint | faulty | no | yes | 1.142 | The SWOF relative permeability data does not match the engineer's core analysis: connate water saturation 0.17 and residual oil saturation 0 |
 | hard_40023_owc_layer_owc_layer_up | owc_layer | contact_depth | None | None | no | yes | 0.334 | Expecting ',' delimiter: line 1 column 366 (char 365) |

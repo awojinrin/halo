@@ -158,10 +158,10 @@ Base Lightning (BF16) was served with vLLM on one Modal H100 and asked all 160 t
 | | Thinking, 16k budget | Thinking off |
 |---|---|---|
 | Test: faulty decks fixed | 21/96 | 2/96 |
-| Test: healthy decks, false alarms | 17/24 | 23/24 |
+| Test: healthy decks, false alarms | 21/24 | 24/24 |
 | Test: class right (faulty) | 26/96 | 27/96 |
 | Hard: faulty decks fixed | 1/32 | 0/32 |
-| Hard: healthy decks, false alarms | 6/8 | 7/8 |
+| Hard: healthy decks, false alarms | 7/8 | 8/8 |
 | Hard: class right (faulty) | 4/32 | 0/32 |
 | Unparseable answers (test + hard) | 19 | 10 |
 | Answers cut by the 32,768-token cap | 3 | 4 |
@@ -188,10 +188,10 @@ Flash ran all 160 frozen cases through OpenRouter's Google endpoints, with the p
 | | Base Lightning, thinking 16k | Base Lightning, thinking off | Gemini 3.8 Flash |
 |---|---|---|---|
 | Test: faulty decks fixed | 21/96 | 2/96 | 96/96 |
-| Test: healthy decks, false alarms | 17/24 | 23/24 | 0/24 |
+| Test: healthy decks, false alarms | 21/24 | 24/24 | 0/24 |
 | Test: class right (faulty) | 26/96 | 27/96 | 84/96 |
 | Hard: faulty decks fixed | 1/32 | 0/32 | 30/32 |
-| Hard: healthy decks, false alarms | 6/8 | 7/8 | 0/8 |
+| Hard: healthy decks, false alarms | 7/8 | 8/8 | 0/8 |
 | Hard: class right (faulty) | 4/32 | 0/32 | 29/32 |
 | Unparseable (test + hard) | 19 | 10 | 1 |
 | Output tokens (test + hard) | 2.65M | 0.18M | 0.71M |
@@ -205,10 +205,10 @@ The size peer (35B total, 3B active, like Lightning's 30B-A3B), through OpenRout
 | | Base Lightning, thinking 16k | Qwen3.6-35B-A3B, thinking 16k | Gemini 3.8 Flash |
 |---|---|---|---|
 | Test: faulty decks fixed | 21/96 | 40/96 | 96/96 |
-| Test: healthy decks, false alarms | 17/24 | 23/24 | 0/24 |
+| Test: healthy decks, false alarms | 21/24 | 24/24 | 0/24 |
 | Test: class right (faulty) | 26/96 | 49/96 | 84/96 |
 | Hard: faulty decks fixed | 1/32 | 1/32 | 30/32 |
-| Hard: healthy decks, false alarms | 6/8 | 8/8 | 0/8 |
+| Hard: healthy decks, false alarms | 7/8 | 8/8 | 0/8 |
 | Hard: class right (faulty) | 4/32 | 11/32 | 29/32 |
 | Unparseable (test + hard) | 19 | 1 | 1 |
 
@@ -221,10 +221,10 @@ The larger open peer, through OpenRouter on BF16 providers. Same prompt and samp
 | | Base Lightning, thinking 16k | Qwen3.6-35B-A3B | GPT-OSS-120B, effort high | Gemini 3.8 Flash |
 |---|---|---|---|---|
 | Test: faulty decks fixed | 21/96 | 40/96 | 42/96 | 96/96 |
-| Test: healthy decks, false alarms | 17/24 | 23/24 | 23/24 | 0/24 |
+| Test: healthy decks, false alarms | 21/24 | 24/24 | 23/24 | 0/24 |
 | Test: class right (faulty) | 26/96 | 49/96 | 48/96 | 84/96 |
 | Hard: faulty decks fixed | 1/32 | 1/32 | 3/32 | 30/32 |
-| Hard: healthy decks, false alarms | 6/8 | 8/8 | 8/8 | 0/8 |
+| Hard: healthy decks, false alarms | 7/8 | 8/8 | 8/8 | 0/8 |
 | Hard: class right (faulty) | 4/32 | 11/32 | 7/32 | 29/32 |
 | Cost (test + hard) | Modal GPU | $1.24 | $0.41 | $2.95 |
 
@@ -237,12 +237,27 @@ The frontier reference, on hard only, through OpenAI's Chat Completions with the
 | Hard tier | Base Lightning, thinking 16k | Base Lightning, no-think | Gemini 3.8 Flash | gpt-6.2-astra, effort medium |
 |---|---|---|---|---|
 | Faulty decks fixed | 1/32 | 0/32 | 30/32 | 31/32 |
-| Healthy decks, false alarms | 6/8 | 7/8 | 0/8 | 0/8 |
+| Healthy decks, false alarms | 7/8 | 8/8 | 0/8 | 0/8 |
 | Class right (faulty) | 4/32 | 0/32 | 29/32 | 31/32 |
 | Output tokens | 697,330 | 54,456 | 185,042 | 4,826 |
 | Cost | Modal GPU | Modal GPU | $0.771 | $0.879 |
 
 A frontier model solves nearly all of hard with almost no reasoning. Base Lightning thinks for about 17,000 tokens a case on hard and fixes 1 of 32. gpt-6.2-astra's outputs are a reference only and never training data. All six columns for test and hard: `deckfix/results/comparison_test+hard.md`.
+
+## Healthy-deck rule, Dec 2
+
+A healthy deck now passes only when the answer parses, says `healthy` and edits nothing. Every other answer on a healthy deck is a false alarm, an unparseable one included. Before, any answer without edits passed, so an unparseable answer or a `faulty` verdict with no edits counted as no false alarm. `pilot.py regrade --keep-runs` re-applied the rule to the cached answers, reusing each stored simulator grade, with no new requests. A full re-grade of base Lightning's two modes re-ran OPM Flow on all 320 answers and gave identical grades. Every table above uses the new rule.
+
+| False alarms | Test, old rule | Test, new rule | Hard, old rule | Hard, new rule |
+|---|---|---|---|---|
+| Base Lightning, thinking | 17/24 | 21/24 | 6/8 | 7/8 |
+| Base Lightning, no-think | 23/24 | 24/24 | 7/8 | 8/8 |
+| Qwen3.6-35B-A3B | 23/24 | 24/24 | 8/8 | 8/8 |
+| GPT-OSS-120B | 23/24 | 23/24 | 8/8 | 8/8 |
+| Gemini 3.8 Flash | 0/24 | 0/24 | 0/8 | 0/8 |
+| gpt-6.2-astra | - | - | 0/8 | 0/8 |
+
+Base Lightning's thinking mode gained 4 test false alarms and 1 hard: 3 unparseable answers and 2 `faulty` verdicts with no edits. The Dec 1 pilot tables (33 cases) keep the old rule.
 
 ## LoRA SFT smoke on Modal, Dec 2
 
@@ -257,7 +272,7 @@ The whole SFT path runs on Modal: train, save, serve, grade. `deckfix/sft_modal.
 
 Full SFT on about 4,000 rows at the measured rate: 11.2M tokens an epoch at 46,000 tokens/s across the node is about 4 minutes of training an epoch. With 3 minutes of load, 1.5 of save and 1-2 of start, one epoch is about 10 minutes (about $6) and three epochs about 18 minutes (about $10), plus serving for the eval.
 
-Harness gap seen here: an unparseable answer on a healthy deck counts as no false alarm, since it edits nothing. The comparison table reports unparseable answers beside each rate; a stricter healthy metric would require a parsed `healthy` verdict.
+Harness gap seen here: an unparseable answer on a healthy deck counted as no false alarm, since it edits nothing. Fixed the same day ([Healthy-deck rule](#healthy-deck-rule-dec-2)).
 
 ## Upstream merge, Dec 2
 

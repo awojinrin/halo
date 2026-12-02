@@ -5,8 +5,8 @@
 
 | split | faulty fixed | healthy false alarms | class right (faulty) | cut by the token cap | unparseable | tokens in/out |
 |---|---|---|---|---|---|---|
-| test | 2/96 | 23/24 | 27/96 | 3 | 8 | 303334/123106 |
-| hard | 0/32 | 7/8 | 0/32 | 1 | 2 | 105495/54456 |
+| test | 2/96 | 24/24 | 27/96 | 3 | 8 | 303334/123106 |
+| hard | 0/32 | 8/8 | 0/32 | 1 | 2 | 105495/54456 |
 
 | split | group | valid | class right |
 |---|---|---|---|
@@ -18,8 +18,8 @@
 | test | c6 | 0/12 | 0/12 |
 | test | c7 | 0/12 | 0/12 |
 | test | c8 | 0/12 | 10/12 |
-| test | healthy | 1/24 | 0/24 |
-| hard | healthy | 1/8 | 0/8 |
+| test | healthy | 0/24 | 0/24 |
+| hard | healthy | 0/8 | 0/8 |
 | hard | krw_endpoint | 0/8 | 0/8 |
 | hard | owc_layer | 0/8 | 0/8 |
 | hard | two_fault | 0/8 | 0/8 |
@@ -27,7 +27,7 @@
 
 | case | group | truth | model's class | verdict | valid | runs | ref err | diagnosis |
 |---|---|---|---|---|---|---|---|---|
-| test_30000_healthy_healthy | healthy | healthy | None | None | yes | yes | 0.000 | Expecting ',' delimiter: line 1 column 690 (char 689) |
+| test_30000_healthy_healthy | healthy | healthy | None | None | no | yes | 0.000 | Expecting ',' delimiter: line 1 column 690 (char 689) |
 | test_30001_c1_typo | c1 | deck_structure | unit_system | faulty | no | no | - | The DENSTIY keyword uses inconsistent units (g/cm3) while the rest of the deck uses field units (lb/ft3), causing ECLIPSE to fail on loading |
 | test_30002_c2_completion_outside | c2 | grid_and_wells | contact_depth | faulty | no | no | - | The injection well is completed in all layers including those below the oil-water contact, which will produce water into the reservoir and c |
 | test_30004_c4_unit_swap | c4 | unit_system | contact_depth | faulty | no | yes | 1.048 | The EQUIL block references a discovery-well oil-water contact depth of 5542.3 ft, which is above the reservoir top (~5486 ft), violating the |
@@ -181,7 +181,7 @@
 | hard_40032_unit_slip_inj_rate_unit | unit_slip | unit_system | ['deck_structure', 'convergence'] | faulty | no | no | - | The model is initialized with zero pressure (pressure = Patm = 0 bar) instead of the intended normally pressured condition of ~172 bar at 16 |
 | hard_40033_owc_layer_owc_layer_up | owc_layer | contact_depth | ['grid_and_wells', 'permeability_scale', 'contact_depth', 'relperm_endpoint'] | faulty | no | yes | 0.837 | The deck has multiple faults: the grid is 1 layer but the engineer specified 4 layers; PERMZ is incorrectly scaled instead of being layer-pe |
 | hard_40034_krw_endpoint_krw_endpoint_half | krw_endpoint | relperm_endpoint | contact_depth, permeability_scale, healthy | faulty | no | yes | 0.862 | The water-oil contact depth (7085 ft) is incorrectly placed above the discovery well log OWC (7095.1 ft), the vertical permeability scale of |
-| hard_40035_healthy_healthy | healthy | healthy | None | None | yes | yes | 0.000 | no JSON object |
+| hard_40035_healthy_healthy | healthy | healthy | None | None | no | yes | 0.000 | no JSON object |
 | hard_40036_two_fault_perm_x1000_owc_elevation | two_fault | ['permeability_scale', 'contact_depth'] | ['permeability_scale', 'relperm_endpoint', 'contact_depth', 'fluid_density', 'deck_structure'] | faulty | no | no | - | The deck sets up a waterflood with severe grid permeability scale issues, incorrect relative oil-watermobile endpoint, mismatched OWC depth, |
 | hard_40037_unit_slip_equil_pressure_unit | unit_slip | unit_system | ['convergence', 'grid_and_wells', 'permeability_scale', 'contact_depth', 'relperm_endpoint', 'unit_system', 'fluid_density', 'viscosity_scale'] | faulty | no | no | - | The deck has multiple fatal errors: (1) The grid origin is missing, causing wells to be placed incorrectly; (2) PERMZ is multiplied by 0.05, |
 | hard_40038_owc_layer_owc_layer_down | owc_layer | contact_depth | ['deck_structure', 'convergence'] | faulty | no | yes | 0.416 | The control intervals in the PROD and INJ well specs conflict with the completion intervals in COMPDAT, and the oil relative permeability en |
