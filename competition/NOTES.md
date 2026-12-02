@@ -21,6 +21,31 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 - At about 60 s a case, run one after another, a 33-case run on Modal takes about 35 minutes of H100 time, about $2–2.5.
 - The key is in WSL's `~/.profile`, so the WSL login shell sees it.
 
+## Spend rules (all week)
+
+- GPU credits (Modal about $200, NVIDIA $100 from Dec 3) are for SFT, GRPO and serving our own model, not for baselines: hosted APIs cost cents.
+- No answer is paid for twice. Every model runs once on the frozen test set and once on the hard tier. Base Lightning on the 33 pilot cases is the only exception.
+- Before any batch:
+  - send 1 smoke request per new model or route;
+  - print a cost estimate from the per-token price and the token estimate;
+  - stop and report if the estimate is over $2.
+- Keep the answer cache (`results/raw/`). Stop at once on a 402, a daily cap, or 3 errors in a row. Never retry blindly.
+- Develop and debug against the free NVIDIA endpoint (NVFP4) or the fake server. Spend OpenRouter credit only on numbers we report.
+- Gemini Flash: free tier first (20 requests a day, resets 2 AM Central, one `resume` a day). OpenRouter only for what is left on Dec 6.
+- Frontier outputs are never training data. Training targets are the injectors' ground-truth fixes, and no training deck goes to a paid API.
+- Update the ledger after every paid batch.
+
+## Spend ledger
+
+| Date | Platform | What | Cost |
+|---|---|---|---|
+| Dec 1 | OpenRouter | Lightning, thinking on, 2 smoke requests (both hit the 32,768 cap) | $0.0121 |
+| Dec 1 | OpenRouter | Lightning, thinking off, 33 pilot cases (smoke included) | $0.0115 |
+| Dec 1 | Modal | Lightning on vLLM, 4 start attempts and the 33-case run with a 16k budget, one H100 | $3.12 metered, paid by Modal credits ($0.00 billed) |
+| Dec 1 | Gemini API, free tier | Flash re-runs: 14 requests, 1 case answered | $0 |
+| Dec 1 | OpenRouter | Flash, 3 cases the free tier refused | $0.0335 |
+| | | OpenRouter total (key usage) | $0.0572 |
+
 ## Where to query base Nemotron 3.5 Lightning
 
 Prices are from OpenRouter's public models API on Dec 1. The cost per 33-case run is an estimate: about 0.1M input tokens, and 0.5M output tokens with thinking on (Gemma 4 26B, also a thinking model, used 0.49M in the pilot). The worst case is every answer hitting the 32,768-token cap, about 1.1M output tokens.

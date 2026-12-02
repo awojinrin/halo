@@ -177,7 +177,7 @@ def _openai_answer(resp: dict) -> tuple[str, dict]:
     # finish_reason "length" means the token cap cut the answer, usually mid-thought with no JSON yet
     usage = dict(promptTokenCount=u.get("prompt_tokens", 0), thoughtsTokenCount=thoughts,
                  candidatesTokenCount=u.get("completion_tokens", 0) - thoughts,
-                 finish_reason=choice.get("finish_reason"), openai=u)
+                 finish_reason=choice.get("finish_reason"), provider=resp.get("provider"), openai=u)
     return text, usage
 
 
