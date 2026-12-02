@@ -179,19 +179,26 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
     return deck.text(), log
 
 
+def _text(e: dict, key: str) -> str:
+    """A string field of a model's edit; any other JSON type makes the edit malformed."""
+    v = e.get(key) or ""
+    if not isinstance(v, str):
+        raise EditError(f"{key} must be a string, not {type(v).__name__}")
+    return v
+
+
 def _body_lines(body: str) -> list[str]:
-    body = body or ""
     lines = body.splitlines()
     return [l if l.startswith((" ", "\t", "/", "-")) or not l.strip() else "  " + l for l in lines]
 
 
 def _apply_one(deck: Deck, e: dict) -> None:
-    op = (e.get("op") or "").lower()
-    kw = (e.get("keyword") or "").upper().strip()
+    op = _text(e, "op").lower()
+    kw = _text(e, "keyword").upper().strip()
     occ = int(e.get("occurrence") or 1)
     if op == "replace":
         b = deck.get(kw, occ)
-        new = _body_lines(e["body"])
+        new = _body_lines(_text(e, "body"))
         # multi-record keywords (COMPDAT, WCONINJE, ...) close with a lone "/" line; keep it if the edit omits it
         last_old = next((l.strip() for l in reversed(b.body) if l.strip() and not l.strip().startswith("--")), "")
         last_new = next((l.strip() for l in reversed(new) if l.strip() and not l.strip().startswith("--")), "")
@@ -211,12 +218,12 @@ def _apply_one(deck: Deck, e: dict) -> None:
     elif op == "delete":
         del deck.blocks[deck.find(kw, occ)]
     elif op == "insert":
-        after = (e.get("after") or "").upper().strip()
+        after = _text(e, "after").upper().strip()
         i = deck.find(after, int(e.get("after_occurrence") or 1))
         if not KW_RE.match(kw):
             raise EditError(f"bad keyword name {kw!r}")
         sec = deck.blocks[i].section
-        deck.blocks.insert(i + 1, Block(name=kw, header=kw, body=_body_lines(e.get("body", "")), section=sec))
+        deck.blocks.insert(i + 1, Block(name=kw, header=kw, body=_body_lines(_text(e, "body")), section=sec))
     else:
         raise EditError(f"unknown op {op!r}")
 

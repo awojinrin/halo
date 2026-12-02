@@ -284,7 +284,8 @@ def _eval_concurrent(todo: dict[str, list[dict]], done: dict[str, dict], save, n
                   f"finish={r['usage'].get('finish_reason')} out tokens={_out_tokens(r)}", flush=True)
             if r["error"]:
                 raise SystemExit(f"{m}: the smoke request failed; nothing else was asked")
-            tokens += _out_tokens(r) * (len(todo[m]) - 1)
+            # cached answers cost nothing: only the cases still to ask count
+            tokens += _out_tokens(r) * sum(not (RAW / m / f"{c['id']}.json").exists() for c in todo[m][1:])
         est_min = tokens / LOAD_TOKENS_PER_S / 60
         print(f"estimate: {tokens:,} more output tokens, about {est_min:.0f} GPU-minutes at an assumed "
               f"{LOAD_TOKENS_PER_S:,} tokens/s over {n} sequences", flush=True)

@@ -45,6 +45,9 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 1 | Gemini API, free tier | Flash re-runs: 14 requests, 1 case answered | $0 |
 | Dec 1 | OpenRouter | Flash, 3 cases the free tier refused | $0.0335 |
 | Dec 1 | Local (WSL, OPM Flow) | Day 2 dataset builds, self-checks and the shortcut audit | $0 |
+| Dec 2 | Modal | Lightning on vLLM, test + hard, both modes, 64 in flight, first run: 20.3 H100-minutes (06:16:06 to 06:36:25 CST), stopped at 117/160 thinking answers by the 303 bug | about $1.40 at Dec 1's $0.069/min, paid by Modal credits |
+| Dec 2 | Modal | The same, resumed (approved): 12.5 H100-minutes (06:57:58 to 07:10:27 CST), the 40 thinking and 159 no-think answers left | about $0.86, paid by Modal credits |
+| Dec 2 | Local (WSL) | Rationale build and test, SFT files | $0 |
 | | | OpenRouter total (key usage) | $0.0572 |
 
 ## Where to query base Nemotron 3.5 Lightning
@@ -137,7 +140,37 @@ Test and hard are frozen. Their manifests in `deckfix/splits/` hold each case's 
 - **Brief facts.** Each silent variant's deciding fact is in the brief and varies from case to case. These include the oil API gravity (487 distinct across 601 density swaps), the logged contact (325 of 325 wrong-unit contacts), the core-analysis water endpoint (8 of 8), and depths and pressures in the deck's units. Viscosity faults are settled by units (1000 times below any oil or brine).
 - **Still open.** All generated decks share one template family. The 33 pilot cases, 3 of them on SPE1 (three-phase, FIELD), are the out-of-generator check.
 
+## Base Lightning on test and hard, Dec 2
+
+Base Lightning (BF16) was served with vLLM on one Modal H100 and asked all 160 test and hard cases in both modes, 64 requests in flight. Both modes used temperature 1.0, top_p 0.95 and a 32,768-token output cap. Thinking mode added a 16,384-token thinking budget, which the server enforces. Every result row records its settings. Results are in `deckfix/results/eval_test+hard_vllm-lightning-base{,-nothink}.{json,md}`.
+
+| | Thinking, 16k budget | Thinking off |
+|---|---|---|
+| Test: faulty decks fixed | 21/96 | 2/96 |
+| Test: healthy decks, false alarms | 17/24 | 23/24 |
+| Test: class right (faulty) | 26/96 | 27/96 |
+| Hard: faulty decks fixed | 1/32 | 0/32 |
+| Hard: healthy decks, false alarms | 6/8 | 7/8 |
+| Hard: class right (faulty) | 4/32 | 0/32 |
+| Unparseable answers (test + hard) | 19 | 10 |
+| Answers cut by the 32,768-token cap | 3 | 4 |
+| Output tokens | 2.65M | 0.18M |
+
+- In thinking mode most fixes come from three groups: `grid_and_wells` 9/12 (a test-only class), `permeability_scale` 7/12 and `deck_structure` 3/12. `unit_system`, `fluid_density` and `viscosity_scale` are 0/12.
+- On hard, thinking mode fixed 1 of 8 water-endpoint decks and nothing else. Neither mode fixed a two-fault deck, a unit slip or a contact one layer off.
+- Thinking off names the right class more often in some groups (`contact_depth` 10/12, `convergence` 8/12), but its edits almost never fix the deck.
+- One sample per case at temperature 1.0: differences of a few cases between groups are within noise.
+
+Cost and time:
+- The two runs took 32.8 H100-minutes, about $2.26 at Dec 1's $0.069/min. That is above the ~$2.10 approved, because the resume's startup took 159 s and the 40 thinking answers ran at a small batch. Modal's billing page has the exact figure.
+- Measured decode was 1,350 tokens/s with 64 sequences and 1,710 tokens/s with fewer, against the 2,000 assumed.
+- The first run lost no answers: every request that returned was cached, and the resume asked only the rest.
+
+Harness fixes found by this run:
+- Modal's proxy answers a request older than 150 s with a 303 to a result URL. The client now follows it for as long as the request runs; urllib's default failed every request over 750 s.
+- A model's `replace` body given as a list crashed grading. A malformed edit field is now skipped and logged, like other malformed edits.
+
 ## Next step
 
-- **Dec 3:** run base Lightning, Gemini Flash (free tier first) and up to two open peers once each on test and hard. The peers are Qwen3.6-35B-A3B and GPT-OSS, after checking their OpenRouter listing and price. Run one frontier model on hard only, with the participant's OpenAI key. Follow the spend rules above.
-- Then SFT on `train` with the `target` field, choosing the thinking mode the trained model is evaluated in.
+- **Dec 3:** run Gemini Flash (free tier first) and up to two open peers once each on test and hard. The peers are Qwen3.6-35B-A3B and GPT-OSS, after checking their OpenRouter listing and price. Run one frontier model on hard only, with the participant's OpenAI key. Follow the spend rules above.
+- Then SFT on `train` with thinking off, from `sft/rationale/train.jsonl`: each answer opens with a rationale built from the case's own numbers (`deckfix/src/rationale.py`; median 167 Lightning tokens). The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
