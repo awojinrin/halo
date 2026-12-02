@@ -91,17 +91,20 @@ class Endpoint:
     key_required: bool = True
 
 
-# Base Nemotron 3.5 Lightning in thinking mode, sampled as NVIDIA's model card recommends.
+# Base Nemotron 3.5 Lightning in thinking mode, sampled as NVIDIA's model card recommends. Unbounded thinking
+# can use the whole output cap without answering; NVIDIA's endpoint takes its sample budget, leaving room for the JSON.
 LIGHTNING_SAMPLING = {"temperature": 1.0, "top_p": 0.95}
+REASONING_BUDGET = 16384
 ENDPOINTS = {
-    # OpenRouter, pinned to BF16 providers so the baseline matches the BF16 checkpoint that gets trained
+    # OpenRouter, pinned to BF16 providers so the baseline matches the BF16 checkpoint that gets trained.
+    # Its BF16 providers do not enforce reasoning.max_tokens for this model, so no budget is sent.
     "nemotron-3.5-lightning": Endpoint(
         "https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning", "OPENROUTER_API_KEY",
         {**LIGHTNING_SAMPLING, "reasoning": {"enabled": True}, "provider": {"quantizations": ["bf16"]}}),
     # NVIDIA's free trial endpoint (build.nvidia.com); serves the NVFP4 checkpoint
     "nemotron-3.5-lightning-nim": Endpoint(
         "https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-lightning-30b-a3b", "NVIDIA_API_KEY",
-        {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}}),
+        {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}, "reasoning_budget": REASONING_BUDGET}),
 }
 VLLM_PREFIX = "vllm-"  # vllm-<served-model-name>: a vLLM server at VLLM_BASE_URL (Modal, or a local trained model)
 
