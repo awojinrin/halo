@@ -33,8 +33,8 @@ DATA = Path(os.environ.get("DECKFIX_DATA", Path.home() / "deckfix-data"))
 POOL = int(os.environ.get("DECKFIX_POOL", "20"))
 HEALTHY_SHARE = 0.2
 OVERSAMPLE = 1.2       # seeds generated per kept case, to cover cases the self-check drops
-# convergence drops about a third: its negative-rock-compressibility variant rarely changes the run
-GROUP_OVERSAMPLE = {"c3": 1.6}
+# convergence drops a third to two fifths: its negative-rock-compressibility variant rarely changes the run
+GROUP_OVERSAMPLE = {"c3": 1.9}
 # 2 (grid_and_wells) and 7 (viscosity_scale) appear only in test; 10, 12 and 13 only in train and val
 TRAIN_CLASSES = [1, 3, 4, 5, 6, 8, 10, 12, 13]
 PROBE_CLASSES = [11]                  # val only: a class no training row shows, to measure transfer
