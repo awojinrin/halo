@@ -170,6 +170,17 @@ Harness fixes found by this run:
 - Modal's proxy answers a request older than 150 s with a 303 to a result URL. The client now follows it for as long as the request runs; urllib's default failed every request over 750 s.
 - A model's `replace` body given as a list crashed grading. A malformed edit field is now skipped and logged, like other malformed edits.
 
+## Upstream merge, Dec 2
+
+`work` merged `halo/competition` at `db5cca3f2` (19 commits since `e4048dd7`) with no conflicts. `base_commit` moved to `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, as AGENTS.md asks after every merge of the tip. The merge touched nothing in `deckfix/`; `pilot.py check` still passes 33/33, and the frozen test and hard splits still verify with the same hashes.
+
+What it means for the Lightning plan:
+- The H100/H200 backward fix runs fla's gated delta-rule backward (`chunk_bwd_dqkwg`) in PyTorch where Triton 3.6 miscompiles it. That kernel serves Qwen3.5, Qwen3.6, Qwen3-Next, Qwen3.8-Flash-Next and Ring. Lightning's Mamba-2 layers run on Halo's own scan, so the fix does not touch our SFT or GRPO on Modal H100s.
+- A lazy EP, PP or MTP-head load now compares the bytes its plan puts on each GPU with that GPU's memory, and stops before loading any weight when they don't fit. An over-large Lightning layout on an 80 GB H100 now fails at load instead of mid-load.
+- The collator's new segment handling is opt-in per family (Muse Glimmer, Inkling); our rows are plain JSON answers and are unchanged.
+- The reference-benchmark fairness checks apply to optimization tracks; `ft-nemotron` is measured by our own eval.
+- Muse Glimmer, Muse Spark and the setup-script fixes do not apply.
+
 ## Next step
 
 - **Dec 3:** run Gemini Flash (free tier first) and up to two open peers once each on test and hard. The peers are Qwen3.6-35B-A3B and GPT-OSS, after checking their OpenRouter listing and price. Run one frontier model on hard only, with the participant's OpenAI key. Follow the spend rules above.
