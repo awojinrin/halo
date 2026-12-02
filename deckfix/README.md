@@ -37,6 +37,35 @@ From Windows Git Bash, run `export WSLENV=GEMINI_API_KEY:OPENROUTER_API_KEY:NVID
 
 Simulation run directories go to `~/halo-pilot/runs`, which you can override with `RUN_ROOT`. Results go to `deckfix/results/`.
 
+## Dataset
+
+`src/dataset.py` builds the training and evaluation splits from generated decks, one case per base-deck seed, so no deck appears in two splits:
+
+| Split | Seeds | Faults | Target |
+|---|---|---|---|
+| `train` | from 10,000 | classes 1, 3, 4, 5, 6, 8, plus 20% healthy | 4,000 |
+| `val` | from 20,000 | as `train` | 400 |
+| `test` | from 30,000 | all 8 classes, plus 20% healthy; classes 2 and 7 appear only here | 120 |
+| `hard` | from 40,000 | two faults in one deck, single-keyword unit slips, a contact one layer off the logged one, a water relative-permeability endpoint that contradicts the core analysis, plus 20% healthy | 40 |
+
+These decks carry a detailed brief: it adds the core-analysis endpoints and the logged oil-water contact, the facts that settle the hard tier's faults. About half the seeds write the deck and its brief in FIELD units (feet, psia, lb/ft3, stb/day), the rest in METRIC, so neither unit keyword marks a fault by itself. The hard tier's prompt says a deck may hold more than one fault, and never how many.
+
+Every case is self-checked with OPM Flow before it is kept:
+- the ground-truth fix must pass the grader;
+- the unfixed deck must fail it;
+- in a two-fault deck, each fix alone must fail too.
+
+The first passing cases of each group, in seed order, are kept. Each case also holds `target`, the SFT answer built from the injectors' ground truth.
+
+```bash
+~/.venvs/halo/bin/python dataset.py build hard test val train   # about 20 minutes on 24 cores
+~/.venvs/halo/bin/python dataset.py verify                      # re-hash case files against the manifests
+~/.venvs/halo/bin/python audit.py                               # shortcut audit; grades a lookup baseline with OPM Flow (about 3 minutes)
+~/.venvs/halo/bin/python dataset.py freeze test hard            # later builds refuse to change them
+```
+
+Case files go to `DECKFIX_DATA` (default `~/deckfix-data`), outside git. `splits/<split>.json` is the committed manifest: each case's id, seed, group, fault, mode and sha256, plus the split's own sha256 and the drop counts. The frozen test and hard case files are also committed in `data/` (5.5 MB); `DECKFIX_DATA=../data ~/.venvs/halo/bin/python dataset.py verify test hard` checks them. Train and val stay outside git.
+
 ## Models
 
 `eval` takes a model name. Names in `ENDPOINTS` (`src/llm.py`) and names starting with `vllm-` go to an OpenAI-compatible chat-completions endpoint. Every other name goes to the Gemini API.
@@ -62,8 +91,11 @@ bash modal_eval.sh eval vllm-lightning-base
 | File | What it does |
 |---|---|
 | `src/deck.py` | Splits a deck into keyword blocks, applies edit operations (the model's answer format), and summarizes large arrays for prompts |
-| `src/gen.py` | Seeded generator of small METRIC oil-water waterfloods with a brief for each; also a de-identified SPE1 base (FIELD, 3-phase) |
-| `src/faults.py` | Injectors for the 8 fault classes. Each returns the injecting edits and the ground-truth fix |
+| `src/gen.py` | Seeded generator of small oil-water waterfloods, in METRIC or FIELD units, with a brief for each; also a de-identified SPE1 base (FIELD, 3-phase) |
+| `src/faults.py` | Injectors for the 8 fault classes and the hard tier's variants. Each returns the injecting edits and the ground-truth fix |
+| `src/dataset.py` | Builds, verifies and freezes the generated splits |
+| `src/audit.py` | Shortcut audit of the splits: value diversity, a train-only lookup baseline graded with OPM Flow, overlap and near-duplicate checks, brief facts; writes `splits/audit.json` |
+| `splits/` | Split manifests and the audit report |
 | `src/sim.py` | Runs `flow`, collects log messages and summary vectors, and builds the shut-in (no wells) variant |
 | `src/grade.py` | The six gates: runs, consistency, material balance, equilibrium, reference match, minimality |
 | `src/llm.py` | Builds prompts and calls the Gemini API or an OpenAI-compatible endpoint |
