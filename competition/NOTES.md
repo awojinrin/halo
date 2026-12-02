@@ -46,15 +46,23 @@ print(r[\"api_error\"], r[\"valid\"], r[\"answer\"][\"diagnosis\"], r[\"usage\"]
 
 The answer is cached in `results/raw/`, so the full `eval` reuses it instead of paying for it again.
 
-## Next step, Day 2
+## Baseline, Dec 1
 
-Both bounded options now answer on the smoke case: thinking off on OpenRouter, and a 16k budget on Modal. One wrong answer on one case says nothing about accuracy, so the choice is about cost and what the baseline means. The options as first laid out:
+Base Lightning was scored on all 33 cases in both bounded modes. The table is in `deckfix/results/baseline_lightning.md`, and the per-case results are in `deckfix/results/eval_<model>.{json,md}`.
 
-- Thinking off on OpenRouter (BF16): cheapest, and an honest no-thinking baseline.
-- `reasoning_budget` on build.nvidia.com: free, but it serves NVFP4 and needs an `NVIDIA_API_KEY`.
-- vLLM on Modal (BF16), where the server enforces the budget: about $1â€“2 a run, and the same path serves the trained model.
-- A higher output cap on CoreWeave (about 236k): still unbounded.
+| | Thinking off (OpenRouter, BF16) | 16k thinking budget (vLLM on Modal, BF16) |
+|---|---|---|
+| Silent faults fixed | 0/20 | 2/20 (both `permeability_scale`) |
+| Silent fault class right | 0/20 | 3/20 |
+| Pilot-found silent faults fixed | 0/4 | 0/4 |
+| Crash faults fixed | 0/3 | 2/3 |
+| Healthy decks: false alarms | 5/5 | 4/5 |
+| Unparseable answers | 2 | 1 |
+| Output tokens | 40k | 529k |
+| Cost | about $0.005 | 31 H100-minutes (18:48–19:19 CST) |
 
-Settle it on one or two requests before the full run. The truncated answer is cached in `results/raw/nemotron-3.5-lightning/`, so delete that folder whenever the request settings change.
+Base Lightning calls almost every deck faulty, and most of its edits go to the wells (`WELSPECS`, `COMPDAT`, `WCONINJE`) whatever the fault. In thinking mode every answer finished inside the budget. These numbers come from one sample per case at temperature 1.0, so small differences between the two modes are within noise.
 
-Then score base Lightning on all 33 cases as the baseline: `pilot.py eval nemotron-3.5-lightning`, then `summarize.py gemini-3.8-flash gemma-4-26b-a4b-it nemotron-3.5-lightning`. Commit `results/eval_nemotron-3.5-lightning.{json,md}`.
+## Next step
+
+Build the SFT data. The training set must not overlap these 33 eval cases: generate it with new seeds and base decks, and check for near duplicates. Choose the thinking mode the trained model is evaluated in, and evaluate the base the same way. The 16k-budget Modal run is the comparable baseline for a thinking model, and thinking off for a non-thinking one.

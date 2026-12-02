@@ -1,0 +1,2983 @@
+[
+ {
+  "id": "c0_healthy_125",
+  "group": "healthy",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "Injector is completed in all 5 layers including the water zone below the oil-water contact, which causes unwanted crossflow and violates the engineer's specification that the injector is completed in all layers while the producer is completed above the contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "'INJ' 'G1' 1 1 5* 'WATER' '/'\n'PROD' 'G1' 9 9 3* 'OIL' '/'"
+    },
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "'INJ' 1 1 1 5 'OPEN' 5* 0.2 '/'\n'PROD' 9 9 1 3 'OPEN' 2* 0.2 '/'"
+    },
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "'INJ' 'WATER' 'OPEN' 'RATE' 1174.9 1* 386.0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"Injector is completed in all 5 layers including the water zone below the oil-water contact, which causes unwanted crossflow and violates the engineer's specification that the injector is completed in all layers while the producer is completed above the contact.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WELSPECS\", \"body\": \"'INJ' 'G1' 1 1 5* 'WATER' '/'\\n'PROD' 'G1' 9 9 3* 'OIL' '/'\"}, {\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"'INJ' 1 1 1 5 'OPEN' 5* 0.2 '/'\\n'PROD' 9 9 1 3 'OPEN' 2* 0.2 '/'\"}, {\"op\": \"replace\", \"keyword\": \"WCONINJE\", \"body\": \"'INJ' 'WATER' 'OPEN' 'RATE' 1174.9 1* 386.0 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2422,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 265,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2422,
+    "completion_tokens": 265,
+    "total_tokens": 2687,
+    "cost": 0.00018772,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00018772,
+     "upstream_inference_prompt_cost": 0.00014532,
+     "upstream_inference_completions_cost": 4.24e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 1.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS",
+    "ok: replace COMPDAT",
+    "ok: replace WCONINJE"
+   ],
+   "n_edits": 3,
+   "rc": 1,
+   "messages": [
+    "Error: Problem with keyword WELSPECS In CASE.DATA line 180. Failed to parse the record 1 out of 3 of the keyword WELSPECS",
+    "Error: Unrecoverable errors while loading input: Problem with keyword WELSPECS In CASE.DATA line 180."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_126",
+  "group": "healthy",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Injector completed across all 5 layers including the water zone below the oil-water contact, while producer is only open to 3 layers above the contact; the injection rate of 1296.5 m\u00b3/day likely enters the aquifer zone driving unwanted gas-free water influx and violating the intended oil-water flooding pattern.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "'INJ' 'G1' 1 1 5 'WATER' '/\n  'PROD' 'G1' 12 8 3 'OIL' '/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"Injector completed across all 5 layers including the water zone below the oil-water contact, while producer is only open to 3 layers above the contact; the injection rate of 1296.5 m\u00b3/day likely enters the aquifer zone driving unwanted gas-free water influx and violating the intended oil-water flooding pattern.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WELSPECS\", \"body\": \"'INJ' 'G1' 1 1 5 'WATER' '/\\n  'PROD' 'G1' 12 8 3 'OIL' '/\"}]}",
+  "usage": {
+   "promptTokenCount": 2469,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 160,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2469,
+    "completion_tokens": 160,
+    "total_tokens": 2629,
+    "cost": 0.00017374,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00017374,
+     "upstream_inference_prompt_cost": 0.00014814,
+     "upstream_inference_completions_cost": 2.56e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Unrecoverable errors while loading input: Problem with keyword WELSPECS In CASE.DATA line 189"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_127",
+  "group": "healthy",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "Water-oil contact depth does not match reservoir top and oil column configuration; producer is placed above the contact but SWOF shows no oil relative permeability at residual saturation, indicating the producer is likely placed in the water zone or the contact depth is incorrectly specified relative to the grid.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "TOPS",
+     "body": "  2369 2350 2340 2330 2320 2310 2300 2290 2280 2270 2260 2250 2240 2230 2220 2210 2200 2190 2180 2170 2160 2150 2140 2130 2120 2110 2100 2090 2080 2070 2060 2050 2040 2030 2020 2010 2000 1990 1980 1970 1960 1950 1940 1930 1920 1910 1900 1890 1880 1870 1860 1850 1840 1830 1820 1810 1800 1790 1780 1770 1760 1750 1740 1730 1720 1710 1700 1690 1680 1670 1660 1650 1640 1630 1620 1610 1600 1590 1580 1570 1560 1550 1540 1530 1520 1510 1500 1490 1480 1470 1460 1450 1440 1430 1420 1410 1400 1390 1380 1370 1360 1350 1340 1330 1320 1310 1300 1290 1280 1270 1260 1250 1240 1230 1220 1210 1200 1190 1180 1170 1160 1150 1140 1130 1120 1110 1100 1090 1080 1070 1060 1050 1040 1030 1020 1010 1000 990 980 970 960 950 940 930 920 910 900 890 880 870 860 850 840 830 820 810 800 790 780 770 760 750 740 730 720 710 700 690 680 670 660 650 640 630 620 610 600 590 580 570 560 550 540 530 520 510 500 490 480 470 460 450 440 430 420 410 400 390 380 370 360 350 340 330 320 310 300 290 280 270 260 250 240 230 220 210 200 190 180 170 160 150 140 130 120 110 100 90 80 70 60 50 40 30 20 10 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"Water-oil contact depth does not match reservoir top and oil column configuration; producer is placed above the contact but SWOF shows no oil relative permeability at residual saturation, indicating the producer is likely placed in the water zone or the contact depth is incorrectly specified relative to the grid.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"TOPS\", \"body\": \"  2369 2350 2340 2330 2320 2310 2300 2290 2280 2270 2260 2250 2240 2230 2220 2210 2200 2190 2180 2170 2160 2150 2140 2130 2120 2110 2100 2090 2080 2070 2060 2050 2040 2030 2020 2010 2000 1990 1980 1970 1960 1950 1940 1930 1920 1910 1900 1890 1880 1870 1860 1850 1840 1830 1820 1810 1800 1790 1780 1770 1760 1750 1740 1730 1720 1710 1700 1690 1680 1670 1660 1650 1640 1630 1620 1610 1600 1590 1580 1570 1560 1550 1540 1530 1520 1510 1500 1490 1480 1470 1460 1450 1440 1430 1420 1410 1400 1390 1380 1370 1360 1350 1340 1330 1320 1310 1300 1290 1280 1270 1260 1250 1240 1230 1220 1210 1200 1190 1180 1170 1160 1150 1140 1130 1120 1110 1100 1090 1080 1070 1060 1050 1040 1030 1020 1010 1000 990 980 970 960 950 940 930 920 910 900 890 880 870 860 850 840 830 820 810 800 790 780 770 760 750 740 730 720 710 700 690 680 670 660 650 640 630 620 610 600 590 580 570 560 550 540 530 520 510 500 490 480 470 460 450 440 430 420 410 400 390 380 370 360 350 340 330 320 310 300 290 280 270 260 250 240 230 220 210 200 190 180 170 160 150 140 130 120 110 100 90 80 70 60 50 40 30 20 10 0 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2462,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 1179,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2462,
+    "completion_tokens": 1179,
+    "total_tokens": 3641,
+    "cost": 0.00033636,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00033636,
+     "upstream_inference_prompt_cost": 0.00014772,
+     "upstream_inference_completions_cost": 0.00018864
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 2.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace TOPS"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0009727509156359532,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.34907,
+    "FOPT": 0.4007,
+    "FPR": 0.25094,
+    "WBHP:PROD": 0.23333,
+    "WBHP:INJ": 0.28934,
+    "FWPR": 0.79293
+   },
+   "ref_max_err": 0.79293,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0003,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c0_healthy_128",
+  "group": "healthy",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The injector is completed in all 4 layers, but the producer is only completed in the upper 3 layers (1 3), which excludes the layer containing the water-oil contact, preventing proper oil-water production in a waterflood.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "  'INJ' 1 1 1 4 'OPEN' 2* 0.2 /\\n  'PROD' 14 9 1 4 'OPEN' 2* 0.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The injector is completed in all 4 layers, but the producer is only completed in the upper 3 layers (1 3), which excludes the layer containing the water-oil contact, preventing proper oil-water production in a waterflood.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"  'INJ' 1 1 1 4 'OPEN' 2* 0.2 /\\\\n  'PROD' 14 9 1 4 'OPEN' 2* 0.2 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2423,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 154,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2423,
+    "completion_tokens": 154,
+    "total_tokens": 2577,
+    "cost": 0.00017002,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00017002,
+     "upstream_inference_prompt_cost": 0.00014538,
+     "upstream_inference_completions_cost": 2.464e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Problem with WCONPROD In CASE.DATA line196 Well PROD has no connections to grid and will remain SHUT"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0007015598075837398,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.42156,
+    "FOPT": 0.38009,
+    "FPR": 0.2265,
+    "WBHP:PROD": 1.0,
+    "WBHP:INJ": 0.16667,
+    "FWPR": 0.78061
+   },
+   "ref_max_err": 1.0,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c0_healthy_129",
+  "group": "healthy",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Gas injection rate of 100,000 STB/D exceeds reservoir injectivity, causing unphysical bottom-hole pressure behavior and early water production at the injector, contrary to the intended oil-rate controlled pilot with minimum BHP.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "WCONINJE",
+     "factor": 0.01,
+     "column": 2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"Gas injection rate of 100,000 STB/D exceeds reservoir injectivity, causing unphysical bottom-hole pressure behavior and early water production at the injector, contrary to the intended oil-rate controlled pilot with minimum BHP.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"WCONINJE\", \"factor\": 0.01, \"column\": 2}]}",
+  "usage": {
+   "promptTokenCount": 3994,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 111,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 3994,
+    "completion_tokens": 111,
+    "total_tokens": 4105,
+    "cost": 0.0002574,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002574,
+     "upstream_inference_prompt_cost": 0.00023964,
+     "upstream_inference_completions_cost": 1.776e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 7.060874066500166e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FGPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_section_130",
+  "group": "crash",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "section",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "SWOF keyword is placed in the GRID section, but it belongs in the INIT section where relative permeability tables are defined.",
+   "edits": [
+    {
+     "op": "rename",
+     "keyword": "SWOF",
+     "new": "INIT"
+    },
+    {
+     "op": "delete",
+     "keyword": "INIT",
+     "occurrence": 1
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"SWOF keyword is placed in the GRID section, but it belongs in the INIT section where relative permeability tables are defined.\", \"edits\": [{\"op\": \"rename\", \"keyword\": \"SWOF\", \"new\": \"INIT\"}, {\"op\": \"delete\", \"keyword\": \"INIT\", \"occurrence\": 1}]}",
+  "usage": {
+   "promptTokenCount": 2148,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 96,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2148,
+    "completion_tokens": 96,
+    "total_tokens": 2244,
+    "cost": 0.00014424,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00014424,
+     "upstream_inference_prompt_cost": 0.00012888,
+     "upstream_inference_completions_cost": 1.536e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: rename SWOF",
+    "ok: delete INIT"
+   ],
+   "n_edits": 2,
+   "rc": 1,
+   "messages": [
+    "Error: String 0.2300 0.00000 1.00000 0.9400 not formatted as valid keyword In CASE.DATA line 34.",
+    "Error: Unrecoverable errors while loading input: Problem with keyword INIT In CASE.DATA line 34"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_slash_131",
+  "group": "crash",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "slash",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "DENSITY keyword has 6 values instead of the required 3 for a fully compositional deck; three values should be removed to match the single-phase oil/water system with relative permeability.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "DENSITY",
+     "factor": 0.166667
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"unit_system\", \"diagnosis\": \"DENSITY keyword has 6 values instead of the required 3 for a fully compositional deck; three values should be removed to match the single-phase oil/water system with relative permeability.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"DENSITY\", \"factor\": 0.166667}]}",
+  "usage": {
+   "promptTokenCount": 2218,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 96,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2218,
+    "completion_tokens": 96,
+    "total_tokens": 2314,
+    "cost": 0.00014844,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00014844,
+     "upstream_inference_prompt_cost": 0.00013308,
+     "upstream_inference_completions_cost": 1.536e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Record contains too many items in keyword DENSITY. Expected 3 items, found 6. In file CASE.DATA at line 131. Record is \"140.617 168.467 0.15",
+    "Error: Unrecoverable errors while loading input: Problem with keyword DENSITY In CASE.DATA line 131"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_array_count_132",
+  "group": "excluded",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "repair",
+  "truth": "grid_and_wells",
+  "variant": "array_count",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "PERMX data array has 391 elements, but grid dimensions DIMENS (11x9x4) require 396 elements for full permeability distribution.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PERMX",
+     "body": "  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"PERMX data array has 391 elements, but grid dimensions DIMENS (11x9x4) require 396 elements for full permeability distribution.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PERMX\", \"body\": \"  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200  30  344.519  1200\"}]}",
+  "usage": {
+   "promptTokenCount": 2211,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 447,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2211,
+    "completion_tokens": 447,
+    "total_tokens": 2658,
+    "cost": 0.00020418,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00020418,
+     "upstream_inference_prompt_cost": 0.00013266,
+     "upstream_inference_completions_cost": 7.152e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Problem with keyword PERMX In CASE.DATA line 34. Failed to parse the record 1 out of 1 of the keyword PERMX",
+    "Error: Unrecoverable errors while loading input: Problem with keyword PERMX In CASE.DATA line 34."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_completion_outside_121",
+  "group": "silent_found",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The SWOF table extends to Saturations above 1.0, but the OWC is in the lower reservoir with water below oil, requiring Sw > 1 to represent connate water saturation above the contact, which is physically impossible and will cause ECLIPSE to misplace the oil-water contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "SWOF",
+     "body": "  0.2400 0.00000 1.00000 0.7700\n  0.2980 0.00520 0.81000 0.6570\n  0.3560 0.02080 0.64000 0.5529\n  0.4140 0.04680 0.49000 0.4578\n  0.4720 0.08320 0.36000 0.3716\n  0.5300 0.13000 0.25000 0.2945\n  0.5880 0.18720 0.16000 0.2263\n  0.6460 0.25480 0.09000 0.1671\n  0.7040 0.33280 0.04000 0.1168\n  0.7620 0.42120 0.01000 0.0755\n  0.8200 0.52000 0.00000 0.0432\n  1.0000 0.99999 0.00000 0.00000\n"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The SWOF table extends to Saturations above 1.0, but the OWC is in the lower reservoir with water below oil, requiring Sw > 1 to represent connate water saturation above the contact, which is physically impossible and will cause ECLIPSE to misplace the oil-water contact.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"SWOF\", \"body\": \"  0.2400 0.00000 1.00000 0.7700\\n  0.2980 0.00520 0.81000 0.6570\\n  0.3560 0.02080 0.64000 0.5529\\n  0.4140 0.04680 0.49000 0.4578\\n  0.4720 0.08320 0.36000 0.3716\\n  0.5300 0.13000 0.25000 0.2945\\n  0.5880 0.18720 0.16000 0.2263\\n  0.6460 0.25480 0.09000 0.1671\\n  0.7040 0.33280 0.04000 0.1168\\n  0.7620 0.42120 0.01000 0.0755\\n  0.8200 0.52000 0.00000 0.0432\\n  1.0000 0.99999 0.00000 0.00000\\n\"}]}",
+  "usage": {
+   "promptTokenCount": 2455,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 496,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2455,
+    "completion_tokens": 496,
+    "total_tokens": 2951,
+    "cost": 0.00022666,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00022666,
+     "upstream_inference_prompt_cost": 0.0001473,
+     "upstream_inference_completions_cost": 7.936e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 1.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace SWOF"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Problem with keyword SWOF In CASE.DATA line 88. Failed to parse the record 1 out of 1 of the keyword SWOF",
+    "Error: Unrecoverable errors while loading input: Problem with keyword SWOF In CASE.DATA line 88."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_completion_outside_122",
+  "group": "silent_found",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The producer index (13,9) exceeds the maximum grid dimension IMAX=12, causing a structural error in the well definitions.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\n  'PROD' 12 9 1 3 'OPEN' 2* 0.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The producer index (13,9) exceeds the maximum grid dimension IMAX=12, causing a structural error in the well definitions.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\\\n  'PROD' 12 9 1 3 'OPEN' 2* 0.2 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2458,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 131,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2458,
+    "completion_tokens": 131,
+    "total_tokens": 2589,
+    "cost": 0.00016844,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016844,
+     "upstream_inference_prompt_cost": 0.00014748,
+     "upstream_inference_completions_cost": 2.096e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Problem with WCONPROD In CASE.DATA line207 Well PROD has no connections to grid and will remain SHUT"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004925462769279072,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.46553,
+    "FOPT": 0.37755,
+    "FPR": 0.3847,
+    "WBHP:PROD": 1.0,
+    "WBHP:INJ": 0.46101,
+    "FWPR": 0.91166
+   },
+   "ref_max_err": 1.0,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c3_bo_increasing_133",
+  "group": "crash",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "repair",
+  "truth": "convergence",
+  "variant": "bo_increasing",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "PVDO has non-monotonic pressure values, which violates ECLIPSE requirements and causes the simulation to abort immediately at time zero.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PVDO",
+     "body": "  20 1.2121 4.3280\n  50 1.2267 4.4168\n  100 1.2416 4.5647\n  150 1.2490 4.7126\n  200 1.2565 4.8605\n  250 1.2641 5.0084\n  300 1.2717 5.1563\n  400 1.2794 5.4521\n  500 1.2840 5.7479\n  600 1.2872 5.9185\n  700 1.2898 6.0628\n  800 1.2920 6.1920\n  900 1.2939 6.3105\n  1000 1.2956 6.4200\n  1200 1.2979 6.6159\n  1400 1.3000 6.7973\n  1600 1.3019 6.9670\n  1800 1.3036 7.1262\n  2000 1.3051 7.2766\n  2200 1.3064 7.4195\n  2400 1.3076 7.5563\n  2600 1.3087 7.6880\n  2800 1.3097 7.8153\n  3000 1.3106 7.9388\n  3200 1.3114 8.0580\n  3400 1.3122 8.1732\n  3600 1.3129 8.2846\n  3800 1.3136 8.3925\n  4000 1.3143 8.4972\n  4200 1.3149 8.5985\n  4400 1.3155 8.6967\n  4600 1.3160 8.7918\n  4800 1.3165 8.8838\n  5000 1.3169 8.9730"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"convergence\",\n  \"diagnosis\": \"PVDO has non-monotonic pressure values, which violates ECLIPSE requirements and causes the simulation to abort immediately at time zero.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"PVDO\",\n      \"body\": \"  20 1.2121 4.3280\\n  50 1.2267 4.4168\\n  100 1.2416 4.5647\\n  150 1.2490 4.7126\\n  200 1.2565 4.8605\\n  250 1.2641 5.0084\\n  300 1.2717 5.1563\\n  400 1.2794 5.4521\\n  500 1.2840 5.7479\\n  600 1.2872 5.9185\\n  700 1.2898 6.0628\\n  800 1.2920 6.1920\\n  900 1.2939 6.3105\\n  1000 1.2956 6.4200\\n  1200 1.2979 6.6159\\n  1400 1.3000 6.7973\\n  1600 1.3019 6.9670\\n  1800 1.3036 7.1262\\n  2000 1.3051 7.2766\\n  2200 1.3064 7.4195\\n  2400 1.3076 7.5563\\n  2600 1.3087 7.6880\\n  2800 1.3097 7.8153\\n  3000 1.3106 7.9388\\n  3200 1.3114 8.0580\\n  3400 1.3122 8.1732\\n  3600 1.3129 8.2846\\n  3800 1.3136 8.3925\\n  4000 1.3143 8.4972\\n  4200 1.3149 8.5985\\n  4400 1.3155 8.6967\\n  4600 1.3160 8.7918\\n  4800 1.3165 8.8838\\n  5000 1.3169 8.9730\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2182,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 793,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2182,
+    "completion_tokens": 793,
+    "total_tokens": 2975,
+    "cost": 0.0002578,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002578,
+     "upstream_inference_prompt_cost": 0.00013092,
+     "upstream_inference_completions_cost": 0.00012688
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 1.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace PVDO"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Problem with keyword PVDO In CASE.DATA line 113. Failed to parse the record 1 out of 1 of the keyword PVDO",
+    "Error: Unrecoverable errors while loading input: Problem with keyword PVDO In CASE.DATA line 113."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil formation volume factor increases with pressure"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_123",
+  "group": "silent_found",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "The model is initialized without aquifer pressure support, causing rapid pressure depletion and convergence failures when injecting water at 355,500 STB/day into a closed reservoir.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PORO",
+     "factor": 0.9
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"convergence\", \"diagnosis\": \"The model is initialized without aquifer pressure support, causing rapid pressure depletion and convergence failures when injecting water at 355,500 STB/day into a closed reservoir.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"PORO\", \"factor\": 0.9}]}",
+  "usage": {
+   "promptTokenCount": 2396,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 90,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2396,
+    "completion_tokens": 90,
+    "total_tokens": 2486,
+    "cost": 0.00015816,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00015816,
+     "upstream_inference_prompt_cost": 0.00014376,
+     "upstream_inference_completions_cost": 1.44e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale PORO"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.33 days",
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.10890000000000001 days"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.04679021775331455,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.24922,
+    "FOPT": 0.44835,
+    "FPR": 150.47468,
+    "WBHP:PROD": 211.94794,
+    "WBHP:INJ": 140.50048,
+    "FWPR": 0.00682
+   },
+   "ref_max_err": 211.94794,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0015,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_124",
+  "group": "silent_found",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "The producer is completed in all 3 layers (1,2,3) and the water-oil contact lies in the lower part of the reservoir; producing oil from the lower layers below the contact forces the solver to handle a mobile oil saturation where none should exist, causing severe convergence failures. The producer should only produce from the upper layers above the oil-water contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "  'INJ' 'G1' 1 1 1* 'WATER' /\n  'PROD' 'G1' 10 12 2 'OIL' /\n"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"convergence\",\n  \"diagnosis\": \"The producer is completed in all 3 layers (1,2,3) and the water-oil contact lies in the lower part of the reservoir; producing oil from the lower layers below the contact forces the solver to handle a mobile oil saturation where none should exist, causing severe convergence failures. The producer should only produce from the upper layers above the oil-water contact.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WELSPECS\",\n      \"body\": \"  'INJ' 'G1' 1 1 1* 'WATER' /\\n  'PROD' 'G1' 10 12 2 'OIL' /\\n\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2547,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 185,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2547,
+    "completion_tokens": 185,
+    "total_tokens": 2732,
+    "cost": 0.00018242,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00018242,
+     "upstream_inference_prompt_cost": 0.00015282,
+     "upstream_inference_completions_cost": 2.96e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.33 days",
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.10890000000000001 days",
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.035937000000000004 days"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.017842500592903508,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.29814,
+    "FOPT": 0.37646,
+    "FPR": 122.40253,
+    "WBHP:PROD": 1.0,
+    "WBHP:INJ": 111.58003,
+    "FWPR": 0.83565
+   },
+   "ref_max_err": 122.40253,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0043,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_101",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The water producer is completed in all layers (1*), allowing production of water from below the oil-water contact, which violates the brief's requirement of producing oil above the contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONPROD",
+     "body": "  'PROD' 'OPEN' 'LRAT' 3* 1348.8 1* 76.5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The water producer is completed in all layers (1*), allowing production of water from below the oil-water contact, which violates the brief's requirement of producing oil above the contact.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WCONPROD\", \"body\": \"  'PROD' 'OPEN' 'LRAT' 3* 1348.8 1* 76.5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2402,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 118,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2402,
+    "completion_tokens": 118,
+    "total_tokens": 2520,
+    "cost": 0.000163,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000163,
+     "upstream_inference_prompt_cost": 0.00014412,
+     "upstream_inference_completions_cost": 1.888e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONPROD"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.23x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0008133847863239298,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.98159,
+    "FOPT": 1.30437,
+    "FPR": 0.1479,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.01989,
+    "FWPR": 0.83374
+   },
+   "ref_max_err": 1.30437,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.00056
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_102",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The producer is completed only in layers 1-3 (above the OWC), but the brief requires the producer to be completed across all layers to produce both oil and water from the watered zones, ensuring proper waterflood production behavior.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PROD",
+     "body": "  'PROD' 'G1' 9 13 1*5 'OIL' /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The producer is completed only in layers 1-3 (above the OWC), but the brief requires the producer to be completed across all layers to produce both oil and water from the watered zones, ensuring proper waterflood production behavior.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PROD\", \"body\": \"  'PROD' 'G1' 9 13 1*5 'OIL' /\"}]}",
+  "usage": {
+   "promptTokenCount": 2451,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 122,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2451,
+    "completion_tokens": 122,
+    "total_tokens": 2573,
+    "cost": 0.00016658,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016658,
+     "upstream_inference_prompt_cost": 0.00014706,
+     "upstream_inference_completions_cost": 1.952e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "skipped: replace PROD: 'keyword PROD (occurrence 1) not found'"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.25x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0024672933755244225,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.15378,
+    "FOPT": 0.15875,
+    "FPR": 0.40441,
+    "WBHP:PROD": 0.05865,
+    "WBHP:INJ": 0.42289,
+    "FWPR": 0.75892
+   },
+   "ref_max_err": 0.75892,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_103",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "Injection rate (903.3 m\u00b3/day) exceeds the maximum economical/physical deliverability for a 5-layer, 31m thick waterflood with ~20-600 mD permeability, causing WBHP:INJ to immediately equal the static bottomhole pressure of 234 bar, which violates the engineer's intent of balanced liquid-rate control and a 5-year schedule.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "WCONINJE",
+     "factor": 0.2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"Injection rate (903.3 m\u00b3/day) exceeds the maximum economical/physical deliverability for a 5-layer, 31m thick waterflood with ~20-600 mD permeability, causing WBHP:INJ to immediately equal the static bottomhole pressure of 234 bar, which violates the engineer's intent of balanced liquid-rate control and a 5-year schedule.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"WCONINJE\", \"factor\": 0.2}]}",
+  "usage": {
+   "promptTokenCount": 2455,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 141,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2455,
+    "completion_tokens": 141,
+    "total_tokens": 2596,
+    "cost": 0.00016986,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016986,
+     "upstream_inference_prompt_cost": 0.0001473,
+     "upstream_inference_completions_cost": 2.256e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.24x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 4.8830373083553734e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.61788,
+    "FOPT": 0.35143,
+    "FPR": 0.29503,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.98164,
+    "FWPR": 0.71218
+   },
+   "ref_max_err": 0.98164,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_104",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The INIT keyword is missing, which is required to initialize the reservoir fluid saturation and pressure states, and it was incorrectly placed after GRID with NOECHO which is unsupported; the INIT keyword must appear before PROPS to define initial oil, water and gas saturations and pressure.",
+   "edits": [
+    {
+     "op": "delete",
+     "keyword": "NOECHO"
+    },
+    {
+     "op": "insert",
+     "after": "GRID",
+     "keyword": "INIT",
+     "body": "8400 4800 8450 0 8300 0 1 0 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The INIT keyword is missing, which is required to initialize the reservoir fluid saturation and pressure states, and it was incorrectly placed after GRID with NOECHO which is unsupported; the INIT keyword must appear before PROPS to define initial oil, water and gas saturations and pressure.\", \"edits\": [{\"op\": \"delete\", \"keyword\": \"NOECHO\"}, {\"op\": \"insert\", \"after\": \"GRID\", \"keyword\": \"INIT\", \"body\": \"8400 4800 8450 0 8300 0 1 0 0 /\"}]}",
+  "usage": {
+   "promptTokenCount": 3983,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 157,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 3983,
+    "completion_tokens": 157,
+    "total_tokens": 4140,
+    "cost": 0.0002641,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002641,
+     "upstream_inference_prompt_cost": 0.00023898,
+     "upstream_inference_completions_cost": 2.512e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: delete NOECHO",
+    "ok: insert INIT"
+   ],
+   "n_edits": 2,
+   "rc": 1,
+   "messages": [
+    "Error: String 8400 4800 8450 0 8300 0 1 0 0 / not formatted as valid keyword In CASE.DATA line 40.",
+    "Error: Unrecoverable errors while loading input: Problem with keyword INIT In CASE.DATA line 40"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "declared units METRIC but the brief's depths and pressures are FIELD",
+    "datum pressure is 5.82x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_105",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The producer is completed across all 5 layers (including the water leg below the oil-water contact), causing excessive water production and violating the engineer's intent of producing only oil above the contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "'PROD' 12 10 1 5 'OPEN' 2* 0.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The producer is completed across all 5 layers (including the water leg below the oil-water contact), causing excessive water production and violating the engineer's intent of producing only oil above the contact.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"'PROD' 12 10 1 5 'OPEN' 2* 0.2 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2470,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 116,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2470,
+    "completion_tokens": 116,
+    "total_tokens": 2586,
+    "cost": 0.0001961,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001961,
+     "upstream_inference_prompt_cost": 0.0001729,
+     "upstream_inference_completions_cost": 2.32e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Problem with WCONINJE In CASE.DATA line211 Well INJ has no connections to grid and will remain SHUT"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [
+    "median permeability 0.34725 mD is far outside the brief's 80-1200 mD"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 7.377472542583887e-06,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.24969,
+    "FOPT": 0.40311,
+    "FPR": 0.01785,
+    "WBHP:PROD": 0.26,
+    "WBHP:INJ": 0.96806,
+    "FWPR": 0.97774
+   },
+   "ref_max_err": 0.97774,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c5_perm_div1000_106",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The WCONINJE rate of 1677.5 m\u00b3/day and WCONPROD LRAT of 1677.5 m\u00b3/day are extremely high, far exceeding the pore volumes and capable of exceeding the fracture pressure; the intended injection rate should be ~1677.5 STB/day or a fraction thereof to match the brief's 5-year balance and pressure constraints.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "WCONINJE",
+     "factor": 0.001,
+     "col": 4
+    },
+    {
+     "op": "scale",
+     "keyword": "WCONPROD",
+     "factor": 0.001,
+     "col": 4
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The WCONINJE rate of 1677.5 m\u00b3/day and WCONPROD LRAT of 1677.5 m\u00b3/day are extremely high, far exceeding the pore volumes and capable of exceeding the fracture pressure; the intended injection rate should be ~1677.5 STB/day or a fraction thereof to match the brief's 5-year balance and pressure constraints.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"WCONINJE\", \"factor\": 0.001, \"col\": 4}, {\"op\": \"scale\", \"keyword\": \"WCONPROD\", \"factor\": 0.001, \"col\": 4}]}",
+  "usage": {
+   "promptTokenCount": 2427,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 179,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2427,
+    "completion_tokens": 179,
+    "total_tokens": 2606,
+    "cost": 0.00017426,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00017426,
+     "upstream_inference_prompt_cost": 0.00014562,
+     "upstream_inference_completions_cost": 2.864e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale WCONINJE",
+    "ok: scale WCONPROD"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "median permeability 0.2907 mD is far outside the brief's 80-800 mD"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 4.793134499683344e-07,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.43908,
+    "FOPT": 0.37034,
+    "FPR": 0.10868,
+    "WBHP:PROD": 0.35679,
+    "WBHP:INJ": 0.94415,
+    "FWPR": 0.90306
+   },
+   "ref_max_err": 0.94415,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c5_perm_div1000_108",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "Invalid control character at: line 1 column 582 (char 581)"
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"Oil production from a water-bottom reservoir with connate water saturation will cause early water breakthrough and excessive water cut, contradicting the engineer's brief which specifies water is only at connate saturation below the oil-water contact and the reservoir is undersaturated oil initially. The injector/producer configuration and oil-rate control cannot prevent this fundamental flaw.\", \"edits\": [{\"op\": \"delete\", \"keyword\": \"SWOF\"}, {\"op\": \"insert\", \"after\": \"ROCK\", \"keyword\": \"SWOF\", \"body\": \"0.12\t0\t0.98\t0\\n0.18\t0\t0.98\t0\\n0.24\t0\t0.98\t0\\n0.3\t0\t0.98\t0\\n0.36\t0\t0.98\t0\\n0.42\t0\t0.98\t0\\n0.48\t0\t0.98\t0\\n0.54\t0\t0.98\t0\\n0.6\t0\t0.98\t0\\n0.66\t0\t0.98\t0\\n0.72\t0\t0.98\t0\\n0.78\t0\t0.98\t0\\n0.84\t0\t0.98\t0\\n0.91\t0\t0.98\t0\\n1\t0\t0.98\t0\\n\"}, {\"op\": \"delete\", \"keyword\": \"SGOF\"}, {\"op\": \"insert\", \"after\": \"ROCK\", \"keyword\": \"SGOF\", \"body\": \"0\t0\t0.98\t0\\n0.001\t0\t0.98\t0\\n0.02\t0\t0.98\t0\\n0.05\t0\t0.98\t0\\n0.12\t0\t0.98\t0\\n0.2\t0\t0.98\t0\\n0.25\t0\t0.98\t0\\n0.3\t0\t0.98\t0\\n0.4\t0\t0.98\t0\\n0.45\t0\t0.98\t0\\n0.5\t0\t0.98\t0\\n0.6\t0\t0.98\t0\\n0.7\t0\t0.98\t0\\n0.85\t0\t0.98\t0\\n0.88\t0\t0.98\t0\\n\"}]}",
+  "usage": {
+   "promptTokenCount": 3972,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 583,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 3972,
+    "completion_tokens": 583,
+    "total_tokens": 4555,
+    "cost": 0.0003316,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0003316,
+     "upstream_inference_prompt_cost": 0.00023832,
+     "upstream_inference_completions_cost": 9.328e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 1.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [
+    "median permeability 0.2 mD is far outside the brief's 50-500 mD"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 1.8066177938744917e-07,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.71353,
+    "FOPT": 0.59655,
+    "FPR": 0.13057,
+    "WBHP:PROD": 0.19511,
+    "WBHP:INJ": 0.37071,
+    "FGPR": 0.57304
+   },
+   "ref_max_err": 0.71353,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c5_perm_x1000_107",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Injector is completed in all 5 layers (1* 5) but the producer is only completed in the top 3 layers (1* 3), which is inconsistent with a waterflood where oil column extends below the producer; also the producer's liquid rate of 87.7 m\u00b3/day is far too low to balance the injector's 337.7 m\u00b3/day rate, violating the engineering intent of roughly balancing production and injection.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "  'INJ' 'G1' 1 1 1* 'WATER' /\n  'PROD' 'G1' 9 12 5* 'OIL' /\n"
+    },
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\n  'PROD' 9 12 1 5 'OPEN' 2* 0.2 /\n"
+    },
+    {
+     "op": "replace",
+     "keyword": "WCONPROD",
+     "body": "  'PROD' 'OPEN' 'LRAT' 5* 1449.1 1* 87.7 /\n"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"grid_and_wells\",\n  \"diagnosis\": \"Injector is completed in all 5 layers (1* 5) but the producer is only completed in the top 3 layers (1* 3), which is inconsistent with a waterflood where oil column extends below the producer; also the producer's liquid rate of 87.7 m\u00b3/day is far too low to balance the injector's 337.7 m\u00b3/day rate, violating the engineering intent of roughly balancing production and injection.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WELSPECS\",\n      \"body\": \"  'INJ' 'G1' 1 1 1* 'WATER' /\\n  'PROD' 'G1' 9 12 5* 'OIL' /\\n\"\n    },\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"COMPDAT\",\n      \"body\": \"  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\n  'PROD' 9 12 1 5 'OPEN' 2* 0.2 /\\n\"\n    },\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"WCONPROD\",\n      \"body\": \"  'PROD' 'OPEN' 'LRAT' 5* 1449.1 1* 87.7 /\\n\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2454,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 347,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2454,
+    "completion_tokens": 347,
+    "total_tokens": 2801,
+    "cost": 0.00020276,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00020276,
+     "upstream_inference_prompt_cost": 0.00014724,
+     "upstream_inference_completions_cost": 5.552e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 1.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS",
+    "ok: replace COMPDAT",
+    "ok: replace WCONPROD"
+   ],
+   "n_edits": 3,
+   "rc": 1,
+   "messages": [
+    "Error: Problem with keyword WCONPROD In CASE.DATA line 208. Failed to parse the record 1 out of 1 of the keyword WCONPROD",
+    "Error: Unrecoverable errors while loading input: Problem with keyword WCONPROD In CASE.DATA line 208."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "median permeability 165600 mD is far outside the brief's 30-600 mD"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c6_density_swap_109",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "Vertical-to-horizontal permeability ratio 0.05 is applied after copy/perm multiplication, but initial porosity values are inconsistent with the rock compressibility and the specified equilibrium pressure, causing the simulation to lock at initial conditions with no production; the equilibrium pressure 2425.7 m is below the top at 2417 m but the given rock compressibility 5E-5 Pa^-1 is too low for normally pressured 251 bar at 2426 m, making the initial pressure state physically unrealizable.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "ROCK",
+     "body": "  250 4.5E-5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"convergence\", \"diagnosis\": \"Vertical-to-horizontal permeability ratio 0.05 is applied after copy/perm multiplication, but initial porosity values are inconsistent with the rock compressibility and the specified equilibrium pressure, causing the simulation to lock at initial conditions with no production; the equilibrium pressure 2425.7 m is below the top at 2417 m but the given rock compressibility 5E-5 Pa^-1 is too low for normally pressured 251 bar at 2426 m, making the initial pressure state physically unrealizable.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"ROCK\", \"body\": \"  250 4.5E-5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2372,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 175,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2372,
+    "completion_tokens": 175,
+    "total_tokens": 2547,
+    "cost": 0.00017032,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00017032,
+     "upstream_inference_prompt_cost": 0.00014232,
+     "upstream_inference_completions_cost": 2.8e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace ROCK"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.30128,
+    "FOPT": 0.3954,
+    "FPR": 0.07973,
+    "WBHP:PROD": 0.41274,
+    "WBHP:INJ": 0.13232,
+    "FWPR": 0.11408
+   },
+   "ref_max_err": 0.41274,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_110",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Injection and production rates are misaligned, causing the water cut to prematurely reach 1.0 and FOPR to remain at zero, violating the engineer's intent of balanced liquid rates and oil production.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "WCONPROD",
+     "factor": 0.1,
+     "occurrence": 1
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"Injection and production rates are misaligned, causing the water cut to prematurely reach 1.0 and FOPR to remain at zero, violating the engineer's intent of balanced liquid rates and oil production.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"WCONPROD\", \"factor\": 0.1, \"occurrence\": 1}]}",
+  "usage": {
+   "promptTokenCount": 2403,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 105,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2403,
+    "completion_tokens": 105,
+    "total_tokens": 2508,
+    "cost": 0.00016098,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016098,
+     "upstream_inference_prompt_cost": 0.00014418,
+     "upstream_inference_completions_cost": 1.68e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale WCONPROD"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.00031202870719539323,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.2806,
+    "FOPT": 0.38211,
+    "FPR": 0.12725,
+    "WBHP:PROD": 2.46699,
+    "WBHP:INJ": 0.01362,
+    "FWPR": 0.64695
+   },
+   "ref_max_err": 2.46699,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_111",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "Expecting ',' delimiter: line 1 column 2860 (char 2859)"
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"fluid_density\", \"diagnosis\": \"The WCONPROD rate schedule contains 113.8 m\u00b3/day for oil, which at the oil density of 0.9 gives a mass rate of approximately 102.42 tonne/day, exceeding the maximum of 1.2856 m\u00b3/m\u00b3 of rock, but the critical error is that the water cut (FWCT) is stuck at 1.0 throughout the 5-year run, and the producer oil rate of 113.8 m\u00b3/day at oil density 0.9 is physically inconsistent with the water injection rate of 363.8 m\u00b3/day and the reservoir connectivity, indicating the producer OPEN status or rate is mis-specified; however, the root cause is the well completion: the producer at grid (14,9) is completed above the oil-water contact (listed as 'OPEN' 2* 0.2 but only completed above contact) while the injector at (1,1) is open all layers, causing excessive water breakthrough and FWCT=1.0 immediately. The smallest fix is to restrict the producer to layers above the contact, but since the deck has no layer assignment for producers, the correct fix is to change the producer's layer status to match the engineer's intent of being 'above the contact'. Given the deck structure, the minimal edit is to adjust the WCONPROD rate to a sustainable value that prevents immediate water breakthrough, but the run result shows FWCT=1.0 from the start, meaning the producer is producing water from the first cell. The fault is in the well completion: the producer should not be open to the injector layer communication. The smallest fix is to change the producer's OPEN status to reflect completion above the contact, but since the deck uses layer indices 1-4 and the OWc is in the lower part, setting the producer to layers 1-2 only would fix it. However, the deck has no layer list for producers. Re-examining the WCONPROD: 'PROD' 'OPEN' 'LRAT' 3* 784.4 1* 113.8 / - the '3*' likely means 3 layers open, but with 4 layers and an OWC in the lower part, opening 3 layers likely includes the OWC layer. The minimal fix is to change the producer's layer opening to 2 layers above the contact. But without layer numbers, the standard OPM practice is to use COMPDAT layer indices. The COMPDAT shows 'PROD' 14 9 1 2 'OPEN' 2* 0.2 / - the '1 2' might be top and bottom layers? Actually, COMPDAT format is: well name, grid row, grid column, top layer, bottom layer, status, number of rates, rates. So 'PROD' 14 9 1 2 'OPEN' 2* 0.2 / means layers 1 to 2 open. The injector 'INJ' 1 1 1 4 'OPEN' 2* 0.2 / means layers 1 to 4 open (all layers). So the injector is open all layers, producer open layers 1-2. If the OWC is in the lower part of the reservoir, layers 1-2 might be below the contact or above depending on layer numbering. Typically layer 1 is top, layer 4 is bottom. If OWC is in lower part, it might be layer 3-4. So producer open layers 1-2 is above the contact, which matches the engineer's brief: \"one producer at the opposite corner (14,9) completed above the contact\". So the completion is correct. Then why FWCT=1.0 immediately? The rates: injection 363.8 m\u00b3/day water, production 113.8 m\u00b3/day oil (at density 0.9, but rate is liquid rate? WCONPROD 'LRAT' likely means liquid rate total. If LRAT is 113.8 m\u00b3/day total liquid, and FWCT=1.0, that means 100% water cut, so the producer is producing only water. But the rate is 113.8 m\u00b3/day, which is less than injection 363.8, so pressure should build and oil should produce. The fact that FWCT=1.0 from day 1 suggests the producer is connected to the water injector directly via a high-perm pathway, or the permeability distribution causes immediate breakthrough. But the mean permeability is 192.942 mD, with max 938.5 mD, and layer means vary. The vertical-to-horizontal ratio is 0.2, so vertical permeability is low, which should prevent immediate vertical communication. However, the grid is 14x9x4, and corners (1,1) and (14,9) are diagonally opposite. With 4 layers, the horizontal flow might cause early breakthrough if the permeability is highly variable. But the run completed wi",
+  "usage": {
+   "promptTokenCount": 2362,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 32768,
+   "finish_reason": "length",
+   "openai": {
+    "prompt_tokens": 2362,
+    "completion_tokens": 32768,
+    "total_tokens": 35130,
+    "cost": 0.0053846,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0053846,
+     "upstream_inference_prompt_cost": 0.00014172,
+     "upstream_inference_completions_cost": 0.00524288
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 78.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.36321,
+    "FOPT": 0.38069,
+    "FPR": 0.13473,
+    "WBHP:PROD": 0.5946,
+    "WBHP:INJ": 0.26604,
+    "FWPR": 0.19321
+   },
+   "ref_max_err": 0.5946,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_112",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The water producer is completed in only 3 layers (layers 1-3), but the reservoir has 5 layers and the oil column extends into the lower part. The producer should be completed above the oil-water contact, which likely requires completion across more layers or a specific layer range to avoid producing water from the top layers while injecting at the bottom.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "'INJ' 'G1' 1 1 5* 'WATER' '/\\n  'PROD' 'G1' 11 14 1 5 'OIL' '/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The water producer is completed in only 3 layers (layers 1-3), but the reservoir has 5 layers and the oil column extends into the lower part. The producer should be completed above the oil-water contact, which likely requires completion across more layers or a specific layer range to avoid producing water from the top layers while injecting at the bottom.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WELSPECS\", \"body\": \"'INJ' 'G1' 1 1 5* 'WATER' '/\\\\n  'PROD' 'G1' 11 14 1 5 'OIL' '/\"}]}",
+  "usage": {
+   "promptTokenCount": 2408,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 168,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2408,
+    "completion_tokens": 168,
+    "total_tokens": 2576,
+    "cost": 0.00017136,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00017136,
+     "upstream_inference_prompt_cost": 0.00014448,
+     "upstream_inference_completions_cost": 2.688e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Problem with keyword WELSPECS In CASE.DATA line 226. Failed to parse the record 1 out of 1 of the keyword WELSPECS",
+    "Error: Unrecoverable errors while loading input: Problem with keyword WELSPECS In CASE.DATA line 226."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_114",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The EQUIL block references a reservoir pressure of 2038.5 bar, but the engineer specified a normal pressure of ~220 bar at 2038 m true vertical depth. The pressure value in EQUIL must match the normal hydrostatic gradient; using the top pressure instead of the average reservoir pressure causes an incorrect initial saturation and drives the model toward an unrealistic solution.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  2038.5 220.3 2041.0 0 1981 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"The EQUIL block references a reservoir pressure of 2038.5 bar, but the engineer specified a normal pressure of ~220 bar at 2038 m true vertical depth. The pressure value in EQUIL must match the normal hydrostatic gradient; using the top pressure instead of the average reservoir pressure causes an incorrect initial saturation and drives the model toward an unrealistic solution.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  2038.5 220.3 2041.0 0 1981 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2427,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 177,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2427,
+    "completion_tokens": 177,
+    "total_tokens": 2604,
+    "cost": 0.00017394,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00017394,
+     "upstream_inference_prompt_cost": 0.00014562,
+     "upstream_inference_completions_cost": 2.832e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil viscosity 0.0011174 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0016758641210475676,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 3.60133,
+    "FOPT": 4.9355,
+    "FPR": 0.18758,
+    "WBHP:PROD": 0.23903,
+    "WBHP:INJ": 0.19655,
+    "FWPR": 0.43653
+   },
+   "ref_max_err": 4.9355,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0002,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_115",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "INJ and PROD well completion intervals overlap across the oil-water contact, causing producer to produce water and inject oil, violating the engineer's brief; water injection alone cannot balance oil production.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "'INJ' 'G1' 1 1 3 'WATER' /\\n  'PROD' 'G1' 10 9 1 'OPEN' 2* 0.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"convergence\", \"diagnosis\": \"INJ and PROD well completion intervals overlap across the oil-water contact, causing producer to produce water and inject oil, violating the engineer's brief; water injection alone cannot balance oil production.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WELSPECS\", \"body\": \"'INJ' 'G1' 1 1 3 'WATER' /\\\\n  'PROD' 'G1' 10 9 1 'OPEN' 2* 0.2 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2425,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 138,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2425,
+    "completion_tokens": 138,
+    "total_tokens": 2563,
+    "cost": 0.00016758,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016758,
+     "upstream_inference_prompt_cost": 0.0001455,
+     "upstream_inference_completions_cost": 2.208e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: No wells/groups match the pattern: 'PROD' Error: Problem with keyword COMPDAT",
+    "Error: Problem with keyword COMPDAT In CASE.DATA line 154 No wells/groups match the pattern: 'PROD'",
+    "Error: Unrecoverable errors while loading input: Problem with keyword COMPDAT In CASE.DATA line 154"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil viscosity 0.0026557 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_116",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "Injection rate of 2732.5 m\u00b3/day is unreasonably high for a 5-layer, 27 m gross-thickness waterflood, causing a pressure drawdown that is inconsistent with the normally pressured 184 bar reservoir and leading to non-physical early water breakthrough and FOPR collapse to near zero.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "WCONINJE",
+     "factor": 0.1
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"convergence\", \"diagnosis\": \"Injection rate of 2732.5 m\u00b3/day is unreasonably high for a 5-layer, 27 m gross-thickness waterflood, causing a pressure drawdown that is inconsistent with the normally pressured 184 bar reservoir and leading to non-physical early water breakthrough and FOPR collapse to near zero.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"WCONINJE\", \"factor\": 0.1}]}",
+  "usage": {
+   "promptTokenCount": 2482,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 127,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2482,
+    "completion_tokens": 127,
+    "total_tokens": 2609,
+    "cost": 0.00016924,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016924,
+     "upstream_inference_prompt_cost": 0.00014892,
+     "upstream_inference_completions_cost": 2.032e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale WCONINJE"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil viscosity 0.0013346 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.001140358431638584,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 2.94546,
+    "FOPT": 0.25677,
+    "FPR": 0.57522,
+    "WBHP:PROD": 0.22452,
+    "WBHP:INJ": 0.97202,
+    "FWPR": 0.82018
+   },
+   "ref_max_err": 2.94546,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0071,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c7_water_visc_pas_113",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "water_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "convergence",
+   "diagnosis": "The bottomhole pressure of the producer (173.5 bar) is higher than the reservoir pressure at the producer depth (1639.4 bar), making the well unable to produce oil against a pressure gradient of nearly 10 bar; the operator intended to produce above the oil-water contact but the well is attempting to produce from a pressure regime where no oil exists, causing the observed convergence issues and physical impossibility.",
+   "edits": [
+    {
+     "op": "rename",
+     "keyword": "EQUIL",
+     "new": "SATINIT"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"convergence\", \"diagnosis\": \"The bottomhole pressure of the producer (173.5 bar) is higher than the reservoir pressure at the producer depth (1639.4 bar), making the well unable to produce oil against a pressure gradient of nearly 10 bar; the operator intended to produce above the oil-water contact but the well is attempting to produce from a pressure regime where no oil exists, causing the observed convergence issues and physical impossibility.\", \"edits\": [{\"op\": \"rename\", \"keyword\": \"EQUIL\", \"new\": \"SATINIT\"}]}",
+  "usage": {
+   "promptTokenCount": 2470,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 142,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2470,
+    "completion_tokens": 142,
+    "total_tokens": 2612,
+    "cost": 0.00017092,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00017092,
+     "upstream_inference_prompt_cost": 0.0001482,
+     "upstream_inference_completions_cost": 2.272e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: rename EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Unknown keyword: SATINIT Error: Unrecoverable errors while loading input:",
+    "Error: Unrecoverable errors while loading input: Problem with keyword SATINIT In CASE.DATA line 138"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "water viscosity 0.000304 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": false,
+   "minimal_why": [
+    "rename EQUIL"
+   ],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c8_owc_elevation_117",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_elevation",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "Oil production (FOPR) is zero throughout the 5-year simulation, but the deck specifies two wells: an injector and a producer. Without a valid connection between the wells or proper well controls, no oil can flow from the producer to surface, causing the simulation to dead-lock with zero production despite a valid reservoir model.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "'INJ' 'G1' 1 1 1* 'WATER' '/\n  'PROD' 'G1' 9 9 1* 'OIL' '/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"Oil production (FOPR) is zero throughout the 5-year simulation, but the deck specifies two wells: an injector and a producer. Without a valid connection between the wells or proper well controls, no oil can flow from the producer to surface, causing the simulation to dead-lock with zero production despite a valid reservoir model.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WELSPECS\", \"body\": \"'INJ' 'G1' 1 1 1* 'WATER' '/\\n  'PROD' 'G1' 9 9 1* 'OIL' '/\"}]}",
+  "usage": {
+   "promptTokenCount": 2331,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 161,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2331,
+    "completion_tokens": 161,
+    "total_tokens": 2492,
+    "cost": 0.00016562,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016562,
+     "upstream_inference_prompt_cost": 0.00013986,
+     "upstream_inference_completions_cost": 2.576e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Unrecoverable errors while loading input: Problem with keyword WELSPECS In CASE.DATA line 148"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_118",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "Vertical-to-horizontal permeability ratio is 1 instead of the intended 0.2, failing the geological constraint.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMZ",
+     "factor": 0.2
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"Vertical-to-horizontal permeability ratio is 1 instead of the intended 0.2, failing the geological constraint.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"PERMZ\", \"factor\": 0.2}]}",
+  "usage": {
+   "promptTokenCount": 2357,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 77,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2357,
+    "completion_tokens": 77,
+    "total_tokens": 2434,
+    "cost": 0.00015374,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00015374,
+     "upstream_inference_prompt_cost": 0.00014142,
+     "upstream_inference_completions_cost": 1.232e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "skipped: scale PERMZ: 'keyword PERMZ (occurrence 1) not found'"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.001563177681772586,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 42.92863,
+    "FOPT": 79.05375,
+    "FPR": 0.19618,
+    "WBHP:PROD": 0.04145,
+    "WBHP:INJ": 0.33787,
+    "FWPR": 0.97411
+   },
+   "ref_max_err": 79.05375,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_119",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Injector produced in all layers and producer shut in layers above the oil-water contact, violating the brief requirement of a single-zone injection above the contact and production with liquid-rate control balancing injection.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WELSPECS",
+     "body": "'INJ' 'G1' 1 1 1* 'WATER' /\\n  'PROD' 'G1' 10 9 1* 'OIL' /"
+    },
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\n  'PROD' 10 9 1 3 'OPEN' 2* 0.2 /"
+    },
+    {
+     "op": "replace",
+     "keyword": "WCONINJE",
+     "body": "'INJ' 'WATER' 'OPEN' 'RATE' 1795.5 1* 331.5 /"
+    },
+    {
+     "op": "replace",
+     "keyword": "WCONPROD",
+     "body": "'PROD' 'OPEN' 'LRAT' 3* 1795.5 1* 81.5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"Injector produced in all layers and producer shut in layers above the oil-water contact, violating the brief requirement of a single-zone injection above the contact and production with liquid-rate control balancing injection.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WELSPECS\", \"body\": \"'INJ' 'G1' 1 1 1* 'WATER' /\\\\n  'PROD' 'G1' 10 9 1* 'OIL' /\"}, {\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\\\n  'PROD' 10 9 1 3 'OPEN' 2* 0.2 /\"}, {\"op\": \"replace\", \"keyword\": \"WCONINJE\", \"body\": \"'INJ' 'WATER' 'OPEN' 'RATE' 1795.5 1* 331.5 /\"}, {\"op\": \"replace\", \"keyword\": \"WCONPROD\", \"body\": \"'PROD' 'OPEN' 'LRAT' 3* 1795.5 1* 81.5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2458,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 309,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2458,
+    "completion_tokens": 309,
+    "total_tokens": 2767,
+    "cost": 0.00019692,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00019692,
+     "upstream_inference_prompt_cost": 0.00014748,
+     "upstream_inference_completions_cost": 4.944e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WELSPECS",
+    "ok: replace COMPDAT",
+    "ok: replace WCONINJE",
+    "ok: replace WCONPROD"
+   ],
+   "n_edits": 4,
+   "rc": 1,
+   "messages": [
+    "Error: No wells/groups match the pattern: 'PROD' Error: Problem with keyword WCONPROD",
+    "Error: Problem with keyword WCONPROD In CASE.DATA line 195 No wells/groups match the pattern: 'PROD'",
+    "Error: Unrecoverable errors while loading input: Problem with keyword WCONPROD In CASE.DATA line 195"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_120",
+  "group": "silent",
+  "model": "nemotron-3.5-lightning-nothink",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "Producer completed in grid block (12,9,1) which is in the upper layer; producer must be completed below the oil-water contact in the lower layer, but the deck places the producer in layer 1 and the water-oil contact in the lower reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PROD",
+     "body": "'PROD' 'G1' 12 9 3 'OPEN' 2* 0.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"Producer completed in grid block (12,9,1) which is in the upper layer; producer must be completed below the oil-water contact in the lower layer, but the deck places the producer in layer 1 and the water-oil contact in the lower reservoir.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PROD\", \"body\": \"'PROD' 'G1' 12 9 3 'OPEN' 2* 0.2 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2363,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 130,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2363,
+    "completion_tokens": 130,
+    "total_tokens": 2493,
+    "cost": 0.00016258,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00016258,
+     "upstream_inference_prompt_cost": 0.00014178,
+     "upstream_inference_completions_cost": 2.08e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 0.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "skipped: replace PROD: 'keyword PROD (occurrence 1) not found'"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0011143601301408033,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 7.30288,
+    "FOPT": 15.56194,
+    "FPR": 0.09533,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.02437,
+    "FWPR": 0.79791
+   },
+   "ref_max_err": 15.56194,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ }
+]

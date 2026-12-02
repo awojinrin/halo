@@ -1,0 +1,2545 @@
+[
+ {
+  "id": "c0_healthy_125",
+  "group": "healthy",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The BOX keyword limits the active grid to only the first layer, contradicting the brief's specification of a 5-layer reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 9 1 9 1 5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The BOX keyword limits the active grid to only the first layer, contradicting the brief's specification of a 5-layer reservoir.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 9 1 9 1 5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2422,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 91,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2422,
+    "total_tokens": 18896,
+    "completion_tokens": 16474,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 54.0,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006345884574289422,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_126",
+  "group": "healthy",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "Extra data: line 2 column 1 (char 344)"
+  },
+  "raw": "I need to evaluate the deck against the engineer's brief. The deck runs without errors, but I must check physical correctness.\n\n**Key comparisons:**\n\n- **Grid & thickness:** DZ layer sums to 26.0 m (4.2+3.9+7.4+4.1+6.4), matching the brief's ~26 m gross thickness. 5 layers as specified. TOPS at 2415 m TVD matches.\n- **Porosity & Permeability:** PORO ranges 0.177\u20130.249 (brief: 0.18\u20130.25; min 0.177 is marginally low but within reasonable rounding). PERMX ranges 80\u20131200 mD (brief: 80\u20131200 mD). PERMZ = 0.2 \u00d7 PERMX via COPY/MULTIPLY, giving the required V/H ratio of ~0.2.\n- **Pressure & OWC:** `SOLUTION EQUIL 2428.0 255.9 2433.5 0 2365 0 /` sets pressure 255.9 bar at 2428 m (brief: ~256 bar at 2428 m\u2014essentially identical). OWC at 2433.5 m places it in the lower part of the 2415\u20132441 m reservoir (oil column ~18.5 m, water leg ~7.5 m), matching \"oil column with water below it; OWC in lower part.\"\n- **Well completions:** Injector at (1,1) all layers 1\u20135 (COMPDAT); producer at (12,8) layers 1\u20133 above the contact (COMPDAT). WELSPECS and COMPDAT are consistent with the brief.\n- **Rates & material balance:** This is the discrepancy. `WCONINJE` sets injection at 405.9 (units consistent with the schedule). `WCONPROD` sets producer liquid rate at 155.9. The brief explicitly states: \"liquid-rate control, injection roughly balancing production.\" A factor-of-2.6 mismatch between injection and production rates violates the intended physics. The simulation ran, but the rates are physically inconsistent with the engineer's brief.\n\n**Fault identification:** The single fault is in the well-rate specification\u2014production rate does not balance injection rate as required. The minimal fix is to adjust the producer rate to match the injection rate, restoring the intended material balance without shutting wells or shortening the schedule.\n\n**Edit:** Scale the producer rate in `WCONPROD` from 155.9 to 405.9. Using a `scale` operation on the `WCONPROD` keyword with factor `405.9/155.9` \u2248 2.608, or simply replace the rate value. The smallest targeted fix is scaling the rate keyword.\n\n{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"Producer liquid rate (155.9) does not balance injection rate (405.9) as required by the brief 'injection roughly balancing production', causing a material-rate mismatch despite correct grid and PVT setup.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"WCONPROD\", \"factor\": 2.608}]}\n{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"Producer liquid rate (155.9) does not balance injection rate (405.9) as required by the brief 'injection roughly balancing production', causing a material-rate mismatch despite correct grid and PVT setup.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"WCONPROD\", \"factor\": 2.608}]}",
+  "usage": {
+   "promptTokenCount": 2469,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 866,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2469,
+    "total_tokens": 19718,
+    "completion_tokens": 17249,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 51.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00022835959318927133,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0019,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_127",
+  "group": "healthy",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The GRID BOX keyword restricts simulation to layer 1 only (K1=K2=1), contradicting the 5-layer reservoir model required by the brief and all other grid data (PORO, PERM, DZ with 5 layer means, injector completed in all layers, producer above the contact).",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 8 1 12 1 5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The GRID BOX keyword restricts simulation to layer 1 only (K1=K2=1), contradicting the 5-layer reservoir model required by the brief and all other grid data (PORO, PERM, DZ with 5 layer means, injector completed in all layers, producer above the contact).\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 8 1 12 1 5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2462,
+   "thoughtsTokenCount": 7157,
+   "candidatesTokenCount": 133,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2462,
+    "total_tokens": 9752,
+    "completion_tokens": 7290,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7157
+    }
+   }
+  },
+  "latency": 24.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004281521114798189,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0003,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_128",
+  "group": "healthy",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The BOX keyword limits the active grid to only layer 1 (K1=K2=1), contradicting the engineer's brief of a 4-layer reservoir with gross thickness ~17 m; the deck has 4 layers in DIMENS, PORO, PERMX, and DZ, but the BOX only activates the first layer, preventing the intended multi-layer waterflood physics.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 14 1 9 1 4 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The BOX keyword limits the active grid to only layer 1 (K1=K2=1), contradicting the engineer's brief of a 4-layer reservoir with gross thickness ~17 m; the deck has 4 layers in DIMENS, PORO, PERMX, and DZ, but the BOX only activates the first layer, preventing the intended multi-layer waterflood physics.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 14 1 9 1 4 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2423,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 148,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2423,
+    "total_tokens": 18954,
+    "completion_tokens": 16531,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 54.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0006553404345525474,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c0_healthy_129",
+  "group": "healthy",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Missing SOOF relative permeability keyword required for three-phase black-oil simulation; deck only provides SWOF and SGOF but brief explicitly requires three-phase flow with oil, water, and gas phases",
+   "edits": [
+    {
+     "op": "insert",
+     "after": "SGOF",
+     "keyword": "SOOF",
+     "body": "0.2  0.9  1.0\\n0.4  0.6  0.9\\n0.5  0.3  0.7\\n0.6  0.1  0.5\\n0.7  0.01  0.2\\n0.8  0.001  0.05\\n0.9  0.0001  0.01\\n1.0  0.0  0.0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"Missing SOOF relative permeability keyword required for three-phase black-oil simulation; deck only provides SWOF and SGOF but brief explicitly requires three-phase flow with oil, water, and gas phases\", \"edits\": [{\"op\": \"insert\", \"after\": \"SGOF\", \"keyword\": \"SOOF\", \"body\": \"0.2  0.9  1.0\\\\n0.4  0.6  0.9\\\\n0.5  0.3  0.7\\\\n0.6  0.1  0.5\\\\n0.7  0.01  0.2\\\\n0.8  0.001  0.05\\\\n0.9  0.0001  0.01\\\\n1.0  0.0  0.0 /\"}]}",
+  "usage": {
+   "promptTokenCount": 3994,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 226,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 3994,
+    "total_tokens": 20603,
+    "completion_tokens": 16609,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 51.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": true,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: insert SOOF"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Unknown keyword: SOOF Error: Unrecoverable errors while loading input:",
+    "Error: Unrecoverable errors while loading input: Problem with keyword SOOF In CASE.DATA line 118"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_section_130",
+  "group": "crash",
+  "model": "vllm-lightning-base",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "section",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "SWOF keyword is positioned after PORO outside the PROPS section, causing the OPM Flow parser to interpret it as within the GRID section where it is invalid. Relocating SWOF to after PVDO in the PROPS section places it in the correct keyword context.",
+   "edits": [
+    {
+     "op": "delete",
+     "keyword": "SWOF"
+    },
+    {
+     "op": "insert",
+     "after": "PVDO",
+     "keyword": "SWOF",
+     "body": "  0.2300 0.00000 1.00000 0.9400\n  0.2920 0.00470 0.81000 0.7947\n  0.3540 0.01880 0.64000 0.6616\n  0.4160 0.04230 0.49000 0.5407\n  0.4780 0.07520 0.36000 0.4320\n  0.5400 0.11750 0.25000 0.3355\n  0.6020 0.16920 0.16000 0.2511\n  0.6640 0.23030 0.09000 0.1790\n  0.7260 0.30080 0.04000 0.1190\n  0.7880 0.38070 0.01000 0.0713\n  0.8500 0.47000 0.00000 0.0357\n  1.0000 1.00000 0.00000 0.0000 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"SWOF keyword is positioned after PORO outside the PROPS section, causing the OPM Flow parser to interpret it as within the GRID section where it is invalid. Relocating SWOF to after PVDO in the PROPS section places it in the correct keyword context.\", \"edits\": [{\"op\": \"delete\", \"keyword\": \"SWOF\"}, {\"op\": \"insert\", \"after\": \"PVDO\", \"keyword\": \"SWOF\", \"body\": \"  0.2300 0.00000 1.00000 0.9400\\n  0.2920 0.00470 0.81000 0.7947\\n  0.3540 0.01880 0.64000 0.6616\\n  0.4160 0.04230 0.49000 0.5407\\n  0.4780 0.07520 0.36000 0.4320\\n  0.5400 0.11750 0.25000 0.3355\\n  0.6020 0.16920 0.16000 0.2511\\n  0.6640 0.23030 0.09000 0.1790\\n  0.7260 0.30080 0.04000 0.1190\\n  0.7880 0.38070 0.01000 0.0713\\n  0.8500 0.47000 0.00000 0.0357\\n  1.0000 1.00000 0.00000 0.0000 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2148,
+   "thoughtsTokenCount": 12920,
+   "candidatesTokenCount": 512,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2148,
+    "total_tokens": 15580,
+    "completion_tokens": 13432,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12920
+    }
+   }
+  },
+  "latency": 44.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: delete SWOF",
+    "ok: insert SWOF"
+   ],
+   "n_edits": 2,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00014454560557625637,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0006,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c1_slash_131",
+  "group": "crash",
+  "model": "vllm-lightning-base",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "slash",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "DENSITY keyword is missing '/' terminator, causing parser to read into ROCK keyword data (3 items from DENSITY + 3 items from ROCK = 6, exceeding expected 3)",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  843.7 1010.8 0.9 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"DENSITY keyword is missing '/' terminator, causing parser to read into ROCK keyword data (3 items from DENSITY + 3 items from ROCK = 6, exceeding expected 3)\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  843.7 1010.8 0.9 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2218,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 110,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2218,
+    "total_tokens": 18711,
+    "completion_tokens": 16493,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 52.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0004422203554549875,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0003,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_array_count_132",
+  "group": "excluded",
+  "model": "vllm-lightning-base",
+  "mode": "repair",
+  "truth": "grid_and_wells",
+  "variant": "array_count",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "PERMX keyword specifies 391 values but the 11x9x4 grid requires 396 values, causing a fundamental error during deck loading",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PERMX",
+     "body": "  -- [396 values summarized: min 30, mean 344.519, max 1200] /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"PERMX keyword specifies 391 values but the 11x9x4 grid requires 396 values, causing a fundamental error during deck loading\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PERMX\", \"body\": \"  -- [396 values summarized: min 30, mean 344.519, max 1200] /\"}]}",
+  "usage": {
+   "promptTokenCount": 2211,
+   "thoughtsTokenCount": 12887,
+   "candidatesTokenCount": 116,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2211,
+    "total_tokens": 15214,
+    "completion_tokens": 13003,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12887
+    }
+   }
+  },
+  "latency": 39.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Problem with keyword PERMX In CASE.DATA line 34. Failed to parse the record 1 out of 1 of the keyword PERMX",
+    "Error: Unrecoverable errors while loading input: Problem with keyword PERMX In CASE.DATA line 34."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c2_completion_outside_121",
+  "group": "silent_found",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Producer well COMPDAT grid indices are set to (9,9) instead of (8,9), placing the well outside the 8\u00d79 reservoir grid.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\n  'PROD' 8 9 1 4 'OPEN' 2* 0.2 /\\n/"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"Producer well COMPDAT grid indices are set to (9,9) instead of (8,9), placing the well outside the 8\u00d79 reservoir grid.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"  'INJ' 1 1 1 5 'OPEN' 2* 0.2 /\\\\n  'PROD' 8 9 1 4 'OPEN' 2* 0.2 /\\\\n/\"}]}",
+  "usage": {
+   "promptTokenCount": 2455,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 142,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2455,
+    "total_tokens": 18980,
+    "completion_tokens": 16525,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 53.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Problem with WCONPROD In CASE.DATA line184 Well PROD has no connections to grid and will remain SHUT"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.000571099435662512,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.44444,
+    "FOPT": 0.41012,
+    "FPR": 0.74443,
+    "WBHP:PROD": 0.80505,
+    "WBHP:INJ": 0.5822,
+    "FWPR": 0.87362
+   },
+   "ref_max_err": 0.87362,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0011,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c2_completion_outside_122",
+  "group": "silent_found",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "grid_and_wells",
+  "variant": "completion_outside",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "BOX keyword restricts simulation to 1 of 5 reservoir layers despite brief specifying 5 layers with injector completed in all layers and producer above contact",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "BOX",
+     "factor": 5,
+     "backwards": false
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"BOX keyword restricts simulation to 1 of 5 reservoir layers despite brief specifying 5 layers with injector completed in all layers and producer above contact\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"BOX\", \"factor\": 5, \"backwards\": false}]}",
+  "usage": {
+   "promptTokenCount": 2458,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 89,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2458,
+    "total_tokens": 18930,
+    "completion_tokens": 16472,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 49.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale BOX"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: An error occurred while creating the reservoir properties Internal error: Box index out of bounds in i-direction: Ending index 59 must not exceed the box length 12.",
+    "Error: Unrecoverable errors while loading input: Box index out of bounds in i-direction: Ending index 59 must not exceed the box length 12.",
+    "Error: Unrecoverable errors while loading input: Box index out of bounds in i-direction: Ending index 59 must not exceed the box length 12. Failed to create valid EclipseState object."
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_bo_increasing_133",
+  "group": "crash",
+  "model": "vllm-lightning-base",
+  "mode": "repair",
+  "truth": "convergence",
+  "variant": "bo_increasing",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "PVDO keyword contains non-monotonic pressure/Bo/Rs values, likely due to incompatible Rs values for a dead-oil reservoir; the first data row violates monotonicity check.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "PVDO",
+     "body": "  2220.8 1.2121 0 /\n  2250 1.2267 0 /\n  2300 1.2416 0 /\n  2400 1.2490 0 /\n  2500 1.2565 0 /\n  2600 1.2641 0 /\n  2700 1.2717 0 /\n  2800 1.2794 0 /\n  2900 1.2840 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"PVDO keyword contains non-monotonic pressure/Bo/Rs values, likely due to incompatible Rs values for a dead-oil reservoir; the first data row violates monotonicity check.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"PVDO\", \"body\": \"  2220.8 1.2121 0 /\\n  2250 1.2267 0 /\\n  2300 1.2416 0 /\\n  2400 1.2490 0 /\\n  2500 1.2565 0 /\\n  2600 1.2641 0 /\\n  2700 1.2717 0 /\\n  2800 1.2794 0 /\\n  2900 1.2840 0 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2182,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 246,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2182,
+    "total_tokens": 18811,
+    "completion_tokens": 16629,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 55.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace PVDO"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: Too many records in keyword PVDO In CASE.DATA line 115",
+    "Error: Unrecoverable errors while loading input: Problem with keyword PVDO In CASE.DATA line 115"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil viscosity 0 cP is implausible",
+    "oil formation volume factor increases with pressure"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_123",
+  "group": "silent_found",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The BOX keyword limits the active grid to layer 1 only (K=1-1), contradicting the brief's specification of a 3-layer reservoir with water injection into all layers and gross thickness ~14 m.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 8 1 10 1 3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The BOX keyword limits the active grid to layer 1 only (K=1-1), contradicting the brief's specification of a 3-layer reservoir with water injection into all layers and gross thickness ~14 m.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 8 1 10 1 3 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2396,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 111,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2396,
+    "total_tokens": 18890,
+    "completion_tokens": 16494,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 50.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.33 days"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.11806386082568102,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.24745,
+    "FOPT": 0.44864,
+    "FPR": 149.24969,
+    "WBHP:PROD": 210.15888,
+    "WBHP:INJ": 139.75822,
+    "FWPR": 0.00677
+   },
+   "ref_max_err": 210.15888,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0014,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c3_inj_rate_x1000_124",
+  "group": "silent_found",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "convergence",
+  "variant": "inj_rate_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "BOX keyword restricts active grid to only the top layer (z=1), contradicting the brief's specification of 3 reservoir layers, injector completed in all layers, and producer above the oil-water contact.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "1 10 1 12 1 3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"BOX keyword restricts active grid to only the top layer (z=1), contradicting the brief's specification of 3 reservoir layers, injector completed in all layers, and producer above the oil-water contact.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"1 10 1 12 1 3 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2547,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 108,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2547,
+    "total_tokens": 19038,
+    "completion_tokens": 16491,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 51.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.33 days",
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.10890000000000001 days",
+    "Problem: Solver convergence failure - Iteration limit reached ([./opm/simulators/flow/NonlinearSolver.hpp:172] Solver convergence failure - Failed to complete a time step within 20 iterations.) Timestep chopped to 0.035937000000000004 days"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.017848909791692933,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.31996,
+    "FOPT": 0.36998,
+    "FPR": 122.37428,
+    "WBHP:PROD": 364.59596,
+    "WBHP:INJ": 111.57695,
+    "FWPR": 0.19169
+   },
+   "ref_max_err": 364.59596,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0043,
+    "dp": 1e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_101",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The BOX keyword restricts the simulation to a single layer (Z2=1), contradicting the engineer's brief which specifies a 3-layer reservoir with gross thickness ~16 m.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 12 1 14 1 3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The BOX keyword restricts the simulation to a single layer (Z2=1), contradicting the engineer's brief which specifies a 3-layer reservoir with gross thickness ~16 m.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 12 1 14 1 3 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2402,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 104,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2402,
+    "total_tokens": 18889,
+    "completion_tokens": 16487,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 60.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.23x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0008133847863239298,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.98159,
+    "FOPT": 1.30437,
+    "FPR": 0.1479,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.01989,
+    "FWPR": 0.83374
+   },
+   "ref_max_err": 1.30437,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.00056
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_102",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "Injection and production liquid rates are mismatched (379.6 vs 129.6 m\u00b3/day), violating the brief's requirement that injection roughly balance production",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "WCONPROD",
+     "body": "  'PROD' 'OPEN' 'LRAT' 3* 1009.2 1* 379.6 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "Looking at the engineer's brief and the deck, I need to check physical consistency with the single fault rule.\n\n**Key brief requirements vs deck reality:**\n- \"injection roughly balancing production\" \u2013 but WCONINJE rate = 379.6, WCONPROD rate = 129.6 (constant WBHP values confirm these are the actual simulated rates). The 5-year schedule runs at these mismatched rates with no cumulative balance.\n- All other brief items match the deck: 5 layers, ~26 m gross thickness, porosity 0.18\u20130.27, perm 80\u20131200 mD with V/H \u2248 0.1 (PERMZ = 0.1 \u00d7 PERMX via COPY/MULTIPLY), OWC implied by producer in upper 3 of 5 layers, normally pressured ~230 bar (229.6 bar reference in PVTW/PVDO), dead-oil PVT, well locations (1,1) injector / (9,13) producer.\n\nThe rate imbalance is the only element directly contradicting a stated brief requirement (\"injection roughly balancing production\"). The deck runs, but the physics the engineer intended\u2014liquid-rate balance between injector and producer\u2014is not restored. The smallest fix is to make the rates match. Since the brief emphasizes balance and the injector is the active water source, the producer rate should be adjusted to match the injection rate.\n\n{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"Injection and production liquid rates are mismatched (379.6 vs 129.6 m\u00b3/day), violating the brief's requirement that injection roughly balance production\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"WCONPROD\", \"body\": \"  'PROD' 'OPEN' 'LRAT' 3* 1009.2 1* 379.6 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2451,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 430,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2451,
+    "total_tokens": 19264,
+    "completion_tokens": 16813,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 62.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace WCONPROD"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.25x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0024690194885287615,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.27203,
+    "FOPT": 0.37325,
+    "FPR": 0.73411,
+    "WBHP:PROD": 0.88343,
+    "WBHP:INJ": 0.67836,
+    "FWPR": 0.9493
+   },
+   "ref_max_err": 0.9493,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_103",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The BOX keyword limits the simulation to a single vertical layer (Z1=Z2=1), but the engineer's brief specifies a 5-layer reservoir with gross thickness ~31 m; the grid and property data define 5 layers, creating a mismatch between the active grid and the intended multi-layer model.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 13 1 11 1 5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The BOX keyword limits the simulation to a single vertical layer (Z1=Z2=1), but the engineer's brief specifies a 5-layer reservoir with gross thickness ~31 m; the grid and property data define 5 layers, creating a mismatch between the active grid and the intended multi-layer model.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 13 1 11 1 5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2455,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 130,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2455,
+    "total_tokens": 18968,
+    "completion_tokens": 16513,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 52.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units FIELD but the brief's depths and pressures are METRIC",
+    "datum pressure is 0.24x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0015475114089922742,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 0.52574,
+    "FOPT": 0.28339,
+    "FPR": 0.15184,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.003,
+    "FWPR": 0.66395
+   },
+   "ref_max_err": 0.66395,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c4_unit_swap_104",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "unit_system",
+  "variant": "unit_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "METRIC keyword present with field unit values (depths in feet, permeability in mD), causing inconsistent unit interpretation - reservoir top 8325 interpreted as meters instead of feet, layer thicknesses 20/30/50 versus 20/30/50 meters, and permeability 50-500 mD versus metric Darcies",
+   "edits": [
+    {
+     "op": "delete",
+     "keyword": "METRIC"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"unit_system\", \"diagnosis\": \"METRIC keyword present with field unit values (depths in feet, permeability in mD), causing inconsistent unit interpretation - reservoir top 8325 interpreted as meters instead of feet, layer thicknesses 20/30/50 versus 20/30/50 meters, and permeability 50-500 mD versus metric Darcies\", \"edits\": [{\"op\": \"delete\", \"keyword\": \"METRIC\"}]},",
+  "usage": {
+   "promptTokenCount": 3983,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 126,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 3983,
+    "total_tokens": 20492,
+    "completion_tokens": 16509,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 49.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: delete METRIC"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [
+    "declared units METRIC but the brief's depths and pressures are FIELD",
+    "datum pressure is 5.82x hydrostatic for the declared units"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 1.2793985361278121e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.28454,
+    "FOPT": 0.09639,
+    "FPR": 0.16745,
+    "WBHP:PROD": 0.67736,
+    "WBHP:INJ": 0.16877,
+    "FGPR": 0.41582
+   },
+   "ref_max_err": 0.67736,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c5_perm_div1000_105",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "unit_system",
+   "diagnosis": "The initial pressure in the EQUIL keyword (2263.3) is about nine times the intended normally\u2011pressured value of ~246\u202fbar at 2263\u202fm depth.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  246.0 245.5 2267.0 0 2201 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "I think there is a physical inconsistency in the initial pressure. The EQUIL keyword gives 2263.3, but the brief calls for about 246\u202fbar at 2263\u202fm true vertical depth. The value 2263.3 is roughly a factor of 9 too large (2263\u202f/\u202f9\u202f\u2248\u202f251\u202fbar). The smallest fix is to correct the initial pressure to the intended 246\u202fbar.\n\n{\"verdict\": \"faulty\", \"fault_class\": \"unit_system\", \"diagnosis\": \"The initial pressure in the EQUIL keyword (2263.3) is about nine times the intended normally\u2011pressured value of ~246\u202fbar at 2263\u202fm depth.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"EQUIL\", \"body\": \"  246.0 245.5 2267.0 0 2201 0 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2470,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 231,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2470,
+    "total_tokens": 19084,
+    "completion_tokens": 16614,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 56.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [],
+   "gate_runs": false,
+   "consistency_flags": [
+    "datum pressure is 9.76x hydrostatic for the declared units",
+    "median permeability 0.34725 mD is far outside the brief's 80-1200 mD"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_106",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "Horizontal permeability values are input 1000\u00d7 too small (0.08\u20130.8 instead of the intended ~80\u2013800 mD), while the vertical/horizontal ratio of 0.2 is correctly set; scaling PERMX by 1000 restores the intended reservoir physics.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 1000
+    },
+    {
+     "op": "scale",
+     "keyword": "PERMY",
+     "factor": 1000
+    },
+    {
+     "op": "scale",
+     "keyword": "PERMZ",
+     "factor": 1000
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"Horizontal permeability values are input 1000\u00d7 too small (0.08\u20130.8 instead of the intended ~80\u2013800 mD), while the vertical/horizontal ratio of 0.2 is correctly set; scaling PERMX by 1000 restores the intended reservoir physics.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 1000}, {\"op\": \"scale\", \"keyword\": \"PERMY\", \"factor\": 1000}, {\"op\": \"scale\", \"keyword\": \"PERMZ\", \"factor\": 1000}]}",
+  "usage": {
+   "promptTokenCount": 2427,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 167,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2427,
+    "total_tokens": 18977,
+    "completion_tokens": 16550,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 50.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX",
+    "skipped: scale PERMY: 'keyword PERMY (occurrence 1) not found'",
+    "skipped: scale PERMZ: 'keyword PERMZ (occurrence 1) not found'"
+   ],
+   "n_edits": 3,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002154474705730195,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0009,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c5_perm_div1000_108",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The BOX keyword restricts the active grid to only the top layer (k=1), but the engineer's brief requires three layers (20, 30, 50 ft thick) with the producer in the bottom layer (layer 3) and the injector in the top layer (layer 1). The BOX data '1 10 1 10 1 1' sets k-range to 1 only, preventing the bottom-layer producer from operating in a active grid block.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 10 1 10 1 3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The BOX keyword restricts the active grid to only the top layer (k=1), but the engineer's brief requires three layers (20, 30, 50 ft thick) with the producer in the bottom layer (layer 3) and the injector in the top layer (layer 1). The BOX data '1 10 1 10 1 1' sets k-range to 1 only, preventing the bottom-layer producer from operating in a active grid block.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 10 1 10 1 3 /\"}]}",
+  "usage": {
+   "promptTokenCount": 3972,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 169,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 3972,
+    "total_tokens": 20524,
+    "completion_tokens": 16552,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 53.3,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Unsupported keywords or keyword items: NOECHO: keyword not supported"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [
+    "median permeability 0.2 mD is far outside the brief's 50-500 mD"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 1.8066177938744917e-07,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.71353,
+    "FOPT": 0.59655,
+    "FPR": 0.13057,
+    "WBHP:PROD": 0.19511,
+    "WBHP:INJ": 0.37071,
+    "FGPR": 0.57304
+   },
+   "ref_max_err": 0.71353,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c5_perm_x1000_107",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_x1000",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "PERMX values are approximately 1000 times larger than the brief's specified 30\u2013600 mD range (deck has 30,000\u2013600,000), violating the intended permeability scale despite correct V/K ratio of 0.1.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "PERMX",
+     "factor": 0.001
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"PERMX values are approximately 1000 times larger than the brief's specified 30\u2013600 mD range (deck has 30,000\u2013600,000), violating the intended permeability scale despite correct V/K ratio of 0.1.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"PERMX\", \"factor\": 0.001}]}",
+  "usage": {
+   "promptTokenCount": 2454,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 118,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2454,
+    "total_tokens": 18955,
+    "completion_tokens": 16501,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 50.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": true,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [
+    "ok: scale PERMX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00032697674642685943,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c6_density_swap_109",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The BOX keyword defines only 1 K-layer (K1=1 K2=1) while DIMENS specifies 4 layers, causing the model to simulate a single-layer reservoir with no oil production from the remaining layers; the engineer intended a 4-layer waterflood with OWC in the lower part.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 10 1 9 1 4 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The BOX keyword defines only 1 K-layer (K1=1 K2=1) while DIMENS specifies 4 layers, causing the model to simulate a single-layer reservoir with no oil production from the remaining layers; the engineer intended a 4-layer waterflood with OWC in the lower part.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 10 1 9 1 4 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2372,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 130,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2372,
+    "total_tokens": 18885,
+    "completion_tokens": 16513,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 53.8,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.30128,
+    "FOPT": 0.3954,
+    "FPR": 0.07973,
+    "WBHP:PROD": 0.41279,
+    "WBHP:INJ": 0.13235,
+    "FWPR": 0.11408
+   },
+   "ref_max_err": 0.41279,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_110",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "BOX keyword defines only 1 active layer (KMAX=1) but DIMENS specifies 5 layers, causing the simulator to run with just the top layer active while all property data (PORO, PERMX, DZ) is defined for 5 layers, resulting in no oil production (FOPR=0, FWCT=1 at all times)",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 11 1 14 1 5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"grid_and_wells\",\n  \"diagnosis\": \"BOX keyword defines only 1 active layer (KMAX=1) but DIMENS specifies 5 layers, causing the simulator to run with just the top layer active while all property data (PORO, PERMX, DZ) is defined for 5 layers, resulting in no oil production (FOPR=0, FWCT=1 at all times)\",\n  \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 11 1 14 1 5 /\"}]\n}",
+  "usage": {
+   "promptTokenCount": 2403,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 150,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2403,
+    "total_tokens": 18936,
+    "completion_tokens": 16533,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 51.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.2806,
+    "FOPT": 0.38211,
+    "FPR": 0.28702,
+    "WBHP:PROD": 0.4022,
+    "WBHP:INJ": 0.29168,
+    "FWPR": 0.83304
+   },
+   "ref_max_err": 0.83304,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_111",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "Producer completed above the contact per brief, but COMPDAT assigns it to layers 1-2 while the oil-water contact lies in the lower reservoir; combined with immediate 100% water cut (FOPR=0, FWCT=1) from day 1, the producer is effectively in communication with water zones from the start, violating the intended waterflood physics.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "COMPDAT",
+     "body": "  'INJ' 1 1 1 4 'OPEN' 2* 0.2 /\\n  'PROD' 14 9 1 1 'OPEN' 2* 0.2 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"Producer completed above the contact per brief, but COMPDAT assigns it to layers 1-2 while the oil-water contact lies in the lower reservoir; combined with immediate 100% water cut (FOPR=0, FWCT=1) from day 1, the producer is effectively in communication with water zones from the start, violating the intended waterflood physics.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"COMPDAT\", \"body\": \"  'INJ' 1 1 1 4 'OPEN' 2* 0.2 /\\\\n  'PROD' 14 9 1 1 'OPEN' 2* 0.2 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2362,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 185,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2362,
+    "total_tokens": 18930,
+    "completion_tokens": 16568,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 51.5,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace COMPDAT"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [
+    "Warning: Problem with WCONPROD In CASE.DATA line196 Well PROD has no connections to grid and will remain SHUT"
+   ],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0003443466697936313,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.36321,
+    "FOPT": 0.38069,
+    "FPR": 0.34414,
+    "WBHP:PROD": 1.0,
+    "WBHP:INJ": 0.17238,
+    "FWPR": 0.87276
+   },
+   "ref_max_err": 1.0,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c6_density_swap_112",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "fluid_density",
+  "variant": "density_swap",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The GRID BOX card specifies K extent 1 1, activating only the first layer, while the deck defines 5 layers with total thickness 26 m, inconsistent with the engineer's brief for a 5-layer waterflood.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 11 1 14 1 5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"grid_and_wells\",\n  \"diagnosis\": \"The GRID BOX card specifies K extent 1 1, activating only the first layer, while the deck defines 5 layers with total thickness 26 m, inconsistent with the engineer's brief for a 5-layer waterflood.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"BOX\",\n      \"body\": \"  1 11 1 14 1 5 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2408,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 130,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2408,
+    "total_tokens": 18921,
+    "completion_tokens": 16513,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 53.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil density is not lower than water density"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 6.282858426619397e-05,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.39117,
+    "FOPT": 0.37239,
+    "FPR": 0.09197,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.03191,
+    "FWPR": 2.8358
+   },
+   "ref_max_err": 2.8358,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_114",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The SOLUTION EQUIL keyword sets bubble-point pressure (2041.0) higher than initial reservoir pressure (2038.5), violating the dead-oil (no free gas) condition and normally pressured regime (~220 bar at 2038 m).",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "SOLUTION",
+     "body": "  2038.5 220.3 2038.5 0 1981 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"contact_depth\", \"diagnosis\": \"The SOLUTION EQUIL keyword sets bubble-point pressure (2041.0) higher than initial reservoir pressure (2038.5), violating the dead-oil (no free gas) condition and normally pressured regime (~220 bar at 2038 m).\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"SOLUTION\", \"body\": \"  2038.5 220.3 2038.5 0 1981 0 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2427,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 143,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2427,
+    "total_tokens": 18953,
+    "completion_tokens": 16526,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 53.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace SOLUTION"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: String 2038.5 220.3 2038.5 0 1981 0 / not formatted as valid keyword In CASE.DATA line 114.",
+    "Error: Unrecoverable errors while loading input: Problem with keyword SOLUTION In CASE.DATA line 114"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil viscosity 0.0011174 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_115",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The BOX keyword restricts the grid to a single layer (K1=K2=1) while the deck defines a 3-layer reservoir with DZ, PORO, and PERMX spanning all 3 layers, causing the simulation to model only one layer and misrepresent the gross thickness and vertical permeability distribution intended by the engineer.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 10 1 9 1 3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The BOX keyword restricts the grid to a single layer (K1=K2=1) while the deck defines a 3-layer reservoir with DZ, PORO, and PERMX spanning all 3 layers, causing the simulation to model only one layer and misrepresent the gross thickness and vertical permeability distribution intended by the engineer.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 10 1 9 1 3 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2425,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 134,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2425,
+    "total_tokens": 18942,
+    "completion_tokens": 16517,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 50.6,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil viscosity 0.0026557 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0011023838403949322,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 62.3821,
+    "FOPT": 18.00582,
+    "FPR": 0.23124,
+    "WBHP:PROD": 0.23194,
+    "WBHP:INJ": 0.2514,
+    "FWPR": 0.42539
+   },
+   "ref_max_err": 62.3821,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0072,
+    "dp": 2e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c7_oil_visc_pas_116",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "oil_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "permeability_scale",
+   "diagnosis": "SWOF data is in krw/kro order but ECLIPSE expects kro/krw order, resulting in physically backwards relative permeability functions (oil perm zero at low Sw and water perm zero at high Sw)",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "SWOF",
+     "body": "  0.1700 1.00000 0.00000 0.8900\n  0.2340 0.76843 0.00310 0.7580\n  0.2980 0.57243 0.01240 0.6367\n  0.3620 0.40996 0.02790 0.5259\n  0.4260 0.27885 0.04960 0.4257\n  0.4900 0.17678 0.07750 0.3360\n  0.5540 0.10119 0.11160 0.2570\n  0.6180 0.04930 0.15190 0.1885\n  0.6820 0.01789 0.19840 0.1306\n  0.7460 0.00316 0.25110 0.0833\n  0.8100 0.00000 0.31000 0.0466\n  1.0000 0.00000 1.00000 0.0000 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"permeability_scale\", \"diagnosis\": \"SWOF data is in krw/kro order but ECLIPSE expects kro/krw order, resulting in physically backwards relative permeability functions (oil perm zero at low Sw and water perm zero at high Sw)\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"SWOF\", \"body\": \"  0.1700 1.00000 0.00000 0.8900\\n  0.2340 0.76843 0.00310 0.7580\\n  0.2980 0.57243 0.01240 0.6367\\n  0.3620 0.40996 0.02790 0.5259\\n  0.4260 0.27885 0.04960 0.4257\\n  0.4900 0.17678 0.07750 0.3360\\n  0.5540 0.10119 0.11160 0.2570\\n  0.6180 0.04930 0.15190 0.1885\\n  0.6820 0.01789 0.19840 0.1306\\n  0.7460 0.00316 0.25110 0.0833\\n  0.8100 0.00000 0.31000 0.0466\\n  1.0000 0.00000 1.00000 0.0000 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2482,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 480,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2482,
+    "total_tokens": 19345,
+    "completion_tokens": 16863,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 53.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace SWOF"
+   ],
+   "n_edits": 1,
+   "rc": -6,
+   "messages": [],
+   "gate_runs": false,
+   "consistency_flags": [
+    "oil viscosity 0.0013346 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c7_water_visc_pas_113",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "viscosity_scale",
+  "variant": "water_visc_pas",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The initial pressure in the SOLUTION EQUIL block is 1636.9 bar, which is inconsistent with the normally pressured reservoir (\u2248174 bar at 1637 m) and the PVTW reference pressure of 173.9 bar, causing a physical mismatch in the pressure distribution and oil-water contact depth.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "SOLUTION",
+     "body": " 173.9 173.9 1639.4 0 1576 0 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\n \"verdict\": \"faulty\",\n \"fault_class\": \"contact_depth\",\n \"diagnosis\": \"The initial pressure in the SOLUTION EQUIL block is 1636.9 bar, which is inconsistent with the normally pressured reservoir (\u2248174 bar at 1637 m) and the PVTW reference pressure of 173.9 bar, causing a physical mismatch in the pressure distribution and oil-water contact depth.\",\n \"edits\": [\n   {\"op\": \"replace\", \"keyword\": \"SOLUTION\", \"body\": \" 173.9 173.9 1639.4 0 1576 0 /\"}\n ]\n}",
+  "usage": {
+   "promptTokenCount": 2470,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 157,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2470,
+    "total_tokens": 19010,
+    "completion_tokens": 16540,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 49.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace SOLUTION"
+   ],
+   "n_edits": 1,
+   "rc": 1,
+   "messages": [
+    "Error: String 173.9 173.9 1639.4 0 1576 0 / not formatted as valid keyword In CASE.DATA line 138.",
+    "Error: Unrecoverable errors while loading input: Problem with keyword SOLUTION In CASE.DATA line 138"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [
+    "water viscosity 0.000304 cP is implausible"
+   ],
+   "gate_consistency": false,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  }
+ },
+ {
+  "id": "c8_owc_elevation_117",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_elevation",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "BOX keyword restricts active grid to only the first K-layer (1 1), but the brief specifies 3 layers, porosity/k_perm vary by layer, injector is completed in all layers, and DZ defines 243 cells for 9x9x3 grid",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 9 1 9 1 3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"BOX keyword restricts active grid to only the first K-layer (1 1), but the brief specifies 3 layers, porosity/k_perm vary by layer, injector is completed in all layers, and DZ defines 243 cells for 9x9x3 grid\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 9 1 9 1 3 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2331,
+   "thoughtsTokenCount": 15119,
+   "candidatesTokenCount": 124,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2331,
+    "total_tokens": 17574,
+    "completion_tokens": 15243,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15119
+    }
+   }
+  },
+  "latency": 45.4,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.43439,
+    "FOPT": 0.4035,
+    "FPR": 0.04962,
+    "WBHP:PROD": 0.47199,
+    "WBHP:INJ": 0.06597,
+    "FWPR": 0.08529
+   },
+   "ref_max_err": 0.47199,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_118",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The BOX keyword only activates 1 vertical layer (K1=1, K2=1), but the reservoir has 3 layers as specified in the engineer's brief and as indicated by the DZ data (layer means 6.5, 4.5, 3.1 m summing to ~14 m gross thickness) and well completions (injector completed in all 3 layers).",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 13 1 13 1 3 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The BOX keyword only activates 1 vertical layer (K1=1, K2=1), but the reservoir has 3 layers as specified in the engineer's brief and as indicated by the DZ data (layer means 6.5, 4.5, 3.1 m summing to ~14 m gross thickness) and well completions (injector completed in all 3 layers).\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 13 1 13 1 3 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2357,
+   "thoughtsTokenCount": 15847,
+   "candidatesTokenCount": 150,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2357,
+    "total_tokens": 18354,
+    "completion_tokens": 15997,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15847
+    }
+   }
+  },
+  "latency": 48.9,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.001563177681772586,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 42.92863,
+    "FOPT": 79.05375,
+    "FPR": 0.19618,
+    "WBHP:PROD": 0.04145,
+    "WBHP:INJ": 0.33787,
+    "FWPR": 0.97411
+   },
+   "ref_max_err": 79.05375,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_119",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "grid_and_wells",
+   "diagnosis": "The GRID BOX keyword defines only one K-layer (1 1) while the reservoir has 5 layers with gross thickness ~28 m, contradicting the brief and the 5-layer DIMENS, PORO, and PERMX data.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "BOX",
+     "body": "  1 10 1 9 1 5 /"
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"grid_and_wells\", \"diagnosis\": \"The GRID BOX keyword defines only one K-layer (1 1) while the reservoir has 5 layers with gross thickness ~28 m, contradicting the brief and the 5-layer DIMENS, PORO, and PERMX data.\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"BOX\", \"body\": \"  1 10 1 9 1 5 /\"}]}",
+  "usage": {
+   "promptTokenCount": 2458,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 117,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2458,
+    "total_tokens": 18958,
+    "completion_tokens": 16500,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 49.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: replace BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.001100559211069329,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 8.43704,
+    "FOPT": 6.52575,
+    "FPR": 0.24769,
+    "WBHP:PROD": 0.00053,
+    "WBHP:INJ": 0.32102,
+    "FWPR": 0.93545
+   },
+   "ref_max_err": 8.43704,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ },
+ {
+  "id": "c8_owc_wrong_unit_120",
+  "group": "silent",
+  "model": "vllm-lightning-base",
+  "mode": "audit",
+  "truth": "contact_depth",
+  "variant": "owc_wrong_unit",
+  "answer": {
+   "verdict": "faulty",
+   "fault_class": "deck_structure",
+   "diagnosis": "The BOX keyword restricts the active grid to a single vertical layer (Z1=1, Z2=1), but the reservoir is intended to have 3 layers with gross thickness ~15 m; this conflicts with the 3-layer DZ data and the engineer's brief. The smallest fix is to extend the BOX to include all three layers.",
+   "edits": [
+    {
+     "op": "scale",
+     "keyword": "BOX",
+     "factor": 3,
+     "column": 3
+    }
+   ],
+   "parse_error": null
+  },
+  "raw": "{\"verdict\": \"faulty\", \"fault_class\": \"deck_structure\", \"diagnosis\": \"The BOX keyword restricts the active grid to a single vertical layer (Z1=1, Z2=1), but the reservoir is intended to have 3 layers with gross thickness ~15 m; this conflicts with the 3-layer DZ data and the engineer's brief. The smallest fix is to extend the BOX to include all three layers.\", \"edits\": [{\"op\": \"scale\", \"keyword\": \"BOX\", \"factor\": 3, \"column\": 3}]}",
+  "usage": {
+   "promptTokenCount": 2363,
+   "thoughtsTokenCount": 16383,
+   "candidatesTokenCount": 129,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2363,
+    "total_tokens": 18875,
+    "completion_tokens": 16512,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16383
+    }
+   }
+  },
+  "latency": 53.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [
+    "ok: scale BOX"
+   ],
+   "n_edits": 1,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "oil-water contact outside the reservoir, but the brief puts it inside"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 0.0011143601301408033,
+   "gate_matbal": false,
+   "ref_errors": {
+    "FOPR": 7.30288,
+    "FOPT": 15.56194,
+    "FPR": 0.09533,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.02437,
+    "FWPR": 0.79791
+   },
+   "ref_max_err": 15.56194,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  }
+ }
+]
