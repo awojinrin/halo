@@ -66,6 +66,19 @@ The first passing cases of each group, in seed order, are kept. Each case also h
 
 Case files go to `DECKFIX_DATA` (default `~/deckfix-data`), outside git. `splits/<split>.json` is the committed manifest: each case's id, seed, group, fault, mode and sha256, plus the split's own sha256 and the drop counts. The frozen test and hard case files are also committed in `data/` (5.5 MB); `DECKFIX_DATA=../data ~/.venvs/halo/bin/python dataset.py verify test hard` checks them. Train and val stay outside git.
 
+### SFT files
+
+`sft.py build` writes train and val in Halo's conversation format (`{"id", "prompt": [system, user, assistant]}`) to `DECKFIX_DATA/sft/`, in two variants. The system and user turns are exactly what `eval` sends. The assistant turn is the ground-truth answer:
+
+- `rationale/` (the default for training) puts a short `"rationale"` first in the JSON, before the verdict, class and edits. `src/rationale.py` builds it from checks an engineer would run, and it cites only numbers the prompt prints: units, depths, pressures, contact, permeability range, densities, injection balance, the water relative-permeability endpoint and the run curves. Then it names the class and the fix. A seed-chosen phrasing per check, opener and conclusion gives each class several wordings. `parse_answer` ignores the extra key, so the eval prompt and grading are unchanged.
+- `plain/` holds the same answer without the rationale, for an ablation.
+
+```bash
+~/.venvs/halo/bin/python test_rationale.py      # every cited number is in the prompt, the fix, or a recomputed ratio of prompt numbers
+~/.venvs/halo/bin/python sft.py build           # train and val, both variants; sha256 per file in splits/sft.json
+PYTHONPATH=<dir with tokenizers> ~/.venvs/halo/bin/python sft.py stats train val test hard   # rationale length in Lightning tokens
+```
+
 ## Models
 
 `eval` takes a model name. Names in `ENDPOINTS` (`src/llm.py`) and names starting with `vllm-` go to an OpenAI-compatible chat-completions endpoint. Every other name goes to the Gemini API.
@@ -76,14 +89,17 @@ Case files go to `DECKFIX_DATA` (default `~/deckfix-data`), outside git. `splits
 | `nemotron-3.5-lightning-nim` | build.nvidia.com `nvidia/nemotron-3.5-lightning-30b-a3b` | `NVIDIA_API_KEY` | Free trial endpoint, serves the NVFP4 checkpoint |
 | `nemotron-3.5-lightning-nothink` | OpenRouter, as above | `OPENROUTER_API_KEY` | Thinking off |
 | `vllm-<served-name>` | vLLM at `VLLM_BASE_URL` (default `http://localhost:8000/v1`) | `VLLM_API_KEY`, optional | Sends `thinking_token_budget` 16,384, which the server enforces |
+| `vllm-<served-name>-nothink` | the same server | as above | Thinking off |
 | anything else | Gemini API | `GEMINI_API_KEY` | Gemma models go through the same API |
 
-Lightning is sampled in thinking mode at temperature 1.0 and top-p 0.95, as NVIDIA's model card recommends. Each request may produce up to 32,768 tokens. OpenRouter's BF16 providers ignore a reasoning budget, so unbounded thinking can use the whole cap without answering.
+Lightning is sampled in thinking mode at temperature 1.0 and top-p 0.95, as NVIDIA's model card recommends. Each request may produce up to 32,768 tokens. OpenRouter's BF16 providers ignore a reasoning budget, so unbounded thinking can use the whole cap without answering. Every result row records its request settings (`settings`).
 
-To serve base Lightning in BF16 yourself, `serve_modal.py` runs it with vLLM on one Modal H100, on Halo's published vLLM image. `modal_eval.sh` starts it, runs `pilot.py` against it and stops the app on exit. Run it inside WSL from `deckfix/`, with Modal signed in:
+`eval --split test,hard` runs the frozen splits instead of the 33 pilot cases, after checking every case file against its manifest. Results go to `results/eval_<splits>_<model>.{json,md}`. Hosted routes ask one case at a time and stop on a daily cap, an HTTP 402 or 3 errors in a row. `--concurrency N` is for `vllm-*` routes only: it keeps N requests in flight and grades answers with OPM in a process pool as they arrive. Every answer is cached in `results/raw/` as it arrives, so `resume` asks only what is left.
+
+To serve base Lightning in BF16 yourself, `serve_modal.py` runs it with vLLM on one Modal H100, on Halo's published vLLM image. It runs at most one container, which takes 64 requests at once and exits after 32 minutes. `modal_eval.sh` starts it, runs `pilot.py` against it and stops the app on exit. It meters GPU spend from launch: `pilot.py` sends one smoke request per model, prints an estimate and stops if the estimate is over `DECKFIX_GPU_MAX_USD` (default $2), and the run is killed when the spend reaches it. Run it inside WSL from `deckfix/`, with Modal signed in:
 
 ```bash
-bash modal_eval.sh eval vllm-lightning-base
+bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink --split test,hard --concurrency 64
 ```
 
 ## Files
@@ -95,7 +111,10 @@ bash modal_eval.sh eval vllm-lightning-base
 | `src/faults.py` | Injectors for the 8 fault classes and the hard tier's variants. Each returns the injecting edits and the ground-truth fix |
 | `src/dataset.py` | Builds, verifies and freezes the generated splits |
 | `src/audit.py` | Shortcut audit of the splits: value diversity, a train-only lookup baseline graded with OPM Flow, overlap and near-duplicate checks, brief facts; writes `splits/audit.json` |
-| `splits/` | Split manifests and the audit report |
+| `src/rationale.py` | Builds each SFT target's rationale from checks on what the prompt shows |
+| `src/test_rationale.py` | Checks every rationale's numbers against its prompt, and that the eval prompt is unchanged |
+| `src/sft.py` | Writes the SFT files, with and without the rationale, and their length stats |
+| `splits/` | Split manifests, the audit report and the SFT file manifest (`sft.json`) |
 | `src/sim.py` | Runs `flow`, collects log messages and summary vectors, and builds the shut-in (no wells) variant |
 | `src/grade.py` | The six gates: runs, consistency, material balance, equilibrium, reference match, minimality |
 | `src/llm.py` | Builds prompts and calls the Gemini API or an OpenAI-compatible endpoint |
