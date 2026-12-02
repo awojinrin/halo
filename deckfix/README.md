@@ -45,10 +45,17 @@ Simulation run directories go to `~/halo-pilot/runs`, which you can override wit
 |---|---|---|---|
 | `nemotron-3.5-lightning` | OpenRouter `nvidia/nemotron-3.5-lightning` | `OPENROUTER_API_KEY` | Pinned to BF16 providers, thinking on |
 | `nemotron-3.5-lightning-nim` | build.nvidia.com `nvidia/nemotron-3.5-lightning-30b-a3b` | `NVIDIA_API_KEY` | Free trial endpoint, serves the NVFP4 checkpoint |
-| `vllm-<served-name>` | vLLM at `VLLM_BASE_URL` (default `http://localhost:8000/v1`) | `VLLM_API_KEY`, optional | Modal, or a trained model |
+| `nemotron-3.5-lightning-nothink` | OpenRouter, as above | `OPENROUTER_API_KEY` | Thinking off |
+| `vllm-<served-name>` | vLLM at `VLLM_BASE_URL` (default `http://localhost:8000/v1`) | `VLLM_API_KEY`, optional | Sends `thinking_token_budget` 16,384, which the server enforces |
 | anything else | Gemini API | `GEMINI_API_KEY` | Gemma models go through the same API |
 
-Lightning is sampled in thinking mode at temperature 1.0 and top-p 0.95, as NVIDIA's model card recommends. Each request may produce up to 32,768 tokens.
+Lightning is sampled in thinking mode at temperature 1.0 and top-p 0.95, as NVIDIA's model card recommends. Each request may produce up to 32,768 tokens. OpenRouter's BF16 providers ignore a reasoning budget, so unbounded thinking can use the whole cap without answering.
+
+To serve base Lightning in BF16 yourself, `serve_modal.py` runs it with vLLM on one Modal H100, on Halo's published vLLM image. `modal_eval.sh` starts it, runs `pilot.py` against it and stops the app on exit. Run it inside WSL from `deckfix/`, with Modal signed in:
+
+```bash
+bash modal_eval.sh eval vllm-lightning-base
+```
 
 ## Files
 

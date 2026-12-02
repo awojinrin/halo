@@ -3,6 +3,7 @@
 Runs Halo's published vLLM image with the Nemotron-H serving flags, so the server enforces `thinking_token_budget`.
 `modal serve serve_modal.py` keeps it up only while the command runs; the server takes requests with VLLM_API_KEY.
 """
+import os
 import subprocess
 
 import modal
@@ -11,11 +12,18 @@ MODEL = "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
 SERVED_NAME = "lightning-base"
 PORT = 8000
 MAX_MODEL_LEN = 40960  # a ~3k-token prompt plus the 32,768-token output cap
+MAX_NUM_SEQS = 64
+VLLM_PYTHONPATH = "/opt/vllm_patches:/opt/nccl_compat"  # the image's own PYTHONPATH, which loads its vLLM patches
+MODAL_DEPS = "/opt/modal_deps"
 
 image = (
     modal.Image.from_registry("public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0")
     .entrypoint([])
-    .env({"HF_HOME": "/hf"})
+    # Modal runs its runtime on the image's interpreter, which it looks for as `python`; the image names it `python3`.
+    # The runtime's packages go in their own folder so they never replace a package vLLM was built against.
+    .run_commands('command -v python || ln -s "$(command -v python3)" /usr/local/bin/python',
+                  f"python -m pip install --no-cache-dir --target {MODAL_DEPS} modal=={modal.__version__}")
+    .env({"HF_HOME": "/hf", "PYTHONPATH": f"{VLLM_PYTHONPATH}:{MODAL_DEPS}"})
 )
 hf_cache = modal.Volume.from_name("deckfix-hf-cache", create_if_missing=True)
 app = modal.App("deckfix-vllm")
@@ -30,4 +38,6 @@ def serve() -> None:
         "vllm", "serve", MODEL, "--served-model-name", SERVED_NAME, "--host", "0.0.0.0", "--port", str(PORT),
         "--moe-backend", "triton", "--reasoning-parser", "nemotron_v3", "--mamba-ssm-cache-dtype", "float32",
         "--max-model-len", str(MAX_MODEL_LEN), "--gpu-memory-utilization", "0.92",
-    ])  # vLLM reads VLLM_API_KEY from the environment and refuses requests without it
+        # each decode sequence holds one Mamba cache block, and one H100 fits 919 beside the weights
+        "--max-num-seqs", str(MAX_NUM_SEQS),
+    ], env={**os.environ, "PYTHONPATH": VLLM_PYTHONPATH})  # vLLM reads VLLM_API_KEY and refuses requests without it

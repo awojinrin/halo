@@ -10,7 +10,15 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 - One base-Lightning smoke request went through OpenRouter (BF16), on case `c4_unit_swap_101`. It returned HTTP 200 after 73 s and cost $0.0054, as OpenRouter reports it. It used 2,402 prompt tokens and hit the 32,768-token output cap: 26,563 reasoning tokens and an empty answer, so no JSON. The grader scored it not valid; the unfixed deck runs with a reference error of 1.30. So the endpoint works, but with thinking unbounded Lightning does not finish an answer on this case. A full run at this rate costs at most 33 × $0.0054, about $0.18.
 - A second request on the same case set OpenRouter's `reasoning.max_tokens` to 16,384. The provider ignored it: all 32,768 output tokens went to reasoning (`finish_reason: length`), the request cost $0.0067 and again returned no answer. The two smoke requests cost $0.012 in total. OpenRouter's request no longer sends that field. The build.nvidia.com entry sends NVIDIA's own `reasoning_budget`, which is untested.
 - Thinking off (`nemotron-3.5-lightning-nothink`, OpenRouter BF16), on the same case: it answered in 0.9 s, using 2,402 prompt and 118 output tokens at $0.00016, and the JSON parsed. The answer was wrong: it called the unit-system fault `contact_depth` and replaced `WCONPROD`, so the deck still misses the reference by 1.30. A 33-case run at this rate costs about $0.005.
-- `deckfix/serve_modal.py` serves the BF16 release with vLLM on one Modal H100, on Halo's `vllm-0.32.0-1.3.0` image with the Nemotron-H flags, so the server enforces `thinking_token_budget` (16,384). It is not yet run: Modal is not signed in on this machine.
+- vLLM on Modal (`vllm-lightning-base`, BF16, one H100, thinking budget 16,384 enforced by the server), on the same case:
+  - The budget held: 16,383 reasoning tokens, then a parsed answer (`finish_reason: stop`, 16,487 output tokens).
+  - The request took 61 s at about 283 tokens/s.
+  - The answer was wrong: it called the fault `deck_structure` and edited `BOX`, so the deck still misses the reference by 1.30.
+  - With the weights cached in the `deckfix-hf-cache` volume, the server was healthy 182 s after launch.
+  - The four attempts used about 14 minutes of H100 time, from 18:34 to 18:46 CST. Modal's billing page has the exact cost.
+  - Fixes on the way: Modal needs a `python` link and its own packages beside the image's `PYTHONPATH`, and one H100 fits 919 Mamba cache slots, so `--max-num-seqs 64`.
+  - `deckfix/modal_eval.sh` serves, runs `pilot.py`, and stops the app on exit.
+- At about 60 s a case, run one after another, a 33-case run on Modal takes about 35 minutes of H100 time, about $2–2.5.
 - The key is in WSL's `~/.profile`, so the WSL login shell sees it.
 
 ## Where to query base Nemotron 3.5 Lightning
@@ -40,7 +48,7 @@ The answer is cached in `results/raw/`, so the full `eval` reuses it instead of 
 
 ## Next step, Day 2
 
-First, decide how to bound thinking: both smoke answers ran out of tokens mid-thought, and OpenRouter's BF16 providers ignore a reasoning budget. The options:
+Both bounded options now answer on the smoke case: thinking off on OpenRouter, and a 16k budget on Modal. One wrong answer on one case says nothing about accuracy, so the choice is about cost and what the baseline means. The options as first laid out:
 
 - Thinking off on OpenRouter (BF16): cheapest, and an honest no-thinking baseline.
 - `reasoning_budget` on build.nvidia.com: free, but it serves NVFP4 and needs an `NVIDIA_API_KEY`.
