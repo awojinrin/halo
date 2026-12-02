@@ -24,7 +24,7 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 ## Spend rules (all week)
 
 - GPU credits are for SFT, GRPO and serving our own model, not for baselines: hosted APIs cost cents. NVIDIA's $100 opens Dec 3.
-- Modal, as its billing page read on Dec 2 (workspace awojinrin, Starter plan, cycle Dec 1-31): $9.90 used this cycle, paid from the plan's included $30 a month with $0 charged, so $20.10 left. The $200 Halo competition credit is not on the account yet; it waits on the participant's claim. The participant set a $20 usage limit, which leaves about $10 before Modal stops apps. No Modal launch (full SFT, serving, GRPO sampling) until the participant confirms the credit is applied: a run cut off by the limit wastes the minutes it already used.
+- Modal, as its billing page read on Dec 2 (workspace awojinrin, Starter plan, cycle Dec 1-31): $9.90 used this cycle, paid from the plan's included $30 a month with $0 charged, so $20.10 left. The $200 Halo competition credit is not on the account yet; it waits on the participant's claim. The participant set a $20 usage limit, which leaves about $10 before Modal stops apps. No Modal launch (full SFT, serving, GRPO sampling) until the participant confirms the credit is applied: a run cut off by the limit wastes the minutes it already used. Exception, Dec 2: the participant approved the full LoRA SFT and its val scoring ("Yes, start full SFT", then "Yes, launch it") and raised the usage limit, paid from the Starter credit under a $15 cap for the whole job. The hold is lifted for that run only; GRPO waits for the $200 credit.
 - No answer is paid for twice. Every model runs once on the frozen test set and once on the hard tier. Base Lightning on the 33 pilot cases is the only exception.
 - Before any batch:
   - send 1 smoke request per new model or route;
@@ -60,6 +60,10 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 2 | OpenRouter | GPT-OSS-120B, test + hard, 160 cases, BF16 providers (Crusoe 143, DeepInfra 17), reasoning effort high | $0.410: test $0.0024 a case ($0.282), hard $0.0032 a case ($0.128) |
 | Dec 2 | OpenAI | gpt-6.2-astra, hard only, 40 cases, Chat Completions, reasoning effort medium; 85,775 tokens in (none cached), 4,826 out | $0.879, $0.022 a case, from list prices ($8 in, $40 out per 1M); the OpenAI usage page not checked |
 | | | OpenRouter total (key usage, read from the key on Dec 2) | $4.654 of the $12 key limit |
+| Dec 2 | Modal | Full SFT CPU config check (CPU container, about 2 min) | a few cents, from the Starter credit |
+| Dec 2 | Modal | Full LoRA SFT on 8xH100, 3 epochs, 279 steps, two folded saves: app 14:41:54 to 15:00:26 CST (18.5 min; training 12 min 57 s, each save about 1.7 min) | about $10.4 at $0.56/min, from the Starter credit |
+| Dec 2 | Modal | Val scoring on one H100, thinking off, 398 cases each: epoch 2 15:00:37 to 15:05:30 CST (4.9 min), epoch 3 15:05:47 to 15:10:35 CST (4.8 min) | about $0.67 at $0.069/min, from the Starter credit |
+| Dec 2 | Modal | Full SFT job total (training, saves, val scoring) | about $11.1 of the $15 cap; about $9 of Starter credit left by these rows, billing page not re-checked |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -259,6 +263,37 @@ A healthy deck now passes only when the answer parses, says `healthy` and edits 
 
 Base Lightning's thinking mode gained 4 test false alarms and 1 hard: 3 unparseable answers and 2 `faulty` verdicts with no edits. The Dec 1 pilot tables (33 cases) keep the old rule.
 
+## Full LoRA SFT, Dec 2
+
+Halo's ep8 LoRA recipe (`deckfix/sft/full-lora.yaml`) on all 3,998 rows of `sft/rationale/train.jsonl`, thinking off, 3 epochs on one 8xH100 node. LoRA r 32, alpha 64 on attention, Mamba and expert projections; cosine LR from 1e-4 with 10 warmup steps; packing at 16,384 into 737 rows; GA 1, so 93 steps an epoch. Halo folds a Nemotron-H expert adapter only while saving, so there was no cheap adapter-only save to fold later: the run wrote folded saves at the end of epoch 2 (`checkpoint-186`) and epoch 3 (`checkpoint-279`), 63.16 GB each, on the `deckfix-ckpt` volume.
+
+| Epoch | Mean step loss | Mean of its last 10 steps |
+|---|---|---|
+| 1 | 0.264 | 0.073 |
+| 2 | 0.069 | 0.068 |
+| 3 | 0.067 | 0.067 |
+
+Both checkpoints were served with vLLM on one H100 and asked all 398 `val` cases with thinking off, 64 in flight, the same sampling as base Lightning (temperature 1.0, top_p 0.95). Test and hard were not asked. Results: `deckfix/results/eval_val_vllm-lightning-sft-e{2,3}-nothink.{json,md}`.
+
+| Val, thinking off | Epoch 2 | Epoch 3 |
+|---|---|---|
+| Faulty decks fixed | 312/318 | 296/318 |
+| Faulty: edited, ran, still wrong | 1/318 | 1/318 |
+| Healthy decks, false alarms | 0/80 | 2/80 |
+| Class right (faulty) | 314/318 | 299/318 |
+| Unparseable | 0 | 0 |
+| Median output tokens per answer | 254 | 249 |
+
+| Fixed, by class | c1 | c3 | c4 | c5 | c6 | c8 |
+|---|---|---|---|---|---|---|
+| Epoch 2 | 52/53 | 52/53 | 53/53 | 53/53 | 49/53 | 53/53 |
+| Epoch 3 | 52/53 | 50/53 | 41/53 | 52/53 | 48/53 | 53/53 |
+
+- Val holds only train's classes (healthy, c1, c3, c4, c5, c6, c8): the held-out classes 2 and 7 are test-only and do not appear.
+- Epoch 2 is the better checkpoint on val. Epoch 3 calls 12 `c4_unit_swap` decks healthy, which epoch 2 fixes. Epoch 2's misses are four `c6_density_swap` decks called healthy, one rock-compressibility deck edited but not fixed, and one typo deck.
+- Val comes from the same generator and classes as train, so these numbers measure fit to the training distribution, not transfer. Transfer is what test (with classes 2 and 7) and hard measure, in the final eval of the chosen checkpoint.
+- One sample per case at temperature 1.0.
+
 ## LoRA SFT smoke on Modal, Dec 2
 
 The whole SFT path runs on Modal: train, save, serve, grade. `deckfix/sft_modal.py` runs Halo's `nemotron-3.5-lightning-ep8-lora.yaml` recipe (`deckfix/sft/smoke-lora.yaml`, smoke changes marked) on one 8xH100 node, on Halo's `hopper-1.3.0` image with this branch's `halo/` and `scripts/` in place of the image's copy (`uv.lock` is unchanged since 1.3.0).
@@ -288,4 +323,5 @@ What it means for the Lightning plan:
 ## Next step
 
 - **Dec 3 baselines: done on Dec 2.** Gemini Flash, Qwen3.6-35B-A3B and GPT-OSS-120B ran on test and hard, and gpt-6.2-astra on hard (sections above). Hosted spend: OpenRouter $4.654, OpenAI $0.879.
-- Then SFT on `train` with thinking off, from `sft/rationale/train.jsonl`: each answer opens with a rationale built from the case's own numbers (`deckfix/src/rationale.py`; median 167 Lightning tokens). The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
+- **SFT: done on Dec 2** ([Full LoRA SFT](#full-lora-sft-dec-2)). Epoch 2 (`lightning-lora-full/checkpoint-186`) leads on val. The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
+- GRPO waits for the $200 Modal credit.
