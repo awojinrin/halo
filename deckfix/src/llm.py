@@ -101,6 +101,9 @@ ENDPOINTS = {
     "nemotron-3.5-lightning": Endpoint(
         "https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning", "OPENROUTER_API_KEY",
         {**LIGHTNING_SAMPLING, "reasoning": {"enabled": True}, "provider": {"quantizations": ["bf16"]}}),
+    "nemotron-3.5-lightning-nothink": Endpoint(
+        "https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning", "OPENROUTER_API_KEY",
+        {**LIGHTNING_SAMPLING, "reasoning": {"enabled": False}, "provider": {"quantizations": ["bf16"]}}),
     # NVIDIA's free trial endpoint (build.nvidia.com); serves the NVFP4 checkpoint
     "nemotron-3.5-lightning-nim": Endpoint(
         "https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-lightning-30b-a3b", "NVIDIA_API_KEY",
@@ -115,7 +118,9 @@ def find_endpoint(model: str) -> Endpoint | None:
         return ENDPOINTS[model]
     if model.startswith(VLLM_PREFIX):
         return Endpoint(os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1"), model[len(VLLM_PREFIX):],
-                        "VLLM_API_KEY", {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}},
+                        "VLLM_API_KEY", {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True},
+                                         # enforced by the server's reasoning parser on Model Runner V2
+                                         "thinking_token_budget": REASONING_BUDGET},
                         key_required=False)
     return None
 
