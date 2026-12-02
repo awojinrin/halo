@@ -155,12 +155,15 @@ THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 
 def _openai_answer(resp: dict) -> tuple[str, dict]:
     """The answer text and its usage, in the Gemini usage keys the reports read (raw usage kept under "openai")."""
-    msg = (resp.get("choices") or [{}])[0].get("message") or {}
+    choice = (resp.get("choices") or [{}])[0]
+    msg = choice.get("message") or {}
     text = THINK_RE.sub("", msg.get("content") or "")
     u = resp.get("usage") or {}
     thoughts = (u.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
+    # finish_reason "length" means the token cap cut the answer, usually mid-thought with no JSON yet
     usage = dict(promptTokenCount=u.get("prompt_tokens", 0), thoughtsTokenCount=thoughts,
-                 candidatesTokenCount=u.get("completion_tokens", 0) - thoughts, openai=u)
+                 candidatesTokenCount=u.get("completion_tokens", 0) - thoughts,
+                 finish_reason=choice.get("finish_reason"), openai=u)
     return text, usage
 
 

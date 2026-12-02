@@ -7,7 +7,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 - `competition/submission.yaml`: `track: ft-nemotron`, `extra.model` set, `builds_on` lists the Day-0 pilot, the OPM/opm-tests SPE1 decks and OPM Flow. Acknowledgment recorded.
 - `deckfix/` holds the pilot: fault injectors, the OPM Flow grader, the 33 cases and the pilot's Gemini and Gemma results. It runs from its new home with `~/.venvs/halo/bin/python`. `pilot.py check` grades all 33 ground-truth fixes and all 33 pass. Three unfixed faulted decks fail, as they should.
 - `deckfix/src/llm.py` talks to any OpenAI-compatible endpoint. The full `eval` path was tested offline against a fake local server.
-- No base-Lightning request has been sent yet. No `OPENROUTER_API_KEY` or `NVIDIA_API_KEY` is set on this machine, in Windows or in WSL.
+- One base-Lightning smoke request went through OpenRouter (BF16), on case `c4_unit_swap_101`. It returned HTTP 200 after 73 s and cost $0.0054, as OpenRouter reports it. It used 2,402 prompt tokens and hit the 32,768-token output cap: 26,563 reasoning tokens and an empty answer, so no JSON. The grader scored it not valid; the unfixed deck runs with a reference error of 1.30. So the endpoint works, but with thinking unbounded Lightning does not finish an answer on this case. A full run at this rate costs at most 33 × $0.0054, about $0.18.
+- The key is in WSL's `~/.profile`, so the WSL login shell sees it.
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -36,4 +37,6 @@ The answer is cached in `results/raw/`, so the full `eval` reuses it instead of 
 
 ## Next step, Day 2
 
-Score base Lightning on all 33 cases as the baseline: `pilot.py eval nemotron-3.5-lightning`, then `summarize.py gemini-3.8-flash gemma-4-26b-a4b-it nemotron-3.5-lightning`. Commit `results/eval_nemotron-3.5-lightning.{json,md}`.
+First, decide how to bound thinking, since the smoke answer ran out of tokens mid-thought. The options are a reasoning budget (NVIDIA's sample request uses 16,384), a higher output cap (CoreWeave allows about 236k, DeepInfra only 32,768) or thinking off. Settle it on one or two requests before the full run. The truncated answer is cached in `results/raw/nemotron-3.5-lightning/`, so delete that folder whenever the request settings change.
+
+Then score base Lightning on all 33 cases as the baseline: `pilot.py eval nemotron-3.5-lightning`, then `summarize.py gemini-3.8-flash gemma-4-26b-a4b-it nemotron-3.5-lightning`. Commit `results/eval_nemotron-3.5-lightning.{json,md}`.
