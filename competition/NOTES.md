@@ -23,7 +23,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 
 ## Spend rules (all week)
 
-- GPU credits (Modal about $200, NVIDIA $100 from Dec 3) are for SFT, GRPO and serving our own model, not for baselines: hosted APIs cost cents.
+- GPU credits are for SFT, GRPO and serving our own model, not for baselines: hosted APIs cost cents. NVIDIA's $100 opens Dec 3.
+- Modal, as its billing page read on Dec 2 (workspace awojinrin, Starter plan, cycle Dec 1-31): $9.90 used this cycle, paid from the plan's included $30 a month with $0 charged, so $20.10 left. The $200 Halo competition credit is not on the account yet; it waits on the participant's claim. The participant set a $20 usage limit, which leaves about $10 before Modal stops apps. No Modal launch (full SFT, serving, GRPO sampling) until the participant confirms the credit is applied: a run cut off by the limit wastes the minutes it already used.
 - No answer is paid for twice. Every model runs once on the frozen test set and once on the hard tier. Base Lightning on the 33 pilot cases is the only exception.
 - Before any batch:
   - send 1 smoke request per new model or route;
@@ -43,16 +44,17 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 |---|---|---|---|
 | Dec 1 | OpenRouter | Lightning, thinking on, 2 smoke requests (both hit the 32,768 cap) | $0.0121 |
 | Dec 1 | OpenRouter | Lightning, thinking off, 33 pilot cases (smoke included) | $0.0115 |
-| Dec 1 | Modal | Lightning on vLLM, 4 start attempts and the 33-case run with a 16k budget, one H100 | $3.12 metered, paid by Modal credits ($0.00 billed) |
+| Dec 1 | Modal | Lightning on vLLM, 4 start attempts and the 33-case run with a 16k budget, one H100 | $3.12 metered, paid from Modal's included plan credit ($0.00 billed) |
 | Dec 1 | Gemini API, free tier | Flash re-runs: 14 requests, 1 case answered | $0 |
 | Dec 1 | OpenRouter | Flash, 3 cases the free tier refused | $0.0335 |
 | Dec 1 | Local (WSL, OPM Flow) | Day 2 dataset builds, self-checks and the shortcut audit | $0 |
-| Dec 2 | Modal | Lightning on vLLM, test + hard, both modes, 64 in flight, first run: 20.3 H100-minutes (06:16:06 to 06:36:25 CST), stopped at 117/160 thinking answers by the 303 bug | about $1.40 at Dec 1's $0.069/min, paid by Modal credits |
-| Dec 2 | Modal | The same, resumed (approved): 12.5 H100-minutes (06:57:58 to 07:10:27 CST), the 40 thinking and 159 no-think answers left | about $0.86, paid by Modal credits |
+| Dec 2 | Modal | Lightning on vLLM, test + hard, both modes, 64 in flight, first run: 20.3 H100-minutes (06:16:06 to 06:36:25 CST), stopped at 117/160 thinking answers by the 303 bug | about $1.40 at Dec 1's $0.069/min, paid from Modal's included plan credit |
+| Dec 2 | Modal | The same, resumed (approved): 12.5 H100-minutes (06:57:58 to 07:10:27 CST), the 40 thinking and 159 no-think answers left | about $0.86, paid from Modal's included plan credit |
 | Dec 2 | Local (WSL) | Rationale build and test, SFT files | $0 |
-| Dec 2 | Modal | SFT smoke: 1-H100 doctor (driver and imports; most of the 7 min was the CPU image build), a CPU config check, and a first 8xH100 launch that failed at import in under a minute | about $0.65, paid by Modal credits |
-| Dec 2 | Modal | SFT smoke on 8xH100: 14 LoRA steps, folded save; launch 09:44:23, exit 09:51:54 CST (about 6 min of container) | about $3.5-4.2 at about $0.56/min, paid by Modal credits |
-| Dec 2 | Modal | Serving the smoke checkpoint on one H100 for 3 cases: 4 min (09:52:12 to 09:56:24 CST) | about $0.28, paid by Modal credits |
+| Dec 2 | Modal | SFT smoke: 1-H100 doctor (driver and imports; most of the 7 min was the CPU image build), a CPU config check, and a first 8xH100 launch that failed at import in under a minute | about $0.65, paid from Modal's included plan credit |
+| Dec 2 | Modal | SFT smoke on 8xH100: 14 LoRA steps, folded save; launch 09:44:23, exit 09:51:54 CST (about 6 min of container) | about $3.5-4.2 at about $0.56/min, paid from Modal's included plan credit |
+| Dec 2 | Modal | Serving the smoke checkpoint on one H100 for 3 cases: 4 min (09:52:12 to 09:56:24 CST) | about $0.28, paid from Modal's included plan credit |
+| Dec 2 | Modal | Billing page check: cycle usage $9.90, matching the rows above; paid from the Starter plan's included $30, $0 charged; $20.10 left; $20 usage limit; competition credit not yet applied | - |
 | | | OpenRouter total (key usage) | $0.0572 |
 
 ## Where to query base Nemotron 3.5 Lightning
