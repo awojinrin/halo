@@ -1,7 +1,8 @@
 """LoRA SFT of Nemotron 3.5 Lightning on Modal, with Halo's ep8 LoRA recipe on one 8xH100 node.
 
   modal run sft_modal.py::doctor                  one H100: host arch, driver, and the image's GPU stack (cents)
-  DECKFIX_SFT_CONFIG=sft/smoke-lora.yaml DECKFIX_SFT_DATA=<jsonl> modal run sft_modal.py::train
+  DECKFIX_SFT_CONFIG=sft/full-lora.yaml DECKFIX_SFT_DATA=<jsonl> modal run sft_modal.py::check_config   CPU only
+  DECKFIX_SFT_CONFIG=sft/full-lora.yaml DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=24 modal run sft_modal.py::train
 Runs Halo's published Hopper image with this repo's halo/ and scripts/ in place of the image's copy. The base weights
 come from the deckfix-hf-cache volume; checkpoints go to the deckfix-ckpt volume, never to git. A folded save
 (merge_expert_lora_on_save) is a servable checkpoint: serve_modal.py serves it with DECKFIX_SERVE_CKPT.
@@ -17,7 +18,8 @@ IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"  # uv.lock is unchanged s
 MODAL_DEPS = "/opt/modal_deps"
 DRIVER_FLOOR = 580
 GPUS = 8
-TRAIN_TIMEOUT_S = 25 * 60  # hard cap on the 8-GPU container: about $14 at $0.56/min (8 GPUs, 16 cores, 128 GiB)
+# hard cap on the 8-GPU container, at about $0.56/min (8 GPUs, 16 cores, 128 GiB): 25 min is about $14
+TRAIN_TIMEOUT_S = int(os.environ.get("DECKFIX_SFT_TIMEOUT_MIN", "25")) * 60
 CONFIG = os.environ.get("DECKFIX_SFT_CONFIG", "sft/smoke-lora.yaml")
 DATA = os.environ.get("DECKFIX_SFT_DATA", "")
 
@@ -78,8 +80,20 @@ args, cfg, model, dist = parser.parse_dict(parser.load_values(["sft.yaml", "--us
 import importlib.util
 spec = importlib.util.spec_from_file_location("sft_script", "scripts/training/sft.py")
 spec.loader.exec_module(importlib.util.module_from_spec(spec))  # every import the script makes, before any GPU
-print("config parses: max_steps", cfg.max_steps, "max_length", cfg.max_length, "packing", cfg.packing,
-      "ep", dist.expert_parallel_size, "lora_r", model.lora_r, "save_steps", cfg.save_steps)
+print("config parses: max_steps", cfg.max_steps, "epochs", cfg.num_train_epochs, "max_length", cfg.max_length,
+      "packing", cfg.packing, "ep", dist.expert_parallel_size, "lora_r", model.lora_r, "save_steps", cfg.save_steps)
+# which steps save, through transformers' own flow callback, for a few lengths of run
+from transformers.trainer_callback import DefaultFlowCallback, TrainerControl, TrainerState
+for total in ([cfg.max_steps] if cfg.max_steps > 0 else [3 * e for e in (60, 90, 120)]):
+    state = TrainerState()
+    state.max_steps = total
+    state.compute_steps(cfg, total)
+    saves = []
+    for step in range(1, total + 1):
+        state.global_step, control = step, TrainerControl()
+        DefaultFlowCallback().on_step_end(cfg, state, control)
+        saves += [step] * control.should_save
+    print(f"  {total} steps: saves at {saves}")
 """
 
 

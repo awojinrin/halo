@@ -113,10 +113,10 @@ bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink --split 
 ```bash
 ~/.venvs/halo/bin/modal run sft_modal.py::doctor           # one H100: arch, driver R580+, the image's GPU stack
 DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::check_config   # CPU: parse the YAML, import the script
-DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::train          # 8xH100, hard timeout 25 min
+DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::train          # 8xH100, hard timeout 25 min (DECKFIX_SFT_TIMEOUT_MIN)
 ```
 
-`DECKFIX_SFT_CONFIG` picks the YAML (default `sft/smoke-lora.yaml`, the pipeline smoke). The recipe folds its adapters into each save, so a checkpoint is servable as it is: `DECKFIX_SERVE_CKPT=<dir on the volume> DECKFIX_SERVED_NAME=<name> bash modal_eval.sh eval vllm-<name>-nothink --split val --ids <id,...>` serves it and asks the given cases. Check checkpoints on `val` only: test and hard are for baselines and the chosen checkpoint's final eval.
+`DECKFIX_SFT_CONFIG` picks the YAML: `sft/smoke-lora.yaml` (the default, the pipeline smoke) or `sft/full-lora.yaml` (3 epochs on all of train, folded saves at epochs 2 and 3). The recipe folds its adapters into each save, so a checkpoint is servable as it is: `DECKFIX_SERVE_CKPT=<dir on the volume> DECKFIX_SERVED_NAME=<name> bash modal_eval.sh eval vllm-<name>-nothink --split val --ids <id,...>` serves it and asks the given cases. Check checkpoints on `val` only: test and hard are for baselines and the chosen checkpoint's final eval.
 
 ## Files
 
