@@ -321,6 +321,47 @@ The final eval of the chosen checkpoint (`lightning-lora-full/checkpoint-186`, c
 - On hard it fixes 5 of 8 decks with the contact one layer off, 1 of 8 two-fault decks (it was trained on one fault a deck), and none of the water-endpoint or unit-slip decks, calling most of them healthy.
 - One sample per case at temperature 1.0.
 
+## Held-out gap plan, Dec 2
+
+A plan, not a run: nothing here launches until the participant approves. SFT epoch 2 fixes 70 of 72 test decks of the trained classes, 0 of 24 of the held-out classes 2 and 7, and 6 of 32 hard decks.
+
+### Diagnosis
+
+- **Not a healthy-share skew.** Healthy decks are 20% of every split: 800 of 3,998 train rows, 80 of 398 val, 24 of 120 test.
+- **The rationales are not audits.** A faulty target states the one failing check, then one or two passing ones; a healthy target samples three or four passing checks (`rationale.build`, median 80 words). No target walks the whole deck.
+- **The held-out checks only ever pass in train.** 675 train targets say the grid and wells agree, 678 that the viscosities are plausible, 681 that the water endpoint matches the core. None says any of them fails, since c2, c7 and the hard tier's c9 are not in train.
+- **SFT reads the numbers, then pastes the passing sentence.** It cites a water viscosity of 0.000514 cP and an oil viscosity of 0.001092 cP and calls them plausible; it writes "Grid and wells agree" for a producer at I = 12 in an 11-column grid. 6 of 12 c2 and 4 of 12 c7 rationales assert the held-out check passes. On the three c2 crash decks it names, it has no fix: it rewrites PORO or scales PERMX instead of DIMENS. All 777 crashed-run targets in train are c1 or c3.
+- **Both causes, the template first.** Base Lightning fixed c2 9 of 12 only with thinking: all 6 `dimens_mismatch` decks, whose log names the error, and 3 of 6 `completion_outside`, at a median of 16,500 output tokens; with thinking off it fixed none. c7 is 0 of 12 in every Lightning run. So thinking off costs c2, but SFT's own failure is per check: a check that never fails in training becomes a sentence that always passes.
+
+### Levers
+
+| Lever | What | Expected effect | Cost | Risk |
+|---|---|---|---|---|
+| a. New training classes | 4 new injectors, each with a check that can fail, sorted and self-checked with OPM: `porosity_scale` (PORO in percent), `well_controls` (producer BHP limit above initial pressure, or producer shut), `schedule_length` (TSTEP total off the brief's planned days), `phase_declaration` (WATER missing from RUNSPEC, a crash). Optional fifth: `saturation_order` (SWOF Sw not increasing), dropped if judged too close to hard's c9. Kept away from PVTW and PVDO viscosity columns, DIMENS, COMPDAT and WELSPECS geometry (c2, c7), SWOF endpoint values, and the hard tier's unit factors and contact moves. | Thirteen checks become seventeen, more of them failing sometimes: the strongest push from "paste" to "judge". Transfer to c2 and c7 is not assured. | Local: about 2 days for 4 classes with sort, check and rationale tests, done by Dec 5. Feeds one re-SFT. | Near-copies would leak; the review above is the guard. |
+| b. Checklist rationale | Every target walks the same full checklist in a fixed order, each check with its numbers and an explicit comparison to the brief or a stated range ("water viscosity 0.551 cP; brine runs 0.2 to 1.5 cP"), then the verdict. | Removes the shortcut of citing only the failing check; each number meets a comparison. | Local. Answers about 250 to 550 tokens (now 254); training tokens up about 12%, as the prompt dominates. | Ranges for the held-out quantities are domain knowledge, not the fault; the model can still paste the comparison. |
+| c. Two-fault decks in train | The dataset's existing two-fault builder, restricted to trained classes (5, 6, 8 and the new ones, never 7), about 10% of rows. | Hard two-fault decks (1 of 8 now); teaches checking on after the first fault. | Local, hours. | Low. |
+| d. Thinking on | Targets carry the checklist of (b) inside `<think>`, built from ground truth, answer after. | A scripted think block is the same template in another place; base's c2 gains came from long free reasoning. | Serving about 600 tokens a case against base thinking's 16,500. | Likely replaces the base's reasoning. Run only a probe: epoch 2 with thinking on, on val (about $1). |
+| e. Healthy balance, "unknown class" | No change. | The 20% share matches eval. Grading credits a fix whatever the class name, so an "anomaly, class unknown" label adds nothing. | - | - |
+| f. Offline GRPO | Policy samples, OPM-graded rewards, Halo's offline GRPO recipe. | No signal where the policy is always right (98% of val now) or never sampled (c2, c7 held out). Useful only on prompts with pass@8 between 1 and 7: new classes and two-fault decks after a re-SFT. | Sampling on one H100 about $1; OPM grading local, about 1.5 s a grade, so 8,000 grades take about 3.5 hours; training 8xH100 about $10-15 (an estimate). | Comes after a re-SFT; before it, there is little to learn from. |
+
+### Transfer check on val
+
+Hold one new class (`well_controls`) out of train entirely and put about 53 of its decks in val only. Val then measures transfer to an unseen class beside fit to the trained ones. Checkpoints are chosen on that probe first, fit second. Test and hard stay for the final eval.
+
+### Recommended sequence
+
+| When | Step | Modal cost |
+|---|---|---|
+| Dec 3-4 | Build levers a, b, c locally: injectors, checks, OPM sort and self-check, checklist rationales passing `test_rationale.py`, rebuilt train and val with the probe class, audit, token lengths. | $0 |
+| Dec 4 | Score SFT epoch 2 on the new val: its baseline on the probe and the new classes. | about $0.35 |
+| Dec 5 | Re-SFT from base on about 6,000 rows (train plus 3 new classes and two-fault decks), 2 epochs with a save at each: about 17M tokens an epoch, so about 13 min of training and 21 min of container. Epoch 3 lost on val last time. | about $12 |
+| Dec 5 | Score both saves on val. | about $0.70 |
+| Dec 6-7 | Offline GRPO from the chosen re-SFT save on prompts with mixed pass@8; score on val. | about $12-17 |
+| Dec 8 | Choose on val (probe first), final eval on test and hard. | about $0.30 |
+| Dec 9 | Write-up and buffer. | $0 |
+
+With the $200 credit the whole sequence is about $26-31. Without it, about $8.7 of Starter credit is left by the ledger, not re-checked: re-check the billing page, then run only the re-SFT as one epoch on about 6,000 rows with a single save (about 13 min, about $7.3) plus val and the final eval (about $0.65), and skip GRPO.
+
 ## LoRA SFT smoke on Modal, Dec 2
 
 The whole SFT path runs on Modal: train, save, serve, grade. `deckfix/sft_modal.py` runs Halo's `nemotron-3.5-lightning-ep8-lora.yaml` recipe (`deckfix/sft/smoke-lora.yaml`, smoke changes marked) on one 8xH100 node, on Halo's `hopper-1.3.0` image with this branch's `halo/` and `scripts/` in place of the image's copy (`uv.lock` is unchanged since 1.3.0).
@@ -338,7 +379,7 @@ Harness gap seen here: an unparseable answer on a healthy deck counted as no fal
 
 ## Upstream merge, Dec 2
 
-`work` merged `halo/competition` at `db5cca3f2` (19 commits since `e4048dd7`) with no conflicts. `base_commit` moved to `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, as AGENTS.md asks after every merge of the tip. The merge touched nothing in `deckfix/`; `pilot.py check` still passes 33/33, and the frozen test and hard splits still verify with the same hashes.
+`work` merged the `competition` branch of the `halo` remote at `db5cca3f2` (19 commits since `e4048dd7`) with no conflicts. `base_commit` moved to `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, as AGENTS.md asks after every merge of the tip. The merge touched nothing in `deckfix/`; `pilot.py check` still passes 33/33, and the frozen test and hard splits still verify with the same hashes.
 
 What it means for the Lightning plan:
 - The H100/H200 backward fix runs fla's gated delta-rule backward (`chunk_bwd_dqkwg`) in PyTorch where Triton 3.6 miscompiles it. That kernel serves Qwen3.5, Qwen3.6, Qwen3-Next, Qwen3.8-Flash-Next and Ring. Lightning's Mamba-2 layers run on Halo's own scan, so the fix does not touch our SFT or GRPO on Modal H100s.
@@ -351,4 +392,4 @@ What it means for the Lightning plan:
 
 - **Dec 3 baselines: done on Dec 2.** Gemini Flash, Qwen3.6-35B-A3B and GPT-OSS-120B ran on test and hard, and gpt-6.2-astra on hard (sections above). Hosted spend: OpenRouter $4.654, OpenAI $0.879.
 - **SFT: done on Dec 2** ([Full LoRA SFT](#full-lora-sft-dec-2)). Epoch 2 (`lightning-lora-full/checkpoint-186`) leads on val; on test it fixes 70/96 with no false alarms, but none of the held-out classes ([SFT epoch 2 on test and hard](#sft-epoch-2-on-test-and-hard-dec-2)). The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
-- GRPO waits for the $200 Modal credit.
+- GRPO waits for the $200 Modal credit. Next: the [held-out gap plan](#held-out-gap-plan-dec-2), once the participant approves it.
