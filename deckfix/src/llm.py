@@ -116,6 +116,12 @@ def find_endpoint(model: str) -> Endpoint | None:
     """The OpenAI-compatible endpoint for a model name, or None for a Gemini API model."""
     if model in ENDPOINTS:
         return ENDPOINTS[model]
+    if model.startswith("gemini") and os.environ.get("GEMINI_VIA_OPENROUTER") == "1":
+        # the same Gemini model through OpenRouter's paid Google endpoints, Vertex first; JSON mode as in the
+        # native call. For prompts the free AI Studio tier keeps refusing with 503.
+        return Endpoint("https://openrouter.ai/api/v1", f"google/{model}", "OPENROUTER_API_KEY",
+                        {"response_format": {"type": "json_object"},
+                         "provider": {"order": ["google-vertex", "google-ai-studio"]}})
     if model.startswith(VLLM_PREFIX):
         return Endpoint(os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1"), model[len(VLLM_PREFIX):],
                         "VLLM_API_KEY", {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True},

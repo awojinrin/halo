@@ -1539,15 +1539,14 @@
    "fault_class": null,
    "diagnosis": null,
    "edits": [],
-   "parse_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "parse_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke"
   },
   "raw": "",
   "usage": {},
   "latency": 0,
-  "api_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "api_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke",
   "attempts": [
-   "503",
-   "503"
+   "402"
   ],
   "class_correct": false,
   "false_alarm": false,
@@ -1675,15 +1674,14 @@
    "fault_class": null,
    "diagnosis": null,
    "edits": [],
-   "parse_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "parse_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke"
   },
   "raw": "",
   "usage": {},
   "latency": 0,
-  "api_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "api_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke",
   "attempts": [
-   "503",
-   "503"
+   "402"
   ],
   "class_correct": false,
   "false_alarm": false,
@@ -2195,15 +2193,14 @@
    "fault_class": null,
    "diagnosis": null,
    "edits": [],
-   "parse_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "parse_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke"
   },
   "raw": "",
   "usage": {},
   "latency": 0,
-  "api_error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "api_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke",
   "attempts": [
-   "503",
-   "503"
+   "402"
   ],
   "class_correct": false,
   "false_alarm": false,
