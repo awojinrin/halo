@@ -95,6 +95,8 @@ class Endpoint:
     key_env: str            # env var holding the key; the key is never stored or logged
     extra: dict = field(default_factory=dict)  # provider-specific request fields
     key_required: bool = True
+    price: tuple[float, float, float] | None = None  # USD per 1M input, cached input, output tokens
+    limit_field: str = "max_tokens"  # OpenAI's reasoning models take max_completion_tokens
 
 
 # Base Nemotron 3.5 Lightning in thinking mode, sampled as NVIDIA's model card recommends. Unbounded thinking
@@ -115,6 +117,25 @@ ENDPOINTS = {
         "https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-lightning-30b-a3b", "NVIDIA_API_KEY",
         {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}, "reasoning_budget": REASONING_BUDGET}),
 }
+OPENROUTER = "https://openrouter.ai/api/v1"
+# OpenRouter reports each request's cost in its usage when asked; the cost estimate and the stop read it
+OPENROUTER_COST = {"usage": {"include": True}}
+ENDPOINTS |= {
+    # Open peers, sampled like base Lightning, on the highest-precision providers listed: no Qwen3.6 provider serves
+    # BF16, so FP8. Qwen gets Lightning's 16k thinking budget; GPT-OSS bounds its reasoning by effort instead.
+    "qwen3.6-35b-a3b": Endpoint(
+        OPENROUTER, "qwen/qwen3.6-35b-a3b", "OPENROUTER_API_KEY",
+        {**LIGHTNING_SAMPLING, "reasoning": {"enabled": True, "max_tokens": REASONING_BUDGET},
+         "provider": {"quantizations": ["fp8"]}, **OPENROUTER_COST}),
+    "gpt-oss-120b": Endpoint(
+        OPENROUTER, "openai/gpt-oss-120b", "OPENROUTER_API_KEY",
+        {**LIGHTNING_SAMPLING, "reasoning": {"effort": "high"}, "provider": {"quantizations": ["bf16"]},
+         **OPENROUTER_COST}),
+    # The frontier reference, hard tier only. Reasoning models take no sampling settings.
+    "gpt-6.2-astra": Endpoint(
+        "https://api.openai.com/v1", "gpt-6.2-astra", "OPENAI_API_KEY", {"reasoning_effort": "medium"},
+        price=(8.0, 0.4, 40.0), limit_field="max_completion_tokens"),
+}
 VLLM_PREFIX = "vllm-"  # vllm-<served-model-name>: a vLLM server at VLLM_BASE_URL (Modal, or a local trained model)
 NOTHINK = "-nothink"   # vllm-<served-model-name>-nothink: the same server with thinking off
 
@@ -131,9 +152,9 @@ def find_endpoint(model: str) -> Endpoint | None:
     if model.startswith("gemini") and os.environ.get("GEMINI_VIA_OPENROUTER") == "1":
         # the same Gemini model through OpenRouter's paid Google endpoints, Vertex first; JSON mode as in the
         # native call. For prompts the free AI Studio tier keeps refusing with 503.
-        return Endpoint("https://openrouter.ai/api/v1", f"google/{model}", "OPENROUTER_API_KEY",
+        return Endpoint(OPENROUTER, f"google/{model}", "OPENROUTER_API_KEY",
                         {"response_format": {"type": "json_object"},
-                         "provider": {"order": ["google-vertex", "google-ai-studio"]}})
+                         "provider": {"order": ["google-vertex", "google-ai-studio"]}, **OPENROUTER_COST})
     if is_self_hosted(model):
         served = model[len(VLLM_PREFIX):]
         thinking = ({"chat_template_kwargs": {"enable_thinking": False}} if served.endswith(NOTHINK) else
@@ -150,8 +171,23 @@ def request_settings(model: str) -> dict:
     if ep is None:
         return dict(route="gemini-api", model=model, maxOutputTokens=MAX_OUTPUT_TOKENS,
                     sampling="API default", responseMimeType=None if model.startswith("gemma") else "application/json")
-    return dict(route="vllm" if is_self_hosted(model) else ep.base_url, model=ep.model,
-                max_tokens=MAX_OUTPUT_TOKENS, **ep.extra)
+    return {"route": "vllm" if is_self_hosted(model) else ep.base_url, "model": ep.model,
+            ep.limit_field: MAX_OUTPUT_TOKENS, **ep.extra}
+
+
+def cost_usd(model: str, usage: dict) -> float | None:
+    """What one answer cost: OpenRouter's reported cost, else the endpoint's list price; None when unpriced
+    (the Gemini free tier, our own server)."""
+    raw = usage.get("openai") or {}
+    if raw.get("cost") is not None:
+        return float(raw["cost"])
+    ep = find_endpoint(model)
+    if ep is None or ep.price is None or not raw:
+        return None
+    cached = (raw.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+    p_in, p_cached, p_out = ep.price
+    return ((raw.get("prompt_tokens", 0) - cached) * p_in + cached * p_cached
+            + raw.get("completion_tokens", 0) * p_out) / 1e6
 
 
 class _FollowPolling(urllib.request.HTTPRedirectHandler):
@@ -192,7 +228,7 @@ def _openai_request(ep: Endpoint, prompt: str) -> tuple[str, dict, dict]:
     key = os.environ.get(ep.key_env)
     if ep.key_required and not key:
         raise SystemExit(f"{ep.key_env} is not set: export it before asking {ep.model} at {ep.base_url}.")
-    body = {"model": ep.model, "max_tokens": MAX_OUTPUT_TOKENS, **ep.extra,
+    body = {"model": ep.model, ep.limit_field: MAX_OUTPUT_TOKENS, **ep.extra,
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
     return ep.base_url.rstrip("/") + "/chat/completions", body, ({"Authorization": f"Bearer {key}"} if key else {})
 
@@ -233,7 +269,8 @@ def call(model: str, prompt: str, retries: int = 1) -> dict:
         try:
             text, usage = answer(_post(url, body, headers))
             attempts.append("200")
-            return dict(text=text, usage=usage, latency=round(time.time() - t0, 1), error=None, attempts=attempts)
+            return dict(text=text, usage=usage, latency=round(time.time() - t0, 1), error=None, attempts=attempts,
+                        route=ep.base_url if ep else "gemini-api")
         except urllib.error.HTTPError as ex:
             raw = ex.read().decode(errors="replace")
             # keep which quota ran out and when to retry, not just the generic first line

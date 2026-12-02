@@ -31,7 +31,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
   - stop and report if the estimate is over $2.
 - Keep the answer cache (`results/raw/`). Stop at once on a 402, a daily cap, or 3 errors in a row. Never retry blindly.
 - Develop and debug against the free NVIDIA endpoint (NVFP4) or the fake server. Spend OpenRouter credit only on numbers we report.
-- Gemini Flash: free tier first (20 requests a day, resets 2 AM Central, one `resume` a day). OpenRouter only for what is left on Dec 6.
+- Hosted baselines go through paid endpoints when the cost is small, as time matters more than a dollar (decided Dec 2, replacing "Gemini free tier first, OpenRouter on Dec 6"). Gemini Flash runs through OpenRouter (`GEMINI_VIA_OPENROUTER=1`, same model, JSON mode and prompt), reusing any cached free-tier answer. Each row records its route.
+- Flash is evaluated once, on test and hard (OpenRouter key limit raised to $12 for it, Dec 2). The Dec 7 fresh batch uses the OpenAI frontier model, not Flash. What is left on the OpenRouter key after these runs is a buffer for re-runs: if a prompt or harness change touches test, re-grade the cached answers and re-ask the hard tier only. Peer re-runs or extra samples go to the Nebius or Baseten credits, not OpenRouter.
 - Frontier outputs are never training data. Training targets are the injectors' ground-truth fixes, and no training deck goes to a paid API.
 - Update the ledger after every paid batch.
 
@@ -48,6 +49,9 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 2 | Modal | Lightning on vLLM, test + hard, both modes, 64 in flight, first run: 20.3 H100-minutes (06:16:06 to 06:36:25 CST), stopped at 117/160 thinking answers by the 303 bug | about $1.40 at Dec 1's $0.069/min, paid by Modal credits |
 | Dec 2 | Modal | The same, resumed (approved): 12.5 H100-minutes (06:57:58 to 07:10:27 CST), the 40 thinking and 159 no-think answers left | about $0.86, paid by Modal credits |
 | Dec 2 | Local (WSL) | Rationale build and test, SFT files | $0 |
+| Dec 2 | Modal | SFT smoke: 1-H100 doctor (driver and imports; most of the 7 min was the CPU image build), a CPU config check, and a first 8xH100 launch that failed at import in under a minute | about $0.65, paid by Modal credits |
+| Dec 2 | Modal | SFT smoke on 8xH100: 14 LoRA steps, folded save; launch 09:44:23, exit 09:51:54 CST (about 6 min of container) | about $3.5-4.2 at about $0.56/min, paid by Modal credits |
+| Dec 2 | Modal | Serving the smoke checkpoint on one H100 for 3 cases: 4 min (09:52:12 to 09:56:24 CST) | about $0.28, paid by Modal credits |
 | | | OpenRouter total (key usage) | $0.0572 |
 
 ## Where to query base Nemotron 3.5 Lightning
@@ -169,6 +173,21 @@ Cost and time:
 Harness fixes found by this run:
 - Modal's proxy answers a request older than 150 s with a 303 to a result URL. The client now follows it for as long as the request runs; urllib's default failed every request over 750 s.
 - A model's `replace` body given as a list crashed grading. A malformed edit field is now skipped and logged, like other malformed edits.
+
+## LoRA SFT smoke on Modal, Dec 2
+
+The whole SFT path runs on Modal: train, save, serve, grade. `deckfix/sft_modal.py` runs Halo's `nemotron-3.5-lightning-ep8-lora.yaml` recipe (`deckfix/sft/smoke-lora.yaml`, smoke changes marked) on one 8xH100 node, on Halo's `hopper-1.3.0` image with this branch's `halo/` and `scripts/` in place of the image's copy (`uv.lock` is unchanged since 1.3.0).
+
+- **Feasibility.** A 1-H100 doctor: x86_64, driver 620.70 (R580+ needed), SM90, torch 2.11 with CUDA 13; DeepEP, FA2, FA3, causal-conv1d and the merged `halo` import. Modal gave an 8xH100 node with no wait. `nvidia-smi topo -m` cannot run in Modal's sandbox, and NCCL's EFA plugin warns that it has no RDMA network, which one node does not use. A CPU check parses the YAML and imports the training script before any GPU starts; it would have caught the first launch's failure (Modal's protobuf on `PYTHONPATH` broke wandb's import), which Halo's processes now run without.
+- **Data.** 300 rows drawn from `sft/rationale/train.jsonl` (`sft.py subset 300`), rendered with Lightning's own template. Every row extends the thinking-off generation prompt (`<|im_start|>assistant\n<think></think>`), so the loss covers `<think></think>`, the JSON and `<|im_end|>`, and nothing before it. Whole rows: median 2,802 tokens, p95 2,990, max 3,299 on the subset; median 2,797, p95 2,996, max 4,491 over all 3,998 train rows, against the recipe's 16,384. The trained part has a median of 250 tokens and a maximum of 641.
+- **Run.** ep8, LoRA r=32 on attention, Mamba and expert projections, packing at 16,384, 8 packed rows a step, 14 steps (two epochs), cosine LR from 1e-4 after 2 warmup steps, FA3. Loss by step: 1.356, 1.627, 1.567, 1.189, 0.984, 0.869, 0.758, 0.769, 0.643, 0.690, 0.629, 0.569, 0.544, 0.614 (token accuracy 0.77 to 0.86). 2.6 s a step, 5,775 tokens/s per rank; rank 0 peaked at 33.1 GiB allocated and 45.7 GiB reserved. The model loaded in about 3 minutes from the `deckfix-hf-cache` volume.
+- **Save.** One folded save (`merge_expert_lora_on_save`) to the `deckfix-ckpt` volume: 6,243 tensors, 63.2 GB streamed in about 80 s, plus the resume adapter. It never touches git.
+- **Serve.** `serve_modal.py` with `DECKFIX_SERVE_CKPT=lightning-lora-smoke/checkpoint-14` served it on one H100, healthy after 221 s. `pilot.py eval vllm-lightning-smoke-nothink --ids ...` asked 3 test cases with thinking off. All three answers open with the `"rationale"` key, so the training reached the served weights. None is a real result: the healthy deck scores valid only because its JSON did not parse (an unparseable answer edits nothing), and the two faulty decks were called healthy, one with its verdict nested under an `"output"` key.
+- **Cost.** About 6 min of 8xH100 for the run and 4 min of one H100 for serving: about $4-5 with the failed launch and the doctor (ledger). Modal's billing page has the exact figure.
+
+Full SFT on about 4,000 rows at the measured rate: 11.2M tokens an epoch at 46,000 tokens/s across the node is about 4 minutes of training an epoch. With 3 minutes of load, 1.5 of save and 1-2 of start, one epoch is about 10 minutes (about $6) and three epochs about 18 minutes (about $10), plus serving for the eval.
+
+Harness gap seen here: an unparseable answer on a healthy deck counts as no false alarm, since it edits nothing. The comparison table reports unparseable answers beside each rate; a stricter healthy metric would require a parsed `healthy` verdict.
 
 ## Upstream merge, Dec 2
 

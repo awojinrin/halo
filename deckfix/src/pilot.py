@@ -6,6 +6,7 @@
   python pilot.py eval MODEL [...]  ask a model to audit/repair each case, apply its edits, grade them
         [--split test,hard]         the frozen dataset splits instead of the 33 pilot cases
         [--concurrency N]           N requests in flight, self-hosted vllm-* routes only
+        [--ids ID,...]              only these cases (a plumbing check)
   python pilot.py resume MODEL ...  re-ask only the cases that hit API errors (same options)
   python pilot.py regrade MODEL ... re-score stored answers with the current harness (no API calls; --split)
   python pilot.py check [CASE ...]  grade every case's ground-truth fix; all must pass (no API calls)
@@ -207,7 +208,10 @@ def ask(model: str, case: dict) -> dict:
 def grade_answer(model: str, case: dict, resp: dict) -> dict:
     ans = llm.parse_answer(resp["text"]) if not resp["error"] else dict(
         verdict=None, fault_class=None, diagnosis=None, edits=[], parse_error=resp["error"])
-    return score(model, case, ans, resp) | dict(settings=llm.request_settings(model))
+    # route: where the cached answer came from, which can differ from today's settings (a Gemini answer from the free
+    # tier or from OpenRouter, the same model either way); answers cached before it was recorded have none
+    return score(model, case, ans, resp) | dict(settings=llm.request_settings(model), route=resp.get("route"),
+                                                cost_usd=llm.cost_usd(model, resp.get("usage") or {}))
 
 
 def eval_case(model: str, case: dict) -> dict:
@@ -261,6 +265,44 @@ def _gpu_spend() -> tuple[float, float, float] | None:
 def _out_tokens(resp: dict) -> int:
     u = resp.get("usage") or {}
     return u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
+
+
+# A hosted batch stops before it starts when its estimate is over this, and as soon as its spend reaches it
+API_MAX_USD = float(os.environ.get("DECKFIX_API_MAX_USD", "2"))
+
+
+def _eval_hosted(model: str, cs: list[dict], done: dict, save) -> str | None:
+    """One hosted model's cases, one request at a time. The first answer the API is paid for is the smoke: its cost
+    times the cases still uncached is the estimate, and the batch stops there if that is over API_MAX_USD. Returns
+    why it stopped early, or None."""
+    errors_in_row, spent, smoked = 0, 0.0, False
+    for i, c in enumerate(cs, 1):
+        fresh = not (RAW / model / f"{c['id']}.json").exists()
+        r = eval_case(model, c)  # sequential: a grading error stops the run after one call, not many
+        done[c["id"]] = r
+        save(model)
+        cost = (r.get("cost_usd") or 0.0) if fresh else 0.0
+        spent += cost
+        status = ("API error " + r["api_error"][:150]) if r["api_error"] else ("valid" if r["valid"] else "not valid")
+        print(f"  [{i}/{len(cs)}] {c['id']}: {status} (attempts {r.get('attempts')}, {_out_tokens(r)} out tokens, "
+              f"${cost:.4f})", flush=True)
+        errors_in_row = errors_in_row + 1 if r["api_error"] else 0
+        stop = _stop_reason(r["api_error"], errors_in_row)
+        if fresh and not r["api_error"] and not smoked:
+            smoked = True
+            left = sum(not (RAW / model / f"{x['id']}.json").exists() for x in cs[i:])
+            total = spent + cost * left
+            print(f"{model}: smoke cost ${cost:.4f} ({r['usage'].get('promptTokenCount', 0):,} in, {_out_tokens(r):,} "
+                  f"out); estimate ${total:.2f} for {left} more cases (cap ${API_MAX_USD:.2f})", flush=True)
+            if total > API_MAX_USD:
+                stop = f"the estimate ${total:.2f} is over the ${API_MAX_USD:.2f} cap"
+        if not stop and spent >= API_MAX_USD:
+            stop = f"spend reached the ${API_MAX_USD:.2f} cap"
+        if stop:
+            print(f"{model}: {stop}, stopping. {len(cs) - i} cases left; ${spent:.4f} spent.", flush=True)
+            return stop
+    print(f"{model}: ${spent:.4f} spent on {len(cs)} cases", flush=True)
+    return None
 
 
 def _eval_concurrent(todo: dict[str, list[dict]], done: dict[str, dict], save, n: int) -> str | None:
@@ -328,13 +370,19 @@ def _eval_concurrent(todo: dict[str, list[dict]], done: dict[str, dict], save, n
     return stop or None
 
 
-def cmd_eval(models: list[str], splits: list[str] | None = None, concurrency: int = 1, resume: bool = False) -> None:
+def cmd_eval(models: list[str], splits: list[str] | None = None, concurrency: int = 1, resume: bool = False,
+             ids: list[str] | None = None) -> None:
     """Ask each model about every case. With resume, only cases that hit an API error (or are missing) are re-asked.
     concurrency > 1 is for self-hosted routes only: hosted quotas and caps must stop a batch at once."""
     if concurrency > 1 and not all(llm.is_self_hosted(m) for m in models):
         raise SystemExit(f"--concurrency is for {llm.VLLM_PREFIX}* routes only; hosted routes run one at a time")
     sim.require_opm()  # grading needs the opm summary reader: fail before spending any API quota
     cases = load_cases(splits)
+    if ids:
+        missing = sorted(set(ids) - set(cases))
+        if missing:
+            raise SystemExit(f"no such case: {', '.join(missing)}")
+        cases = {cid: cases[cid] for cid in ids}
     todo, done = {}, {}
     for model in models:
         path = results_path(model, splits)
@@ -362,19 +410,7 @@ def cmd_eval(models: list[str], splits: list[str] | None = None, concurrency: in
         stopped = _eval_concurrent({m: cs for m, cs in todo.items() if cs}, done, save, concurrency)
     else:
         for model, cs in todo.items():
-            errors_in_row = 0
-            for i, c in enumerate(cs, 1):
-                r = eval_case(model, c)  # sequential: a grading error stops the run after one call, not many
-                done[model][c["id"]] = r
-                save(model)
-                status = ("API error " + r["api_error"][:150]) if r["api_error"] else ("valid" if r["valid"] else "not valid")
-                print(f"  [{i}/{len(cs)}] {c['id']}: {status} (attempts {r.get('attempts')})", flush=True)
-                errors_in_row = errors_in_row + 1 if r["api_error"] else 0
-                stop = _stop_reason(r["api_error"], errors_in_row)
-                if stop:
-                    print(f"{model}: {stop}, stopping. {len(cs) - i} cases left.")
-                    stopped = stop
-                    break
+            stopped = _eval_hosted(model, cs, done[model], save) or stopped
     for model in models:
         rows = [done[model][cid] for cid in cases if cid in done[model]]
         if rows:
@@ -490,6 +526,7 @@ def _eval_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("models", nargs="+")
     p.add_argument("--split", help="comma-separated dataset splits (test,hard); default: the 33 pilot cases")
     p.add_argument("--concurrency", type=int, default=1, help=f"requests in flight, {llm.VLLM_PREFIX}* routes only")
+    p.add_argument("--ids", help="comma-separated case ids: ask only these (a plumbing check, not a reported number)")
     a = p.parse_args(argv)
     a.splits = a.split.split(",") if a.split else None
     return a
@@ -503,7 +540,7 @@ if __name__ == "__main__":
         cmd_cases()
     elif cmd in ("eval", "resume"):
         a = _eval_args(sys.argv[2:])
-        cmd_eval(a.models, a.splits, a.concurrency, resume=cmd == "resume")
+        cmd_eval(a.models, a.splits, a.concurrency, resume=cmd == "resume", ids=a.ids.split(",") if a.ids else None)
     elif cmd == "regrade":
         a = _eval_args(sys.argv[2:])
         cmd_regrade(a.models, a.splits)

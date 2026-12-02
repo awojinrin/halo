@@ -1,4 +1,7 @@
-"""Serve base Nemotron 3.5 Lightning (BF16) with vLLM on one Modal H100, for `pilot.py eval vllm-lightning-base`.
+"""Serve Nemotron 3.5 Lightning (BF16) with vLLM on one Modal H100, for `pilot.py eval vllm-lightning-base`.
+
+The base release by default. DECKFIX_SERVE_CKPT=<dir on the deckfix-ckpt volume> serves a trained checkpoint instead,
+under DECKFIX_SERVED_NAME, with the release's tokenizer.
 
 Runs Halo's published vLLM image with the Nemotron-H serving flags, so the server enforces `thinking_token_budget`.
 `modal serve serve_modal.py` keeps it up only while the command runs; the server takes requests with VLLM_API_KEY.
@@ -11,8 +14,10 @@ import threading
 
 import modal
 
-MODEL = "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
-SERVED_NAME = "lightning-base"
+BASE = "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+CKPT = os.environ.get("DECKFIX_SERVE_CKPT", "")
+MODEL = f"/ckpt/{CKPT}" if CKPT else BASE
+SERVED_NAME = os.environ.get("DECKFIX_SERVED_NAME", "lightning-base")
 PORT = 8000
 MAX_MODEL_LEN = 40960  # a ~3k-token prompt plus the 32,768-token output cap
 MAX_NUM_SEQS = 64
@@ -27,21 +32,24 @@ image = (
     # The runtime's packages go in their own folder so they never replace a package vLLM was built against.
     .run_commands('command -v python || ln -s "$(command -v python3)" /usr/local/bin/python',
                   f"python -m pip install --no-cache-dir --target {MODAL_DEPS} modal=={modal.__version__}")
-    .env({"HF_HOME": "/hf", "PYTHONPATH": f"{VLLM_PYTHONPATH}:{MODAL_DEPS}"})
+    # the container reads what to serve from here, as it does not see the launching shell's environment
+    .env({"HF_HOME": "/hf", "PYTHONPATH": f"{VLLM_PYTHONPATH}:{MODAL_DEPS}", "DECKFIX_SERVE_CKPT": CKPT,
+          "DECKFIX_SERVED_NAME": SERVED_NAME})
 )
 hf_cache = modal.Volume.from_name("deckfix-hf-cache", create_if_missing=True)
+ckpt = modal.Volume.from_name("deckfix-ckpt", create_if_missing=True)
 app = modal.App("deckfix-vllm")
 
 
 # max_containers=1 and max_inputs=MAX_NUM_SEQS: requests past vLLM's batch queue on the one H100 instead of starting
 # a second one. timeout bounds each request; scaledown_window stops an idle container.
-@app.function(image=image, gpu="H100", volumes={"/hf": hf_cache}, timeout=1200, scaledown_window=120,
+@app.function(image=image, gpu="H100", volumes={"/hf": hf_cache, "/ckpt": ckpt}, timeout=1200, scaledown_window=120,
               max_containers=1, secrets=[modal.Secret.from_local_environ(["VLLM_API_KEY"])])
 @modal.concurrent(max_inputs=MAX_NUM_SEQS)
 @modal.web_server(port=PORT, startup_timeout=1800)
 def serve() -> None:
     proc = subprocess.Popen([
-        "vllm", "serve", MODEL, "--served-model-name", SERVED_NAME, "--host", "0.0.0.0", "--port", str(PORT),
+        "vllm", "serve", MODEL, "--served-model-name", SERVED_NAME, "--tokenizer", BASE, "--host", "0.0.0.0", "--port", str(PORT),
         "--moe-backend", "triton", "--reasoning-parser", "nemotron_v3", "--mamba-ssm-cache-dtype", "float32",
         "--max-model-len", str(MAX_MODEL_LEN), "--gpu-memory-utilization", "0.92",
         # each decode sequence holds one Mamba cache block, and one H100 fits 919 beside the weights

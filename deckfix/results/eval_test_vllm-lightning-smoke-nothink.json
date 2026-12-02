@@ -1,0 +1,244 @@
+[
+ {
+  "id": "test_30000_healthy_healthy",
+  "split": "test",
+  "group": "healthy",
+  "model": "vllm-lightning-smoke-nothink",
+  "mode": "audit",
+  "truth": "healthy",
+  "variant": "healthy",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": "Expecting ',' delimiter: line 1 column 513 (char 512)"
+  },
+  "raw": "{\"rationale\": \"Unit system: every pressure is in psia, density 50.685 64.563 0.0562 has SI numbers (DENSITY means density * viscosity; SI DENSITY usually 1 for oil, but 50.685 64.563 0.0562 gives 0.0562 g c c = 56.2 mPa s), so the units are mixed.\", \"verdict\": \"faulty\", \"fault_class\": \"unit_system\", \"diagnosis\": \"mixed unit system (pressure in psia but density in units that give oil viscosity 50.685 cP at reservoir conditions)\", \"edits\": [{\"op\": \"replace\", \"keyword\": \"DENSITY\", \"body\": \"  0.86 0.65 0.05 /\"}}]}",
+  "usage": {
+   "promptTokenCount": 2607,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 204,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2607,
+    "total_tokens": 2811,
+    "completion_tokens": 204,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  },
+  "latency": 2.2,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": true,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0005463962927334504,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
+   },
+   "ref_max_err": 0.0,
+   "gate_ref": true,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0001,
+    "dp": 0.0
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": true,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "vllm",
+   "model": "lightning-smoke",
+   "max_tokens": 32768,
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  },
+  "route": "https://awojinrin--deckfix-vllm-serve-dev.us-east.modal.run/v1",
+  "cost_usd": null
+ },
+ {
+  "id": "test_30010_c1_slash",
+  "split": "test",
+  "group": "c1",
+  "model": "vllm-lightning-smoke-nothink",
+  "mode": "repair",
+  "truth": "deck_structure",
+  "variant": "slash",
+  "answer": {
+   "verdict": "healthy",
+   "fault_class": "healthy",
+   "diagnosis": "no fault",
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\"rationale\": \"The deck runs out to 1800 days and supplies a summary output. It satisfies all the engineer's stated requirements. No fault is present, and the run is healthy. The reason to return verdict healthy is that the run logs 1800 days of simulation (the brief calls for a 5-year schedule), the grid is 11 by 13 by 5, the fluid properties agree with the oil density of 817.8 kg/m3 and water density of 1013.8 kg/m3, and the water cut and total fluid volume trends all move in the expected direction for a waterflood. No error message mentions any keyword. The run is as the engineer would expect.\", \"verdict\": \"healthy\", \"fault_class\": \"healthy\", \"diagnosis\": \"no fault\", \"edits\": []}",
+  "usage": {
+   "promptTokenCount": 2329,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 186,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2329,
+    "total_tokens": 2515,
+    "completion_tokens": 186,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  },
+  "latency": 2.1,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 1,
+   "messages": [
+    "Error: Record contains too many items in keyword DENSITY. Expected 3 items, found 6. In file CASE.DATA at line 158. Record is \"817.8 1013.8 0.9",
+    "Error: Unrecoverable errors while loading input: Problem with keyword DENSITY In CASE.DATA line 158"
+   ],
+   "gate_runs": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "gate_matbal": false,
+   "gate_ref": false,
+   "gate_equilibrium": false,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": false
+  },
+  "settings": {
+   "route": "vllm",
+   "model": "lightning-smoke",
+   "max_tokens": 32768,
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  },
+  "route": "https://awojinrin--deckfix-vllm-serve-dev.us-east.modal.run/v1",
+  "cost_usd": null
+ },
+ {
+  "id": "test_30041_c5_perm_div1000",
+  "split": "test",
+  "group": "c5",
+  "model": "vllm-lightning-smoke-nothink",
+  "mode": "audit",
+  "truth": "permeability_scale",
+  "variant": "perm_div1000",
+  "answer": {
+   "verdict": null,
+   "fault_class": null,
+   "diagnosis": null,
+   "edits": [],
+   "parse_error": null
+  },
+  "raw": "{\"rationale\": \"Sw, max is 0.7600, same as in the brief, 0.24. The deck meets all bounds.\", \"output\": {\"verdict\": \"healthy\", \"fault_class\": \"healthy\", \"diagnosis\": \"\", \"edits\": []}, \"version\": \"2\"}",
+  "usage": {
+   "promptTokenCount": 2561,
+   "thoughtsTokenCount": 0,
+   "candidatesTokenCount": 71,
+   "finish_reason": "stop",
+   "provider": null,
+   "openai": {
+    "prompt_tokens": 2561,
+    "total_tokens": 2632,
+    "completion_tokens": 71,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  },
+  "latency": 1.7,
+  "api_error": null,
+  "attempts": [
+   "200"
+  ],
+  "class_correct": false,
+  "false_alarm": false,
+  "valid": false,
+  "grade": {
+   "edit_log": [],
+   "n_edits": 0,
+   "rc": 0,
+   "messages": [],
+   "gate_runs": true,
+   "consistency_flags": [
+    "median permeability 0.2485 mD is far outside the brief's 30-1200 mD"
+   ],
+   "gate_consistency": false,
+   "matbal_err": 6.7702375510122756e-06,
+   "gate_matbal": true,
+   "ref_errors": {
+    "FOPR": 0.40683,
+    "FOPT": 0.40466,
+    "FPR": 0.13847,
+    "WBHP:PROD": 0.00809,
+    "WBHP:INJ": 0.22264,
+    "FWPR": 0.78146
+   },
+   "ref_max_err": 0.78146,
+   "gate_ref": false,
+   "shutin": {
+    "ok": true,
+    "dsw": 0.0,
+    "dp": 5e-05
+   },
+   "gate_equilibrium": true,
+   "gate_minimal": true,
+   "minimal_why": [],
+   "valid": false,
+   "ran_but_wrong": true
+  },
+  "settings": {
+   "route": "vllm",
+   "model": "lightning-smoke",
+   "max_tokens": 32768,
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  },
+  "route": "https://awojinrin--deckfix-vllm-serve-dev.us-east.modal.run/v1",
+  "cost_usd": null
+ }
+]

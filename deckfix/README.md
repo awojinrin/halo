@@ -31,6 +31,7 @@ Run these from `deckfix/src` inside WSL:
 GEMINI_API_KEY=... ~/.venvs/halo/bin/python pilot.py eval gemini-3.8-flash gemma-4-26b-a4b-it
 OPENROUTER_API_KEY=... ~/.venvs/halo/bin/python pilot.py eval nemotron-3.5-lightning
 ~/.venvs/halo/bin/python summarize.py gemini-3.8-flash nemotron-3.5-lightning   # one comparison table
+~/.venvs/halo/bin/python summarize.py --split test,hard vllm-lightning-base qwen3.6-35b-a3b   # per split, to results/comparison_test+hard.md
 ```
 
 From Windows Git Bash, run `export WSLENV=GEMINI_API_KEY:OPENROUTER_API_KEY:NVIDIA_API_KEY` first to pass the keys through to WSL. Keys come from environment variables only.
@@ -88,19 +89,34 @@ PYTHONPATH=<dir with tokenizers> ~/.venvs/halo/bin/python sft.py stats train val
 | `nemotron-3.5-lightning` | OpenRouter `nvidia/nemotron-3.5-lightning` | `OPENROUTER_API_KEY` | Pinned to BF16 providers, thinking on |
 | `nemotron-3.5-lightning-nim` | build.nvidia.com `nvidia/nemotron-3.5-lightning-30b-a3b` | `NVIDIA_API_KEY` | Free trial endpoint, serves the NVFP4 checkpoint |
 | `nemotron-3.5-lightning-nothink` | OpenRouter, as above | `OPENROUTER_API_KEY` | Thinking off |
+| `qwen3.6-35b-a3b` | OpenRouter `qwen/qwen3.6-35b-a3b` | `OPENROUTER_API_KEY` | Open peer; FP8 providers (none serves BF16), thinking with a 16,384 budget, Lightning's sampling |
+| `gpt-oss-120b` | OpenRouter `openai/gpt-oss-120b` | `OPENROUTER_API_KEY` | Open peer; BF16 providers, reasoning effort `high`, Lightning's sampling |
+| `gpt-6.2-astra` | OpenAI `gpt-6.2-astra` | `OPENAI_API_KEY` | Frontier reference, hard tier only; reasoning effort `medium`, API-default sampling, priced from OpenAI's list |
 | `vllm-<served-name>` | vLLM at `VLLM_BASE_URL` (default `http://localhost:8000/v1`) | `VLLM_API_KEY`, optional | Sends `thinking_token_budget` 16,384, which the server enforces |
 | `vllm-<served-name>-nothink` | the same server | as above | Thinking off |
 | anything else | Gemini API | `GEMINI_API_KEY` | Gemma models go through the same API |
 
 Lightning is sampled in thinking mode at temperature 1.0 and top-p 0.95, as NVIDIA's model card recommends. Each request may produce up to 32,768 tokens. OpenRouter's BF16 providers ignore a reasoning budget, so unbounded thinking can use the whole cap without answering. Every result row records its request settings (`settings`).
 
-`eval --split test,hard` runs the frozen splits instead of the 33 pilot cases, after checking every case file against its manifest. Results go to `results/eval_<splits>_<model>.{json,md}`. Hosted routes ask one case at a time and stop on a daily cap, an HTTP 402 or 3 errors in a row. `--concurrency N` is for `vllm-*` routes only: it keeps N requests in flight and grades answers with OPM in a process pool as they arrive. Every answer is cached in `results/raw/` as it arrives, so `resume` asks only what is left.
+`eval --split test,hard` runs the frozen splits instead of the 33 pilot cases, after checking every case file against its manifest. Results go to `results/eval_<splits>_<model>.{json,md}`. Hosted routes ask one case at a time and stop on a daily cap, an HTTP 402 or 3 errors in a row. The first answer a hosted run pays for is its smoke: its cost times the cases still uncached is the estimate, and the run stops there if the estimate is over `DECKFIX_API_MAX_USD` (default $2), or later once its spend reaches it. Each row records its cost (`cost_usd`), from OpenRouter's reported cost or the endpoint's list price. `--concurrency N` is for `vllm-*` routes only: it keeps N requests in flight and grades answers with OPM in a process pool as they arrive. Every answer is cached in `results/raw/` as it arrives, so `resume` asks only what is left.
 
 To serve base Lightning in BF16 yourself, `serve_modal.py` runs it with vLLM on one Modal H100, on Halo's published vLLM image. It runs at most one container, which takes 64 requests at once and exits after 32 minutes. `modal_eval.sh` starts it, runs `pilot.py` against it and stops the app on exit. It meters GPU spend from launch: `pilot.py` sends one smoke request per model, prints an estimate and stops if the estimate is over `DECKFIX_GPU_MAX_USD` (default $2), and the run is killed when the spend reaches it. Run it inside WSL from `deckfix/`, with Modal signed in:
 
 ```bash
 bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink --split test,hard --concurrency 64
 ```
+
+## Training on Modal
+
+`sft_modal.py` runs Halo's LoRA SFT on one 8xH100 Modal node, on Halo's published Hopper image with this repo's `halo/` and `scripts/` in place of the image's copy. Base weights come from the `deckfix-hf-cache` volume and checkpoints go to the `deckfix-ckpt` volume, never to git. Run inside WSL from `deckfix/`:
+
+```bash
+~/.venvs/halo/bin/modal run sft_modal.py::doctor           # one H100: arch, driver R580+, the image's GPU stack
+DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::check_config   # CPU: parse the YAML, import the script
+DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::train          # 8xH100, hard timeout 25 min
+```
+
+`DECKFIX_SFT_CONFIG` picks the YAML (default `sft/smoke-lora.yaml`, the pipeline smoke). The recipe folds its adapters into each save, so a checkpoint is servable as it is: `DECKFIX_SERVE_CKPT=<dir on the volume> DECKFIX_SERVED_NAME=<name> bash modal_eval.sh eval vllm-<name>-nothink --split test --ids <id,...>` serves it and asks the given cases.
 
 ## Files
 
@@ -113,7 +129,8 @@ bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink --split 
 | `src/audit.py` | Shortcut audit of the splits: value diversity, a train-only lookup baseline graded with OPM Flow, overlap and near-duplicate checks, brief facts; writes `splits/audit.json` |
 | `src/rationale.py` | Builds each SFT target's rationale from checks on what the prompt shows |
 | `src/test_rationale.py` | Checks every rationale's numbers against its prompt, and that the eval prompt is unchanged |
-| `src/sft.py` | Writes the SFT files, with and without the rationale, and their length stats |
+| `src/sft.py` | Writes the SFT files, with and without the rationale, a seeded subset, and their length stats with Lightning's chat template |
+| `sft_modal.py`, `sft/` | LoRA SFT on a Modal 8xH100 node, and its configs |
 | `splits/` | Split manifests, the audit report and the SFT file manifest (`sft.json`) |
 | `src/sim.py` | Runs `flow`, collects log messages and summary vectors, and builds the shut-in (no wells) variant |
 | `src/grade.py` | The six gates: runs, consistency, material balance, equilibrium, reference match, minimality |
