@@ -1,23 +1,23 @@
 # Base Nemotron 3.5 Lightning vs the pilot models (33 cases)
 
-`nemotron-3.5-lightning-nothink`: OpenRouter, BF16 providers, thinking off. `vllm-lightning-base`: the BF16 release on vLLM (one Modal H100), thinking on with a 16,384-token budget the server enforces. Both sample at temperature 1.0 and top-p 0.95, one answer per case. Gemini left 4 silent cases unanswered (API errors), so its silent rates are out of 16.
+`nemotron-3.5-lightning-nothink`: OpenRouter, BF16 providers, thinking off. `vllm-lightning-base`: the BF16 release on vLLM (one Modal H100), thinking on with a 16,384-token budget the server enforces. Both sample at temperature 1.0 and top-p 0.95, one answer per case. Gemini answered 29 cases through the free Gemini API; three that the free tier refused with HTTP 503 on every attempt were answered through OpenRouter's paid Google endpoint (`GEMINI_VIA_OPENROUTER=1`), with the same model and JSON mode.
 
 ```
 | Metric | gemini-3.8-flash | gemma-4-26b-a4b-it | nemotron-3.5-lightning-nothink | vllm-lightning-base |
 |---|---|---|---|---|
-| Cases answered | 29/33 | 33/33 | 33/33 | 33/33 |
-| Silent faults: valid fix (one shot) | 16/16 | 4/20 | 0/20 | 2/20 |
-| Silent faults: edited, ran, still wrong | 0/16 | 11/20 | 11/20 | 14/20 |
-| Silent faults: called healthy | 0/16 | 0/20 | 0/20 | 0/20 |
-| Silent faults: right class | 16/16 | 8/20 | 0/20 | 3/20 |
+| Cases answered | 33/33 | 33/33 | 33/33 | 33/33 |
+| Silent faults: valid fix (one shot) | 20/20 | 4/20 | 0/20 | 2/20 |
+| Silent faults: edited, ran, still wrong | 0/20 | 11/20 | 11/20 | 14/20 |
+| Silent faults: called healthy | 0/20 | 0/20 | 0/20 | 0/20 |
+| Silent faults: right class | 20/20 | 8/20 | 0/20 | 3/20 |
 | Pilot-found silent faults: valid fix | 4/4 | 1/4 | 0/4 | 0/4 |
 | Crash faults: valid fix | 3/3 | 3/3 | 0/3 | 2/3 |
 | Healthy decks: false alarms | 0/5 | 5/5 | 5/5 | 4/5 |
 | API errors / unparseable answers | 0 / 0 | 0 / 1 | 0 / 2 | 0 / 1 |
-| Tokens in / out (answered) | 72k / 106k | 81k / 490k | 83k / 40k | 83k / 529k |
+| Tokens in / out (answered) | 81k / 115k | 81k / 490k | 83k / 40k | 83k / 529k |
 
 Per silent class (valid / n):
-  gemini-3.8-flash: contact_depth 3/3, convergence 2/2, fluid_density 2/2, grid_and_wells 2/2, permeability_scale 3/3, unit_system 4/4, viscosity_scale 4/4
+  gemini-3.8-flash: contact_depth 4/4, convergence 2/2, fluid_density 4/4, grid_and_wells 2/2, permeability_scale 4/4, unit_system 4/4, viscosity_scale 4/4
   gemma-4-26b-a4b-it: contact_depth 0/4, convergence 0/2, fluid_density 1/4, grid_and_wells 1/2, permeability_scale 3/4, unit_system 0/4, viscosity_scale 0/4
   nemotron-3.5-lightning-nothink: contact_depth 0/4, convergence 0/2, fluid_density 0/4, grid_and_wells 0/2, permeability_scale 0/4, unit_system 0/4, viscosity_scale 0/4
   vllm-lightning-base: contact_depth 0/4, convergence 0/2, fluid_density 0/4, grid_and_wells 0/2, permeability_scale 2/4, unit_system 0/4, viscosity_scale 0/4

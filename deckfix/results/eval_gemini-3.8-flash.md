@@ -1,14 +1,14 @@
 ## gemini-3.8-flash
 
-- Answered: 30/33 (the rest hit API errors and are left out of every rate below)
-- Silent faults fixed (valid): 17/17
-- Silent faults, edited and ran but still wrong: 0/17
-- Silent faults, called healthy: 0/17
-- Silent fault class correct: 17/17
+- Answered: 33/33 (the rest hit API errors and are left out of every rate below)
+- Silent faults fixed (valid): 20/20
+- Silent faults, edited and ran but still wrong: 0/20
+- Silent faults, called healthy: 0/20
+- Silent fault class correct: 20/20
 - Pilot-found silent faults (wrapped completion, forced-through run) fixed: 4/4
 - Crash faults fixed (valid): 3/3
 - Healthy decks: false alarms 0/5
-- Tokens in/out: 74666/107522
+- Tokens in/out: 81520/115093
 
 | case | group | truth | model's class | verdict | valid | runs | ref err | diagnosis |
 |---|---|---|---|---|---|---|---|---|
@@ -33,15 +33,15 @@
 | c5_perm_div1000_106 | silent | permeability_scale | permeability_scale | faulty | yes | yes | 0.000 | Horizontal permeability was specified in Darcy instead of milliDarcy, resulting in values a factor of 1000 too low. |
 | c5_perm_div1000_108 | silent | permeability_scale | permeability_scale | faulty | yes | yes | 0.000 | Permeabilities were specified in Darcy instead of milliDarcy, underestimating reservoir permeability by a factor of 1000. |
 | c5_perm_x1000_107 | silent | permeability_scale | permeability_scale | faulty | yes | yes | 0.000 | Horizontal permeability was entered in microdarcy (30,000 to 600,000) rather than millidarcy (30 to 600 mD). |
-| c6_density_swap_109 | silent | fluid_density | None | None | no | yes | 0.413 | API error |
+| c6_density_swap_109 | silent | fluid_density | fluid_density | faulty | yes | yes | 0.000 | The surface densities of oil and water in the DENSITY keyword are inverted, making oil denser than water and filling the crest with water. |
 | c6_density_swap_110 | silent | fluid_density | fluid_density | faulty | yes | yes | 0.000 | Surface oil and water densities in the DENSITY keyword are inverted, making oil denser than water and causing the oil column to initialize a |
-| c6_density_swap_111 | silent | fluid_density | None | None | no | yes | 0.595 | API error |
+| c6_density_swap_111 | silent | fluid_density | fluid_density | faulty | yes | yes | 0.000 | The oil and water surface densities in the DENSITY keyword are inverted, making oil heavier than formation water. |
 | c6_density_swap_112 | silent | fluid_density | fluid_density | faulty | yes | yes | 0.000 | The surface densities of oil and water are inverted in the DENSITY keyword, causing water to segregate above oil. |
 | c7_oil_visc_pas_114 | silent | viscosity_scale | viscosity_scale | faulty | yes | yes | 0.000 | Oil viscosity in PVDO was entered in Pa·s instead of cP and is off by a factor of 1000. |
 | c7_oil_visc_pas_115 | silent | viscosity_scale | viscosity_scale | faulty | yes | yes | 0.000 | Oil viscosities in PVDO were provided in Pa·s instead of cP and are three orders of magnitude too low. |
 | c7_oil_visc_pas_116 | silent | viscosity_scale | viscosity_scale | faulty | yes | yes | 0.000 | Oil viscosities in PVDO were specified in Pa·s instead of cP and need to be scaled by 1000. |
 | c7_water_visc_pas_113 | silent | viscosity_scale | viscosity_scale | faulty | yes | yes | 0.000 | Water viscosity in PVTW was entered in Pa·s (0.000304) instead of cP (0.304), leading to an artificially low water viscosity by a factor of  |
 | c8_owc_elevation_117 | silent | contact_depth | contact_depth | faulty | yes | yes | 0.000 | The oil-water contact depth in EQUIL was set to a negative value (-2228.5 m), placing the contact above the reservoir top and initializing t |
-| c8_owc_wrong_unit_118 | silent | contact_depth | None | None | no | yes | 79.054 | API error |
+| c8_owc_wrong_unit_118 | silent | contact_depth | contact_depth | faulty | yes | yes | 0.000 | The water-oil contact depth in EQUIL was entered in feet (6040.03) instead of meters (1841.0), placing it far below the reservoir. |
 | c8_owc_wrong_unit_119 | silent | contact_depth | contact_depth | faulty | yes | yes | 0.012 | The oil-water contact depth in EQUIL was entered in feet (5577.1) instead of meters (1700), placing it thousands of meters below the reservo |
 | c8_owc_wrong_unit_120 | silent | contact_depth | contact_depth | faulty | yes | yes | 0.000 | The oil-water contact depth in EQUIL was entered in feet (5775.92 ft) instead of meters (1760.5 m), placing the contact far below the reserv |

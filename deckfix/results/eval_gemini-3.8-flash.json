@@ -1535,54 +1535,88 @@
   "truth": "fluid_density",
   "variant": "density_swap",
   "answer": {
-   "verdict": null,
-   "fault_class": null,
-   "diagnosis": null,
-   "edits": [],
-   "parse_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke"
+   "verdict": "faulty",
+   "fault_class": "fluid_density",
+   "diagnosis": "The surface densities of oil and water in the DENSITY keyword are inverted, making oil denser than water and filling the crest with water.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  865.2 1035.4 0.9 /"
+    }
+   ],
+   "parse_error": null
   },
-  "raw": "",
-  "usage": {},
-  "latency": 0,
-  "api_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke",
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"fluid_density\",\n  \"diagnosis\": \"The surface densities of oil and water in the DENSITY keyword are inverted, making oil denser than water and filling the crest with water.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"DENSITY\",\n      \"body\": \"  865.2 1035.4 0.9 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2293,
+   "thoughtsTokenCount": 4200,
+   "candidatesTokenCount": 116,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2293,
+    "completion_tokens": 4316,
+    "total_tokens": 6609,
+    "cost": 0.01790475,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.01790475,
+     "upstream_inference_prompt_cost": 0.00171975,
+     "upstream_inference_completions_cost": 0.016185
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4200,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 34.1,
+  "api_error": null,
   "attempts": [
-   "402"
+   "200"
   ],
-  "class_correct": false,
+  "class_correct": true,
   "false_alarm": false,
-  "valid": false,
+  "valid": true,
   "grade": {
-   "edit_log": [],
-   "n_edits": 0,
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
    "rc": 0,
    "messages": [],
    "gate_runs": true,
-   "consistency_flags": [
-    "oil density is not lower than water density"
-   ],
-   "gate_consistency": false,
-   "matbal_err": 0.0,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.00021774907583238678,
    "gate_matbal": true,
    "ref_errors": {
-    "FOPR": 0.30128,
-    "FOPT": 0.3954,
-    "FPR": 0.07973,
-    "WBHP:PROD": 0.41279,
-    "WBHP:INJ": 0.13235,
-    "FWPR": 0.11408
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
    },
-   "ref_max_err": 0.41279,
-   "gate_ref": false,
+   "ref_max_err": 0.0,
+   "gate_ref": true,
    "shutin": {
     "ok": true,
-    "dsw": 0.0,
+    "dsw": 0.0007,
     "dp": 0.0
    },
    "gate_equilibrium": true,
    "gate_minimal": true,
    "minimal_why": [],
-   "valid": false,
-   "ran_but_wrong": true
+   "valid": true,
+   "ran_but_wrong": false
   }
  },
  {
@@ -1670,54 +1704,88 @@
   "truth": "fluid_density",
   "variant": "density_swap",
   "answer": {
-   "verdict": null,
-   "fault_class": null,
-   "diagnosis": null,
-   "edits": [],
-   "parse_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke"
+   "verdict": "faulty",
+   "fault_class": "fluid_density",
+   "diagnosis": "The oil and water surface densities in the DENSITY keyword are inverted, making oil heavier than formation water.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "DENSITY",
+     "body": "  863.8 1049.5 0.9 /"
+    }
+   ],
+   "parse_error": null
   },
-  "raw": "",
-  "usage": {},
-  "latency": 0,
-  "api_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke",
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"fluid_density\",\n  \"diagnosis\": \"The oil and water surface densities in the DENSITY keyword are inverted, making oil heavier than formation water.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"DENSITY\",\n      \"body\": \"  863.8 1049.5 0.9 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2283,
+   "thoughtsTokenCount": 1382,
+   "candidatesTokenCount": 110,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2283,
+    "completion_tokens": 1492,
+    "total_tokens": 3775,
+    "cost": 0.00730725,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00730725,
+     "upstream_inference_prompt_cost": 0.00171225,
+     "upstream_inference_completions_cost": 0.005595
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1382,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 11.2,
+  "api_error": null,
   "attempts": [
-   "402"
+   "200"
   ],
-  "class_correct": false,
+  "class_correct": true,
   "false_alarm": false,
-  "valid": false,
+  "valid": true,
   "grade": {
-   "edit_log": [],
-   "n_edits": 0,
+   "edit_log": [
+    "ok: replace DENSITY"
+   ],
+   "n_edits": 1,
    "rc": 0,
    "messages": [],
    "gate_runs": true,
-   "consistency_flags": [
-    "oil density is not lower than water density"
-   ],
-   "gate_consistency": false,
-   "matbal_err": 0.0,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 0.0002932145075476017,
    "gate_matbal": true,
    "ref_errors": {
-    "FOPR": 0.36321,
-    "FOPT": 0.38069,
-    "FPR": 0.13473,
-    "WBHP:PROD": 0.5946,
-    "WBHP:INJ": 0.26604,
-    "FWPR": 0.19321
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
    },
-   "ref_max_err": 0.5946,
-   "gate_ref": false,
+   "ref_max_err": 0.0,
+   "gate_ref": true,
    "shutin": {
     "ok": true,
-    "dsw": 0.0,
-    "dp": 0.0
+    "dsw": 0.0061,
+    "dp": 1e-05
    },
    "gate_equilibrium": true,
    "gate_minimal": true,
    "minimal_why": [],
-   "valid": false,
-   "ran_but_wrong": true
+   "valid": true,
+   "ran_but_wrong": false
   }
  },
  {
@@ -2189,44 +2257,78 @@
   "truth": "contact_depth",
   "variant": "owc_wrong_unit",
   "answer": {
-   "verdict": null,
-   "fault_class": null,
-   "diagnosis": null,
-   "edits": [],
-   "parse_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke"
+   "verdict": "faulty",
+   "fault_class": "contact_depth",
+   "diagnosis": "The water-oil contact depth in EQUIL was entered in feet (6040.03) instead of meters (1841.0), placing it far below the reservoir.",
+   "edits": [
+    {
+     "op": "replace",
+     "keyword": "EQUIL",
+     "body": "  1839.0 196.0 1841.0 0 1782 0 /"
+    }
+   ],
+   "parse_error": null
   },
-  "raw": "",
-  "usage": {},
-  "latency": 0,
-  "api_error": "HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 9405. To increase, visit https://openrouter.ai/workspaces/default/ke",
+  "raw": "{\n  \"verdict\": \"faulty\",\n  \"fault_class\": \"contact_depth\",\n  \"diagnosis\": \"The water-oil contact depth in EQUIL was entered in feet (6040.03) instead of meters (1841.0), placing it far below the reservoir.\",\n  \"edits\": [\n    {\n      \"op\": \"replace\",\n      \"keyword\": \"EQUIL\",\n      \"body\": \"  1839.0 196.0 1841.0 0 1782 0 /\"\n    }\n  ]\n}",
+  "usage": {
+   "promptTokenCount": 2278,
+   "thoughtsTokenCount": 1622,
+   "candidatesTokenCount": 141,
+   "finish_reason": "stop",
+   "openai": {
+    "prompt_tokens": 2278,
+    "completion_tokens": 1763,
+    "total_tokens": 4041,
+    "cost": 0.00831975,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00831975,
+     "upstream_inference_prompt_cost": 0.0017085,
+     "upstream_inference_completions_cost": 0.00661125
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1622,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "latency": 12.8,
+  "api_error": null,
   "attempts": [
-   "402"
+   "200"
   ],
-  "class_correct": false,
+  "class_correct": true,
   "false_alarm": false,
-  "valid": false,
+  "valid": true,
   "grade": {
-   "edit_log": [],
-   "n_edits": 0,
+   "edit_log": [
+    "ok: replace EQUIL"
+   ],
+   "n_edits": 1,
    "rc": 0,
    "messages": [],
    "gate_runs": true,
-   "consistency_flags": [
-    "oil-water contact outside the reservoir, but the brief puts it inside"
-   ],
-   "gate_consistency": false,
-   "matbal_err": 0.001563177681772586,
-   "gate_matbal": false,
+   "consistency_flags": [],
+   "gate_consistency": true,
+   "matbal_err": 3.8209712580626524e-05,
+   "gate_matbal": true,
    "ref_errors": {
-    "FOPR": 42.92863,
-    "FOPT": 79.05375,
-    "FPR": 0.19618,
-    "WBHP:PROD": 0.04145,
-    "WBHP:INJ": 0.33787,
-    "FWPR": 0.97411
+    "FOPR": 0.0,
+    "FOPT": 0.0,
+    "FPR": 0.0,
+    "WBHP:PROD": 0.0,
+    "WBHP:INJ": 0.0,
+    "FWPR": 0.0
    },
-   "ref_max_err": 79.05375,
-   "gate_ref": false,
+   "ref_max_err": 0.0,
+   "gate_ref": true,
    "shutin": {
     "ok": true,
     "dsw": 0.0,
@@ -2235,8 +2337,8 @@
    "gate_equilibrium": true,
    "gate_minimal": true,
    "minimal_why": [],
-   "valid": false,
-   "ran_but_wrong": true
+   "valid": true,
+   "ran_but_wrong": false
   }
  },
  {

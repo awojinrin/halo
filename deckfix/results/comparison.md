@@ -1,18 +1,18 @@
 | Metric | gemini-3.8-flash | gemma-4-26b-a4b-it |
 |---|---|---|
-| Cases answered | 29/33 | 33/33 |
-| Silent faults: valid fix (one shot) | 16/16 | 4/20 |
-| Silent faults: edited, ran, still wrong | 0/16 | 11/20 |
-| Silent faults: called healthy | 0/16 | 0/20 |
-| Silent faults: right class | 16/16 | 8/20 |
+| Cases answered | 33/33 | 33/33 |
+| Silent faults: valid fix (one shot) | 20/20 | 4/20 |
+| Silent faults: edited, ran, still wrong | 0/20 | 11/20 |
+| Silent faults: called healthy | 0/20 | 0/20 |
+| Silent faults: right class | 20/20 | 8/20 |
 | Pilot-found silent faults: valid fix | 4/4 | 1/4 |
 | Crash faults: valid fix | 3/3 | 3/3 |
 | Healthy decks: false alarms | 0/5 | 5/5 |
 | API errors / unparseable answers | 0 / 0 | 0 / 1 |
-| Tokens in / out (answered) | 72k / 106k | 81k / 490k |
+| Tokens in / out (answered) | 81k / 115k | 81k / 490k |
 
 Per silent class (valid / n):
-  gemini-3.8-flash: contact_depth 3/3, convergence 2/2, fluid_density 2/2, grid_and_wells 2/2, permeability_scale 3/3, unit_system 4/4, viscosity_scale 4/4
+  gemini-3.8-flash: contact_depth 4/4, convergence 2/2, fluid_density 4/4, grid_and_wells 2/2, permeability_scale 4/4, unit_system 4/4, viscosity_scale 4/4
   gemma-4-26b-a4b-it: contact_depth 0/4, convergence 0/2, fluid_density 1/4, grid_and_wells 1/2, permeability_scale 3/4, unit_system 0/4, viscosity_scale 0/4
 
 Failures (silent, both groups):

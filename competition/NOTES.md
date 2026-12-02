@@ -65,7 +65,9 @@ Base Lightning calls almost every deck faulty, and most of its edits go to the w
 
 ## Gemini 3.8 Flash re-runs, Dec 1
 
-The pilot left 4 Gemini cases unanswered. A `resume` on Dec 1 answered `c5_perm_x1000_107` (valid), so Gemini now stands at 17/17 silent faults fixed, 4/4 pilot-found, 3/3 crash and 0/5 false alarms on 30 of 33 cases. The other three, `c6_density_swap_109`, `c6_density_swap_111` and `c8_owc_wrong_unit_118`, returned HTTP 503 ("high demand") on every attempt: 4 on Nov 29 and 4 on Dec 1, the last two 20 minutes apart. Each 503 came back within seconds, and every other case that got a 503 succeeded on its retry, so these three prompts look rejected rather than unlucky. Dec 1 used 14 of the free tier's 20 daily requests for `gemini-3.8-flash`, if failed attempts count. Re-asking the three through OpenRouter (`GEMINI_VIA_OPENROUTER=1`, Vertex first) was refused before any charge with HTTP 402: OpenRouter reserves the 32,768-token cap at Gemini's $4.125/M output price, and the account could cover only 9,405 tokens. The key's $5 limit is not the cause: OpenRouter's `/api/v1/credits` shows `total_credits: 0` and the account is on the free tier, so the $0.024 spent so far ran on a small free allowance. Adding credits to the account (or redeeming the competition's OpenRouter credits) is the participant's step. Three answers should cost about $0.05.
+The pilot left 4 Gemini cases unanswered. A free-tier `resume` answered `c5_perm_x1000_107`. The other three, `c6_density_swap_109`, `c6_density_swap_111` and `c8_owc_wrong_unit_118`, got HTTP 503 from the free tier on all 8 attempts each, every 503 returning within seconds. They were answered through OpenRouter's paid Google endpoint (`GEMINI_VIA_OPENROUTER=1`, same model, JSON mode) for $0.034 in total, all three valid. Gemini 3.8 Flash now stands at 20/20 silent faults fixed, 4/4 pilot-found, 3/3 crash and 0/5 false alarms, on all 33 cases.
+
+OpenRouter credits come from a $15 promo grant for the competition. `/api/v1/credits` reports only purchased credits, so it shows `total_credits: 0` with the grant active.
 
 ## Next step
 
