@@ -57,6 +57,7 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 2 | Modal | Billing page check: cycle usage $9.90, matching the rows above; paid from the Starter plan's included $30, $0 charged; $20.10 left; $20 usage limit; competition credit not yet applied | - |
 | Dec 2 | OpenRouter | Gemini 3.8 Flash, test + hard, 160 cases, thinking unbounded, JSON mode; every answer through OpenRouter (the free tier answered none: 503 on all 6 attempts) | $2.949: test $0.0182 a case ($2.178), hard $0.0193 a case ($0.771); the dearest case $0.082 |
 | Dec 2 | OpenRouter | Qwen3.6-35B-A3B, test + hard, 160 cases, FP8 providers (CoreWeave 155, PrimeIntellect 4, AkashML 1), thinking budget 16,384 | $1.238: test $0.0070 a case ($0.836), hard $0.0100 a case ($0.402) |
+| Dec 2 | OpenRouter | GPT-OSS-120B, test + hard, 160 cases, BF16 providers (Crusoe 143, DeepInfra 17), reasoning effort high | $0.410: test $0.0024 a case ($0.282), hard $0.0032 a case ($0.128) |
 | | | OpenRouter total (key usage) | $0.0572 |
 
 ## Where to query base Nemotron 3.5 Lightning
@@ -211,6 +212,22 @@ The size peer (35B total, 3B active, like Lightning's 30B-A3B), through OpenRout
 | Unparseable (test + hard) | 19 | 1 | 1 |
 
 Qwen fixes about twice as many test decks as base Lightning, but edits nearly every healthy deck too, and on hard it fixes one deck, as Lightning does.
+
+## GPT-OSS-120B on test and hard, Dec 2
+
+The larger open peer, through OpenRouter on BF16 providers. Same prompt and sampling as base Lightning (temperature 1.0, top_p 0.95, 32,768-token cap); OpenRouter offers no thinking budget for it, so its reasoning is bounded by effort `high`. Median reasoning was 7,697 tokens on test and 13,317 on hard, at most 24,623, and no answer reached the cap.
+
+| | Base Lightning, thinking 16k | Qwen3.6-35B-A3B | GPT-OSS-120B, effort high | Gemini 3.8 Flash |
+|---|---|---|---|---|
+| Test: faulty decks fixed | 21/96 | 40/96 | 42/96 | 96/96 |
+| Test: healthy decks, false alarms | 17/24 | 23/24 | 23/24 | 0/24 |
+| Test: class right (faulty) | 26/96 | 49/96 | 48/96 | 84/96 |
+| Hard: faulty decks fixed | 1/32 | 1/32 | 3/32 | 30/32 |
+| Hard: healthy decks, false alarms | 6/8 | 8/8 | 8/8 | 0/8 |
+| Hard: class right (faulty) | 4/32 | 11/32 | 7/32 | 29/32 |
+| Cost (test + hard) | Modal GPU | $1.24 | $0.41 | $2.95 |
+
+Both open peers fix about twice as many test decks as base Lightning but edit almost every healthy deck, and neither does better than 3 of 32 on hard. Flash alone tells a healthy deck from a faulty one.
 
 ## LoRA SFT smoke on Modal, Dec 2
 
