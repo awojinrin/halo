@@ -65,6 +65,7 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 2 | Modal | Val scoring on one H100, thinking off, 398 cases each: epoch 2 15:00:37 to 15:05:30 CST (4.9 min), epoch 3 15:05:47 to 15:10:35 CST (4.8 min) | about $0.67 at $0.069/min, from the Starter credit |
 | Dec 2 | Modal | Full SFT job total (training, saves, val scoring) | about $11.1 of the $15 cap; about $9 of Starter credit left by these rows, billing page not re-checked |
 | Dec 2 | Modal | Final eval of SFT epoch 2 on test + hard, one H100, thinking off, 160 cases (approved: "Yes, run it"): 16:03:43 to 16:07:59 CST (4.3 min) | about $0.29 at $0.069/min; about $8.7 of Starter credit left by the ledger |
+| Dec 2 | Local (WSL, OPM Flow) | Re-SFT data: new-class self-checks, val and train rebuilt (8,221 seeds), rationale tests, SFT files, token lengths, shortcut audit | $0 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -352,15 +353,70 @@ Hold one new class (`well_controls`) out of train entirely and put about 53 of i
 
 | When | Step | Modal cost |
 |---|---|---|
-| Dec 3-4 | Build levers a, b, c locally: injectors, checks, OPM sort and self-check, checklist rationales passing `test_rationale.py`, rebuilt train and val with the probe class, audit, token lengths. | $0 |
-| Dec 4 | Score SFT epoch 2 on the new val: its baseline on the probe and the new classes. | about $0.35 |
-| Dec 5 | Re-SFT from base on about 6,000 rows (train plus 3 new classes and two-fault decks), 2 epochs with a save at each: about 17M tokens an epoch, so about 13 min of training and 21 min of container. Epoch 3 lost on val last time. | about $12 |
-| Dec 5 | Score both saves on val. | about $0.70 |
+| Dec 2 (done) | Build levers a, b, c locally: injectors, checks, OPM sort and self-check, checklist rationales passing `test_rationale.py`, rebuilt train and val with the probe class, audit, token lengths ([Re-SFT data build](#re-sft-data-build-dec-2)). | $0 |
+| Dec 4 | Score SFT epoch 2 on the new val: its baseline on the probe and the new classes. | about $0.40 |
+| Dec 5 | Re-SFT from base on the 6,000 rows (`deckfix/sft/resft-lora.yaml`), 2 epochs with a save at each: 19.4M tokens an epoch as measured, so about 15 min of training and 23 min of container. Epoch 3 lost on val last time. | about $13 |
+| Dec 5 | Score both saves on val. | about $0.90 |
 | Dec 6-7 | Offline GRPO from the chosen re-SFT save on prompts with mixed pass@8; score on val. | about $12-17 |
 | Dec 8 | Choose on val (probe first), final eval on test and hard. | about $0.30 |
 | Dec 9 | Write-up and buffer. | $0 |
 
-With the $200 credit the whole sequence is about $26-31. Without it, about $8.7 of Starter credit is left by the ledger, not re-checked: re-check the billing page, then run only the re-SFT as one epoch on about 6,000 rows with a single save (about 13 min, about $7.3) plus val and the final eval (about $0.65), and skip GRPO.
+With the $200 credit the whole sequence is about $27-32. Without it, about $8.7 of Starter credit is left by the ledger, not re-checked: re-check the billing page, then run only the re-SFT as one epoch with a single save (`deckfix/sft/resft-lora-1epoch.yaml`, about 14 min, about $8) and the final eval (about $0.35), and skip GRPO. That leaves no room for val scoring; with one save there is no choice for val to make.
+
+## Re-SFT data build, Dec 2
+
+Levers a, b and c of the plan, built and checked locally at $0. The participant approved the local build; nothing on Modal runs until they confirm the $200 credit is on the account.
+
+### New classes
+
+| Class | Variants | Run | Fix | Check that can fail |
+|---|---|---|---|---|
+| `porosity_scale` (10) | PORO in percent (x100), or 10 times low | completes, off the reference | scale PORO by 0.01 or 10 | PORO range against the brief's porosity range |
+| `well_controls` (11), val only | producer BHP limit 1.2 times the initial pressure, or 10 times its value | completes, producer cannot flow | rewrite WCONPROD | WCONPROD's BHP limit against the brief's pressure |
+| `thickness_scale` (12) | DZ 10 times high or low | completes, off the reference | scale DZ by 0.1 or 10 | sum of the DZ layer means against the brief's gross thickness |
+| `phase_declaration` (13) | WATER deleted, or renamed GAS | crashes ("SWOF declared but WATER is missing") | insert WATER after OIL, or rename GAS to WATER | RUNSPEC phases against the oil-water brief and the SWOF and PVTW tables |
+
+- The eval prompt's class list is unchanged, so the frozen test and hard prompts stay byte-identical. The new classes live in `faults.EXTRA_CLASSES`, and train targets name them though the prompt does not list them. Grading credits a fix whatever class it names.
+- `well_controls` appears in no train row. Its 54 val decks measure transfer to an unseen class, and checkpoints are chosen on them first.
+- Every variant passed the OPM self-check on 8 sample seeds before the full build.
+
+### Checklist rationales
+
+- Every target reads the run first. It then walks the same 17 checks in a fixed order (structure, phases, units, grid, top, thickness, porosity, perm, krw, viscosity, bo, density, rock, pressure, contact, injection, producer), each with its numbers and its comparison, then the verdict and the fix.
+- Viscosity now states plausible ranges (dead oil 0.5 to 1,000 cP, brine 0.2 to 1.5 cP), and the grid check names the producer's completion against NX and NY.
+- `test_rationale.py` passes on all 6,674 cases (train, val, test, hard). Every cited number is in the prompt, the fix, a stated constant, or a recorded ratio, difference, percentage or sum, and a derived number may build on an earlier one (thickness: the ratio of the DZ sum to the brief).
+- Rationales run 247 to 339 words, median 286 (they were a median of 80): 625 Lightning tokens, max 735.
+
+### Splits
+
+| Split | Seeds | Cases | Healthy | Per class | Two-fault | Probe c11 | Audit / repair | Dropped |
+|---|---|---|---|---|---|---|---|---|
+| train | 10000–17557 | 6,000 | 1,200 | 480 each of c1, c3, c4, c5, c6, c8, c10, c12, c13 | 480 | 0 | 4,792 / 1,208 | 322 |
+| val | 20000–20662 | 514 | 100 | 36 each | 36 | 54 | 424 / 90 | 29 |
+
+- Two-fault decks in train and val draw two of classes 5, 6, 8, 10 and 12, one keyword each (PERMX, DENSITY, EQUIL, PORO, DZ); every fix alone fails the grader. Hard keeps its own mix (5, 6, 7, 8), so its two-fault decks with trained classes are now in distribution, and those with class 7 are not.
+- Every drop is a convergence deck whose unfixed run passes the grader. The first val build came in 2 short at 1.6 seeds per kept case (42% dropped); class 3 now gets 1.9.
+- The old train, val and SFT files stay outside git as `train-v1`, `val-v1` and `sft-v1`: the SFT epoch 2 checkpoint was trained and scored on them.
+
+### Audit (`deckfix/splits/audit.json`)
+
+- **Lookup baseline on val**, given the true class: 117 of 414 faulty decks.
+  - The new scale classes sit near a coin flip, as `permeability_scale` does: `porosity_scale` 20/36, `thickness_scale` 19/36, `phase_declaration` 18/36, `permeability_scale` 22/36.
+  - Each picks one of two fixes that the brief or the log settles.
+  - `well_controls` is 0/54: no train fix to copy, and every body differs.
+  - On hard: 0/32.
+- **Constant fixes.** The new constant fixes are `phase_declaration`'s insert of WATER and its GAS-to-WATER rename. They join the unit-keyword renames and `deck_structure`'s typo rename and SWOF move, all syntax.
+- **Overlap.** Every case has its own base deck and parameter set, and no split shares one with another. Each eval deck's nearest train deck has Jaccard median 0.08 and max 0.14, the same as train decks' own nearest neighbours (0.08, 0.12).
+- **Brief facts.** The brief states each new fault's deciding fact, and it varies by case: gross thickness (259 and 267 distinct values across 357 and 361 DZ decks) and the datum pressure for the BHP limit. Porosity and the phases settle by definition: a fraction, and an oil-water flood.
+
+### SFT rows and configs
+
+- `sft.py build`: `rationale/train.jsonl` holds 6,000 rows (45 MB) and `val.jsonl` 514, outside git (manifest `deckfix/splits/sft.json`).
+- Rendered with Lightning's template: median 3,249 tokens a row, p95 3,434, max 4,789. The trained part has median 708 and max 1,127.
+- One epoch is 19.4M tokens (it was 11.2M). At the full SFT's measured 43,000 tokens/s across the node, that is about 7.5 minutes of training an epoch.
+- `deckfix/sft/resft-lora.yaml`: 2 epochs, about 150 steps each, folded saves at epochs 1 and 2 (`save_steps: 0.5` plus the end save), output `lightning-lora-resft`. About 23 min of container, about $13; launch with a 30-minute timeout.
+- `deckfix/sft/resft-lora-1epoch.yaml`: the fallback, 1 epoch with one save at the end, about 14 min, about $8.
+- `sft_modal.py::check_config` now simulates saves for each config's own epoch count; it runs on a Modal CPU container, so it waits with the rest.
 
 ## LoRA SFT smoke on Modal, Dec 2
 
@@ -392,4 +448,4 @@ What it means for the Lightning plan:
 
 - **Dec 3 baselines: done on Dec 2.** Gemini Flash, Qwen3.6-35B-A3B and GPT-OSS-120B ran on test and hard, and gpt-6.2-astra on hard (sections above). Hosted spend: OpenRouter $4.654, OpenAI $0.879.
 - **SFT: done on Dec 2** ([Full LoRA SFT](#full-lora-sft-dec-2)). Epoch 2 (`lightning-lora-full/checkpoint-186`) leads on val; on test it fixes 70/96 with no false alarms, but none of the held-out classes ([SFT epoch 2 on test and hard](#sft-epoch-2-on-test-and-hard-dec-2)). The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
-- GRPO waits for the $200 Modal credit. Next: the [held-out gap plan](#held-out-gap-plan-dec-2), once the participant approves it.
+- **Re-SFT data: built on Dec 2** ([Re-SFT data build](#re-sft-data-build-dec-2)). The 2-epoch re-SFT, the epoch 2 val baseline, the val scoring and GRPO all wait for the participant to confirm the $200 Modal credit. Without it, the one-epoch fallback config is ready.

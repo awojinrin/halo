@@ -1,13 +1,13 @@
 {
  "plain/train": {
-  "bytes": 23804208,
-  "rows": 3998,
-  "sha256": "07b2b4feaa6a94e1a586647839f303d675a27547e1f2ac4d3f6b07fa74bc9b15"
+  "bytes": 35547912,
+  "rows": 6000,
+  "sha256": "828175e190e7e66aa091e2e9d4ec840c4192f4d84671b54bfe8f9ac0a0dca881"
  },
  "plain/val": {
-  "bytes": 2366193,
-  "rows": 398,
-  "sha256": "91e4e543ce2e2bcf48944170273c9fae57d939ccc3ad21cc5a6e63f6993e8504"
+  "bytes": 3052223,
+  "rows": 514,
+  "sha256": "303f0c60b6cdd9ed71432c4db8d4cb6f37362a78449e1a4ed57f202486626480"
  },
  "rationale/hard": {
   "rationale_tokens": {
@@ -26,25 +26,25 @@
   }
  },
  "rationale/train": {
-  "bytes": 25719791,
+  "bytes": 45256440,
   "rationale_tokens": {
-   "max": 242,
-   "median": 167.0,
-   "min": 97,
-   "p90": 199
+   "max": 735,
+   "median": 625.0,
+   "min": 536,
+   "p90": 660
   },
-  "rows": 3998,
-  "sha256": "07a323e657d19a67ace3d441d290cec339b7051ee9db7cef1cf6d2b38a5edbd0"
+  "rows": 6000,
+  "sha256": "e827c4510cbc633a7f1a1b04d0b46f29bc5b6389919277101e9d9b53c8ac77c6"
  },
  "rationale/val": {
-  "bytes": 2555755,
+  "bytes": 3885708,
   "rationale_tokens": {
-   "max": 243,
-   "median": 166.0,
-   "min": 103,
-   "p90": 198
+   "max": 696,
+   "median": 626.0,
+   "min": 545,
+   "p90": 661
   },
-  "rows": 398,
-  "sha256": "bae527f87112d5632bf4f64c9685a7dcb7a5fb79172da210763dde1cc2544395"
+  "rows": 514,
+  "sha256": "cb6ad1a1a3a844c8e6d5188760c841dce1d2361b01ce1bb180b7065f209b67e0"
  }
 }

@@ -31,13 +31,13 @@ lora_target_modules:
 merge_expert_lora_on_save: true       # the save is a servable checkpoint (~59 GiB)
 
 # --- Attention & sequence ---
-# Checklist rows run about 3,300 tokens rendered, so a 16,384 pack holds about four or five.
+# Checklist rows: median 3,249 tokens rendered, max 4,789 over all of train, so a 16,384 pack holds about five.
 packing: true
 max_length: 16384
 
 # --- Training schedule ---
 per_device_train_batch_size: 1
-gradient_accumulation_steps: 1        # deckfix: 8 packed rows a step, about 160 steps an epoch
+gradient_accumulation_steps: 1        # deckfix: 8 packed rows a step, about 150 steps an epoch
 num_train_epochs: 2
 
 # --- Optimizer & LR schedule ---
