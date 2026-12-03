@@ -2,6 +2,8 @@
 
   python dataset.py build SPLIT [SPLIT ...]   generate, self-check, keep the first passing cases per group
   python dataset.py verify [SPLIT ...]        re-hash case files against their manifests
+  python dataset.py rebuild SPLIT [SPLIT ...] build into DECKFIX_DATA and check it against the committed manifest,
+                                              leaving the manifest unchanged
   python dataset.py freeze SPLIT [SPLIT ...]  mark a built split frozen: later builds may not change it
 
 A split is a range of base-deck seeds, one case per seed, so no base deck appears in two splits. A case is kept only if
@@ -172,10 +174,12 @@ def _split_hash(entries: list[dict]) -> str:
     return hashlib.sha256("".join(f"{e['id']} {e['sha256']}\n" for e in entries).encode()).hexdigest()
 
 
-def cmd_build(split: str) -> None:
+def cmd_build(split: str, rebuild: bool = False) -> None:
+    """Build a split's case files and write its manifest. rebuild=True compares the build with the committed manifest
+    instead of writing it, and exits non-zero on any difference."""
     mpath = _manifest_path(split)
     frozen = mpath.exists() and json.loads(mpath.read_text()).get("frozen")
-    if frozen:
+    if frozen and not rebuild:
         raise SystemExit(f"{split} is frozen ({mpath.name}); `verify` checks it, nothing rebuilds it.")
     sim.require_opm()
     todo = specs(split)
@@ -210,6 +214,14 @@ def cmd_build(split: str) -> None:
     manifest = dict(split=split, frozen=False, seeds=[todo[0]["seed"], todo[-1]["seed"]], cases=len(entries),
                     groups=dict(kept), short_of_target=short, dropped=dict(sorted(dropped.items())),
                     split_sha256=_split_hash(entries), entries=entries)
+    if rebuild:
+        want = json.loads(mpath.read_text())["split_sha256"]
+        same = manifest["split_sha256"] == want
+        print(f"{split}: rebuilt {len(entries)} cases, split sha256 {manifest['split_sha256']} "
+              f"{'matches' if same else 'DIFFERS FROM'} the manifest's", flush=True)
+        if not same:
+            raise SystemExit(1)
+        return
     SPLITS_DIR.mkdir(exist_ok=True)
     mpath.write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"{split}: kept {len(entries)} {dict(kept)}; short {short or 'none'}; "
@@ -244,6 +256,9 @@ if __name__ == "__main__":
     if cmd == "build":
         for s in args:
             cmd_build(s)
+    elif cmd == "rebuild":
+        for s in args:
+            cmd_build(s, rebuild=True)
     elif cmd == "verify":
         sys.exit(0 if all([cmd_verify(s) for s in args or ["train", "val", "test", "hard"]]) else 1)
     elif cmd == "freeze":

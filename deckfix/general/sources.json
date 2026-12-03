@@ -1,0 +1,45 @@
+{
+ "ifeval": {
+  "repo": "google/IFEval",
+  "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+  "licence": "apache-2.0",
+  "files": [
+   "ifeval_input_data.jsonl"
+  ],
+  "items": 300,
+  "subset_seed": 0
+ },
+ "mmlu_pro": {
+  "repo": "TIGER-Lab/MMLU-Pro",
+  "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "licence": "mit",
+  "files": [
+   "data/test-00000-of-00001.parquet"
+  ],
+  "items": 280,
+  "subset_seed": 0
+ },
+ "gsm8k": {
+  "repo": "openai/gsm8k",
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "licence": "mit",
+  "files": [
+   "main/test-00000-of-00001.parquet"
+  ],
+  "items": 250,
+  "subset_seed": 0
+ },
+ "bfcl": {
+  "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+  "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "licence": "apache-2.0",
+  "files": [
+   "BFCL_v3_simple.json",
+   "possible_answer/BFCL_v3_simple.json",
+   "BFCL_v3_multiple.json",
+   "possible_answer/BFCL_v3_multiple.json"
+  ],
+  "items": 200,
+  "subset_seed": 0
+ }
+}

@@ -106,6 +106,22 @@ To serve base Lightning in BF16 yourself, `serve_modal.py` runs it with vLLM on 
 bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink --split test,hard --concurrency 64
 ```
 
+## General-skills check
+
+`src/general.py` scores a served model on fixed public subsets: IFEval (300, graded with lm-eval 0.4.13's instruction checkers), MMLU-Pro (280, 20 a category), GSM8K (250) and BFCL v3 simple and multiple (200, AST check on native tool calls). The subsets and their pinned revisions are in `general/`. It guards the deck training against drift from base Lightning. It is not the organizers' general check.
+
+```bash
+PYTHONPATH=<dir with lm-eval[ifeval]==0.4.13 and pyarrow> ~/.venvs/halo/bin/python general.py fetch   # rewrite the subsets
+PYTHONPATH=<same> ~/.venvs/halo/bin/python general.py check     # every grader passes the reference answers, fails altered ones
+DECKFIX_SCRIPT=general.py DECKFIX_MAX_NUM_SEQS=256 bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink
+```
+
+## Organizer re-run
+
+`eval/eval.sh --model <hub id or path> --seed <int>` is the submission's eval command. It runs in Halo's vLLM 1.3.0 image as root on one GPU. It installs the pinned OPM Flow (`eval/install_opm.sh`: OPM's PPA, signing key committed, every `libopm-*` package at 2026.10-1~noble, the `opm` wheel by hash). It serves the model with vLLM, unless `VLLM_SERVER_URL` names a running server, asks the 160 frozen test and hard decks in each thinking mode and prints one JSON score line per mode. Each request's sampling seed comes from `--seed` and the deck's id (`pilot.py eval vllm-<name>@<seed>`).
+
+`train.sh` is the reproduce command: it fetches the SFT rows from the published dataset, checks them against `splits/sft.json`, and runs Halo's LoRA SFT under torchrun on one 8-GPU node. `--rebuild` regenerates the rows with OPM Flow instead (`dataset.py rebuild`, `sft.py rebuild`), checked against the committed manifests.
+
 ## Training on Modal
 
 `sft_modal.py` runs Halo's LoRA SFT on one 8xH100 Modal node, on Halo's published Hopper image with this repo's `halo/` and `scripts/` in place of the image's copy. Base weights come from the `deckfix-hf-cache` volume and checkpoints go to the `deckfix-ckpt` volume, never to git. Run inside WSL from `deckfix/`:

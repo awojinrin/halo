@@ -3,13 +3,15 @@
   python pilot.py sort              inject every fault variant into 4 base decks; record which stop and which run,
                                     which grader gates catch each, and check the ground-truth fix passes
   python pilot.py cases             build the frontier test set (silent faults, healthy controls, crash faults)
-  python pilot.py eval MODEL [...]  ask a model to audit/repair each case, apply its edits, grade them
+  python pilot.py eval MODEL [...]  ask a model to audit/repair each case, apply its edits, grade them;
+                                    MODEL@SEED seeds every request from SEED and the case id
         [--split test,hard]         the frozen dataset splits instead of the 33 pilot cases
         [--concurrency N]           N requests in flight, self-hosted vllm-* routes only
         [--ids ID,...]              only these cases (a plumbing check)
   python pilot.py resume MODEL ...  re-ask only the cases that hit API errors (same options)
   python pilot.py regrade MODEL ... re-score stored answers with the current harness (no API calls; --split;
                                     --keep-runs reuses the stored simulator grades)
+  python pilot.py summary MODEL ... one JSON line per model: decks handled correctly over the splits (--split)
   python pilot.py check [CASE ...]  grade every case's ground-truth fix; all must pass (no API calls)
 """
 from __future__ import annotations
@@ -34,8 +36,8 @@ import llm
 import sim
 
 ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "results"
-RES.mkdir(exist_ok=True)
+RES = Path(os.environ.get("DECKFIX_RESULTS", ROOT / "results"))  # the organizers' rerun writes outside the repo
+RES.mkdir(parents=True, exist_ok=True)
 POOL = 12
 
 
@@ -198,7 +200,7 @@ def ask(model: str, case: dict) -> dict:
     cache = RAW / model / f"{case['id']}.json"
     if cache.exists():
         return json.loads(cache.read_text()) | dict(cached=True)
-    resp = llm.call(model, case["prompt"])
+    resp = llm.call(model, case["prompt"], seed=llm.request_seed(model, case["id"]))
     cache.parent.mkdir(parents=True, exist_ok=True)
     if not resp["error"]:
         cache.write_text(json.dumps(resp))
@@ -445,6 +447,22 @@ def cmd_regrade(models: list[str], splits: list[str] | None = None, keep_runs: b
         (split_report if splits else report)(model, rows, splits)
 
 
+def cmd_summary(models: list[str], splits: list[str]) -> None:
+    """One JSON line per model: decks handled correctly (a faulty deck fixed, a healthy deck kept, each graded with
+    OPM Flow) over every case of the splits, and the parts. A missing answer counts as wrong."""
+    total = len(load_cases(splits))
+    for model in models:
+        rows = json.loads(results_path(model, splits).read_text())
+        faulty = [r for r in rows if r["truth"] != "healthy"]
+        healthy = [r for r in rows if r["truth"] == "healthy"]
+        print(json.dumps(dict(model=model, splits=splits, settings=llm.request_settings(model),
+                              score=round(sum(r["valid"] for r in rows) / total, 4),
+                              correct=sum(r["valid"] for r in rows), cases=total, answered=len(rows),
+                              faulty_fixed=sum(r["valid"] for r in faulty), faulty=len(faulty),
+                              false_alarms=sum(r["false_alarm"] for r in healthy), healthy=len(healthy),
+                              **{f"{s}_correct": sum(r["valid"] for r in rows if r["split"] == s) for s in splits})))
+
+
 def cmd_check(ids: list[str]) -> None:
     """Grade each case's ground-truth fix (no edits for a healthy deck): every one must pass. No API calls."""
     sim.require_opm()
@@ -557,6 +575,9 @@ if __name__ == "__main__":
     elif cmd == "regrade":
         a = _eval_args(sys.argv[2:])
         cmd_regrade(a.models, a.splits, a.keep_runs)
+    elif cmd == "summary":
+        a = _eval_args(sys.argv[2:])
+        cmd_summary(a.models, a.splits or ["test", "hard"])
     elif cmd == "check":
         cmd_check(sys.argv[2:])
     else:

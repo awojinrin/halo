@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Serve base Lightning on Modal (serve_modal.py), run `pilot.py <args>` against it, then stop the app.
+# DECKFIX_SCRIPT=general.py runs the general-skills check instead.
 #   bash modal_eval.sh eval vllm-lightning-base        # all 33 cases
 #   bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink --split test,hard --concurrency 64
 # Run inside WSL from deckfix/, with Modal signed in. Generates a one-off server key and never prints it.
@@ -63,7 +64,7 @@ echo "$LEFT s of GPU budget left for the run"
 # the app stops once every request has returned (pilot.py touches DECKFIX_ASKED); grading needs no GPU
 export DECKFIX_ASKED=/tmp/deckfix-asked-$$
 rm -f "$DECKFIX_ASKED"
-cd src && VLLM_BASE_URL="$URL/v1" timeout "$LEFT" "$PY" pilot.py "$@" &
+cd src && VLLM_BASE_URL="$URL/v1" timeout "$LEFT" "$PY" "${DECKFIX_SCRIPT:-pilot.py}" "$@" &
 PILOT_PID=$!
 while kill -0 "$PILOT_PID" 2>/dev/null && [ ! -e "$DECKFIX_ASKED" ]; do sleep 5; done
 stop_app

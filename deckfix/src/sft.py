@@ -1,6 +1,7 @@
 """SFT files from the dataset splits, in Halo's conversation format, with and without the rationale.
 
   python sft.py build [SPLIT ...]   default train val; writes DECKFIX_DATA/sft/{rationale,plain}/<split>.jsonl
+  python sft.py rebuild [SPLIT ...] the same, checked against the committed manifest, which it leaves unchanged
   python sft.py stats [SPLIT ...]   rationale length in Lightning tokens (needs `tokenizers` and DECKFIX_TOKENIZER)
   python sft.py subset N [SEED]     N train rows drawn with SEED (default 0), for a smoke run; prints the file
   python sft.py lengths FILE        whole rows rendered with Lightning's chat template: tokens per row (also jinja2)
@@ -38,8 +39,11 @@ def row(case: dict, with_rationale: bool) -> dict:
                                        dict(role="assistant", content=R.target(case, with_rationale))])
 
 
-def cmd_build(splits: list[str]) -> None:
+def cmd_build(splits: list[str], rebuild: bool = False) -> None:
+    """Write both variants of each split and record their sha256. rebuild=True compares each file with the committed
+    manifest instead of writing it, and exits non-zero on any difference."""
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    want, built = dict(manifest), []
     for split in splits:
         cs = cases(split)
         for name, with_rationale in VARIANTS.items():
@@ -47,8 +51,16 @@ def cmd_build(splits: list[str]) -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             data = "".join(json.dumps(row(c, with_rationale)) + "\n" for c in cs).encode()
             path.write_bytes(data)
+            built.append(f"{name}/{split}")
             manifest[f"{name}/{split}"] = dict(rows=len(cs), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
             print(f"{path}: {len(cs)} rows, {len(data) / 1e6:.1f} MB")
+    if rebuild:
+        diff = [k for k in built if want.get(k, {}).get("sha256") != manifest[k]["sha256"]]
+        print(f"rebuilt {len(built) - len(diff)}/{len(built)} files match the manifest"
+              f"{'; DIFFER: ' + ', '.join(diff) if diff else ''}")
+        if diff:
+            raise SystemExit(1)
+        return
     MANIFEST.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
 
 
@@ -107,6 +119,8 @@ if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("", [])
     if cmd == "build":
         cmd_build(args or ["train", "val"])
+    elif cmd == "rebuild":
+        cmd_build(args or ["train", "val"], rebuild=True)
     elif cmd == "stats":
         cmd_stats(args or ["train", "val"])
     elif cmd == "subset":

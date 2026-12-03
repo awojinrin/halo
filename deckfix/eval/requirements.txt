@@ -1,0 +1,6 @@
+# The grader's Python side, installed with --no-deps --require-hashes into its own folder so vLLM's packages stay
+# untouched (numpy comes from the image). OPM Flow itself comes from apt: install_opm.sh.
+opm==2026.10 --hash=sha256:109d8d55312517a9635fcdaccbe8cacbe343b8284a9d8a711cea8b48111e8c3c
+six==1.17.0 --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
+future==1.0.0 --hash=sha256:929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216
+decorator==5.3.2 --hash=sha256:d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2

@@ -1,6 +1,7 @@
 """Prompt construction and model calls: the Gemini API (Gemma too) and OpenAI-compatible endpoints."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -138,6 +139,22 @@ ENDPOINTS |= {
 }
 VLLM_PREFIX = "vllm-"  # vllm-<served-model-name>: a vLLM server at VLLM_BASE_URL (Modal, or a local trained model)
 NOTHINK = "-nothink"   # vllm-<served-model-name>-nothink: the same server with thinking off
+SEED_SEP = "@"         # <model>@<seed>: every request carries a sampling seed derived from the run seed
+
+
+def split_seed(model: str) -> tuple[str, int | None]:
+    """A model name and its run seed: `vllm-x-nothink@7` is ("vllm-x-nothink", 7), `vllm-x` is ("vllm-x", None)."""
+    name, sep, seed = model.partition(SEED_SEP)
+    return name, int(seed) if sep else None
+
+
+def request_seed(model: str, key: str) -> int | None:
+    """The sampling seed of one request, or None without a run seed: the run seed hashed with the case or item id, so
+    each request draws its own stream and a rerun with the same seed draws the same ones."""
+    _, seed = split_seed(model)
+    if seed is None:
+        return None
+    return int.from_bytes(hashlib.sha256(f"{seed}:{key}".encode()).digest()[:4], "big") >> 1
 
 
 def is_self_hosted(model: str) -> bool:
@@ -147,6 +164,7 @@ def is_self_hosted(model: str) -> bool:
 
 def find_endpoint(model: str) -> Endpoint | None:
     """The OpenAI-compatible endpoint for a model name, or None for a Gemini API model."""
+    model = split_seed(model)[0]
     if model in ENDPOINTS:
         return ENDPOINTS[model]
     if model.startswith("gemini") and os.environ.get("GEMINI_VIA_OPENROUTER") == "1":
@@ -171,8 +189,9 @@ def request_settings(model: str) -> dict:
     if ep is None:
         return dict(route="gemini-api", model=model, maxOutputTokens=MAX_OUTPUT_TOKENS,
                     sampling="API default", responseMimeType=None if model.startswith("gemma") else "application/json")
+    seed = split_seed(model)[1]
     return {"route": "vllm" if is_self_hosted(model) else ep.base_url, "model": ep.model,
-            ep.limit_field: MAX_OUTPUT_TOKENS, **ep.extra}
+            ep.limit_field: MAX_OUTPUT_TOKENS, **ep.extra, **({"run_seed": seed} if seed is not None else {})}
 
 
 def cost_usd(model: str, usage: dict) -> float | None:
@@ -224,20 +243,35 @@ def _gemini_answer(resp: dict) -> tuple[str, dict]:
     return text, resp.get("usageMetadata", {})
 
 
-def _openai_request(ep: Endpoint, prompt: str) -> tuple[str, dict, dict]:
+def _openai_request(ep: Endpoint, messages: list[dict], seed: int | None,
+                    tools: list[dict] | None) -> tuple[str, dict, dict]:
     key = os.environ.get(ep.key_env)
     if ep.key_required and not key:
         raise SystemExit(f"{ep.key_env} is not set: export it before asking {ep.model} at {ep.base_url}.")
-    body = {"model": ep.model, ep.limit_field: MAX_OUTPUT_TOKENS, **ep.extra,
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
+    body = {"model": ep.model, ep.limit_field: MAX_OUTPUT_TOKENS, **ep.extra, "messages": messages,
+            **({"seed": seed} if seed is not None else {}), **({"tools": tools} if tools else {})}
     return ep.base_url.rstrip("/") + "/chat/completions", body, ({"Authorization": f"Bearer {key}"} if key else {})
 
 
 THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 
 
+def _tool_calls(msg: dict) -> list[dict]:
+    """The message's parsed tool calls as {"name", "arguments"}; arguments that are not a JSON object stay a string."""
+    calls = []
+    for c in msg.get("tool_calls") or []:
+        fn = c.get("function") or {}
+        try:
+            args = json.loads(fn.get("arguments") or "{}")
+        except json.JSONDecodeError:
+            args = fn.get("arguments")
+        calls.append(dict(name=fn.get("name"), arguments=args))
+    return calls
+
+
 def _openai_answer(resp: dict) -> tuple[str, dict]:
-    """The answer text and its usage, in the Gemini usage keys the reports read (raw usage kept under "openai")."""
+    """The answer text and its usage, in the Gemini usage keys the reports read (raw usage kept under "openai", the
+    parsed tool calls under "tool_calls")."""
     choice = (resp.get("choices") or [{}])[0]
     msg = choice.get("message") or {}
     text = THINK_RE.sub("", msg.get("content") or "")
@@ -246,21 +280,28 @@ def _openai_answer(resp: dict) -> tuple[str, dict]:
     # finish_reason "length" means the token cap cut the answer, usually mid-thought with no JSON yet
     usage = dict(promptTokenCount=u.get("prompt_tokens", 0), thoughtsTokenCount=thoughts,
                  candidatesTokenCount=u.get("completion_tokens", 0) - thoughts,
-                 finish_reason=choice.get("finish_reason"), provider=resp.get("provider"), openai=u)
+                 finish_reason=choice.get("finish_reason"), provider=resp.get("provider"), openai=u,
+                 tool_calls=_tool_calls(msg))
     return text, usage
 
 
 DAILY_CAP = "PerDay"  # marker in quota errors for a cap that only lifts at the daily reset
 
 
-def call(model: str, prompt: str, retries: int = 1) -> dict:
+def call(model: str, prompt: str | list[dict], retries: int = 1, seed: int | None = None,
+         tools: list[dict] | None = None) -> dict:
     """One request, plus at most `retries` retry after a transient error. Never retries a daily cap.
 
-    Every attempt is listed in the result's "attempts", because on a free tier failed attempts
-    can count against the daily cap too.
+    A string prompt is a deck case, sent under the repair system prompt; a list is the whole conversation, for
+    OpenAI-compatible routes only, as are seed and tools. Every attempt is listed in the result's "attempts", because
+    on a free tier failed attempts can count against the daily cap too.
     """
     ep = find_endpoint(model)
-    url, body, headers = _openai_request(ep, prompt) if ep else _gemini_request(model, prompt)
+    if ep is None and (not isinstance(prompt, str) or seed is not None or tools):
+        raise SystemExit(f"{model}: a conversation, a seed or tools need an OpenAI-compatible route")
+    messages = ([{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
+                if isinstance(prompt, str) else prompt)
+    url, body, headers = _openai_request(ep, messages, seed, tools) if ep else _gemini_request(model, prompt)
     answer = _openai_answer if ep else _gemini_answer
     attempts: list[str] = []
     error = "no attempt made"

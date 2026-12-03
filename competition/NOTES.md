@@ -66,6 +66,7 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 2 | Modal | Full SFT job total (training, saves, val scoring) | about $11.1 of the $15 cap; about $9 of Starter credit left by these rows, billing page not re-checked |
 | Dec 2 | Modal | Final eval of SFT epoch 2 on test + hard, one H100, thinking off, 160 cases (approved: "Yes, run it"): 16:03:43 to 16:07:59 CST (4.3 min) | about $0.29 at $0.069/min; about $8.7 of Starter credit left by the ledger |
 | Dec 2 | Local (WSL, OPM Flow) | Re-SFT data: new-class self-checks, val and train rebuilt (8,221 seeds), rationale tests, SFT files, token lengths, shortcut audit | $0 |
+| Dec 3 | Local (WSL) | General-check subsets (public HF downloads), grader checks, offline runs against a fake server, image metadata, a from-scratch rebuild of train and val | $0 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -355,13 +356,15 @@ Hold one new class (`well_controls`) out of train entirely and put about 53 of i
 |---|---|---|
 | Dec 2 (done) | Build levers a, b, c locally: injectors, checks, OPM sort and self-check, checklist rationales passing `test_rationale.py`, rebuilt train and val with the probe class, audit, token lengths ([Re-SFT data build](#re-sft-data-build-dec-2)). | $0 |
 | Dec 4 | Score SFT epoch 2 on the new val: its baseline on the probe and the new classes. | about $0.40 |
-| Dec 5 | Re-SFT from base on the 6,000 rows (`deckfix/sft/resft-lora.yaml`), 2 epochs with a save at each: 19.4M tokens an epoch as measured, so about 15 min of training and 23 min of container. Epoch 3 lost on val last time. | about $13 |
-| Dec 5 | Score both saves on val. | about $0.90 |
+| Dec 4 | General check ([General-skills guard](#general-skills-guard-dec-3)): base Lightning and SFT epoch 2, both thinking modes. Test the OPM install in the vLLM image on a Modal CPU container. | about $2-3, plus cents |
+| Dec 4 | Replay rows: base Lightning's own answers to 1,380 public prompts through OpenRouter BF16 (OpenRouter credit, not Modal). | about $0.45, cap $2 |
+| Dec 5 | Re-SFT from base on the 6,000 rows plus about 1,060 replay rows (`deckfix/sft/resft-lora.yaml`), 2 epochs with a save at each: about 21.4M tokens an epoch, so about 16 min of training and 25 min of container. Epoch 3 lost on val last time. | about $14 |
+| Dec 5 | Score both saves on val and on the general check. | about $3 |
 | Dec 6-7 | Offline GRPO from the chosen re-SFT save on prompts with mixed pass@8; score on val. | about $12-17 |
 | Dec 8 | Choose on val (probe first), final eval on test and hard. | about $0.30 |
 | Dec 9 | Write-up and buffer. | $0 |
 
-With the $200 credit the whole sequence is about $27-32. Without it, about $8.7 of Starter credit is left by the ledger, not re-checked: re-check the billing page, then run only the re-SFT as one epoch with a single save (`deckfix/sft/resft-lora-1epoch.yaml`, about 14 min, about $8) and the final eval (about $0.35), and skip GRPO. That leaves no room for val scoring; with one save there is no choice for val to make.
+With the $200 credit the whole sequence is about $33-40. Without it, about $8.7 of Starter credit is left by the ledger, not re-checked: re-check the billing page, then run only the re-SFT as one epoch with a single save (`deckfix/sft/resft-lora-1epoch.yaml`, about 14 min, about $8) and the final eval (about $0.35), and skip GRPO. That leaves no room for val scoring; with one save there is no choice for val to make.
 
 ## Re-SFT data build, Dec 2
 
@@ -418,6 +421,166 @@ Levers a, b and c of the plan, built and checked locally at $0. The participant 
 - `deckfix/sft/resft-lora-1epoch.yaml`: the fallback, 1 epoch with one save at the end, about 14 min, about $8.
 - `sft_modal.py::check_config` now simulates saves for each config's own epoch count; it runs on a Modal CPU container, so it waits with the rest.
 
+## General-skills guard, Dec 3
+
+The organizers' FAQ (Dec 3): a post-train that loses general skill loses points. Their check covers instruction following, general knowledge, math and tool use on private sets. This guard is our own check against drift from base Lightning, not a claim about their sets. Built and tested offline at $0; nothing has been asked of a model yet.
+
+### Eval harness (`deckfix/src/general.py`)
+
+| Suite | Source, licence | Items | Grading |
+|---|---|---|---|
+| `ifeval` | `google/IFEval`, Apache-2.0 | 300 of 541 | lm-eval 0.4.13's instruction checkers, prompt-level strict |
+| `mmlu_pro` | `TIGER-Lab/MMLU-Pro` test, MIT | 280, 20 from each of the 14 categories | the last "The answer is (X)" against the key, zero-shot chain of thought |
+| `gsm8k` | `openai/gsm8k` test, MIT | 250 of 1,319 | the number after the last `####` (else the last number) against the key |
+| `bfcl` | BFCL v3 `simple` and `multiple`, Apache-2.0 | 100 + 100 | BFCL's AST check on native tool calls: one call, the right function, declared arguments only, required ones present, each value among the accepted ones |
+
+- The subsets are drawn with seed 0 at pinned dataset revisions and committed in `deckfix/general/` (1 MB; revisions in `sources.json`). `general.py check` grades every reference answer right and every empty or altered one wrong, on all 730 gradable items.
+- `general.py eval` asks a `vllm-*` route, with `-nothink` and `@SEED` as the deck eval takes them, and caches every answer. Run through `modal_eval.sh` with `DECKFIX_SCRIPT=general.py`. An offline run against a fake server went through all 1,030 items in both modes. A constant answer scored chance on MMLU-Pro (24/280) and 0 on BFCL, and every request carried its own seed.
+- Serving changes (`serve_modal.py`): the Nemotron-H family's tool parser (`--enable-auto-tool-choice --tool-call-parser qwen3_coder`), which acts only on requests that carry tools, and `DECKFIX_MAX_NUM_SEQS` (default 64; 256 for this check). The parser is the family's per Halo's docs and untested on Lightning: the first run's BFCL answers show whether calls parse.
+
+**Modes.** Lightning's chat template turns thinking on unless a request turns it off, so a general check that calls the served model as it comes runs thinking on. That is the mode the floor is held in. Thinking off is scored too, since the deck task runs in it and SFT trained only that mode.
+
+**Cost, not run.** About 1,030 requests a model and mode. Thinking off is about 0.4M output tokens, a few minutes. Thinking on is an assumed 1.5-2.5k tokens an answer, so 1.5-2.6M tokens, or 8-15 minutes at an assumed 3,000 tokens/s over 256 sequences (1,350 was measured at 64 with 3k-token prompts). With startup, about 15-22 minutes of H100 a model for both modes, about $1-1.5. Base and SFT epoch 2: about $2-3. Each later checkpoint the same, or about $0.4 with thinking off alone.
+
+### Replay rows for the re-SFT
+
+General prompts whose targets are base Lightning's own answers, mixed into the re-SFT so the update keeps the base behaviour on them. Self-distillation, never frontier outputs.
+
+- **Share: 15% of rows** (about 1,060 beside the 6,000 deck rows).
+  - A deck row's trained part is a median of 708 tokens. A replay answer runs about 450 tokens with thinking off and about 2,500 with it on.
+  - So 15% of rows is about 22% of the trained tokens.
+  - 10% leaves the thinking-on half with about 350 rows. 20% adds cost and dilutes the 480-row classes further.
+  - The two saves (epochs 1 and 2) show the drift either way.
+- **Sources**, all licensed for republishing on HF, none from an eval set we score:
+
+| Skill | Source, licence | Rows kept | Prompts asked |
+|---|---|---|---|
+| Instruction following | `allenai/tulu-3-sft-personas-instruction-following`, ODC-BY | 300 | 390 |
+| Chat and knowledge | `HuggingFaceH4/ultrachat_200k` first turns, MIT | 260 | 340 |
+| Math | `openai/gsm8k` train (150) and `EleutherAI/hendrycks_math` train (100), MIT | 250 | 330 |
+| Tool calling | `NousResearch/hermes-function-calling-v1` single-turn, Apache-2.0 | 250 | 320 |
+
+- **Generation.** Half the prompts thinking on, half off, at the eval's sampling (temperature 1.0, top_p 0.95). Each answer is kept only if:
+  - it finished (no cap cut);
+  - its reasoning fits the 16,384-token budget we serve with, which OpenRouter's BF16 providers do not enforce;
+  - a math answer matches the key;
+  - a tool call parses and matches the dataset's reference call.
+  - Prompts within 13-gram overlap of any general-eval item are dropped first.
+- **Cost via OpenRouter, BF16 providers** ($0.06-0.07 in, $0.16-0.20 out per 1M tokens):
+  - About 0.5M input tokens (tool schemas are most of it) and about 2.1M output tokens: about $0.45.
+  - If every thinking answer hit the 32,768 cap: about $4.6. The spend rules' smoke, estimate and $2 cap apply.
+  - The OpenRouter key has about $7.3 left of its $12 limit.
+  - The same batch on Modal with our server would be about 35 min of H100, about $2.4.
+  - Not generated: it waits for the participant's approval of the spend.
+- **To check before generating.** Lightning's template writes `reasoning_content` as `<think>...</think>` before the answer. Halo's SFT render (`halo/data/chat_render.py`) has to keep that field on a thinking row; render one row in `check_config` (CPU, cents) first. The manifest lists the generator: `openrouter: nvidia/nemotron-3.5-lightning`.
+- **Training cost.** About 2.0M tokens an epoch more (21.4M), about 1.5 min of container over two epochs, about $1.
+
+**LoRA settings.** Keep r 32, alpha 64, LR 1e-4, 2 epochs.
+- The replay rows are the drift control.
+- The epoch-1 save is the lower-drift fallback, and the general check reads both saves.
+- A lower LR or rank, chosen without a measurement, would trade task fit for a guess.
+- If the epoch-1 save already fails the floor, the next lever is LR 5e-5 with the same rows.
+
+### Checkpoint choice
+
+On val, in order:
+1. **General floor.** In thinking-on mode, the mean over the four suites at most 3 points below base, and no suite more than 8 points below. 8 points is about 2.5 standard errors at these sizes, one sample a case. A checkpoint under the floor is out.
+2. **Transfer.** `well_controls` probe decks fixed (54).
+3. **Fit.** Val decks handled correctly. Within 3 decks on the probe, fit decides.
+
+Thinking-off general scores are reported beside them and decide nothing alone. Test and hard stay for the final eval of the chosen checkpoint.
+
+## Organizer re-run, Dec 3
+
+From the FAQ:
+- The organizers run `eval_command` as written, swapping the model and the seed, on the base model and on ours, 3 seeds each.
+- They prefer a vLLM endpoint on Halo's 1.3.0 vLLM image, patched at start, not rebuilt.
+- The eval may download and pin-install software. It has 2 hours on vLLM, and everything but training and eval has 30 minutes.
+- They retrain the top 5 from `run.command`, from public data on HF.
+
+The manifest's section 2 still says the rerun installs nothing. The FAQ is newer and allows installs for the eval. Our training path installs nothing unless `--rebuild` is asked for.
+
+### Eval command (`deckfix/eval/eval.sh`)
+
+```bash
+bash deckfix/eval/eval.sh --model nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 --seed 0
+```
+
+- **Arguments.** `--model` is a hub id or a local path, and `--seed` an integer: the two the organizers swap. `--thinking both|on|off` defaults to both. `--out` defaults to `/tmp/deckfix-eval`, outside the repository.
+- **Where it runs.** On `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` as root, on one GPU.
+- **What it does.**
+  1. Installs OPM Flow (below).
+  2. Starts `vllm serve` with the Nemotron-H flags we serve with on Modal: release tokenizer, `--moe-backend triton`, `--reasoning-parser nemotron_v3`, `--mamba-ssm-cache-dtype float32`, 40,960-token context, 64 sequences. If `VLLM_SERVER_URL` is set, it uses that server instead.
+  3. Asks the 160 frozen test and hard decks in each mode, 64 in flight, and grades every answer with OPM Flow.
+  4. Prints one JSON line per mode, then `{"model", "seed", "minutes", "scores": {"thinking_on", "thinking_off"}}`.
+- **The score.** Decks handled correctly: a faulty deck fixed or a healthy deck kept, over all 160. `pilot.py summary` reproduces the reported tables from the cached results:
+
+| Model | Thinking on | Thinking off |
+|---|---|---|
+| Base Lightning | 26/160 (0.163) | 2/160 (0.013) |
+| SFT epoch 2 | not run | 108/160 (0.675) |
+
+- **Tested offline.** A fake server stood in for vLLM and the PPA install was skipped, as OPM was already installed: 68 s for 2 × 160 decks, all graded.
+- **Time on one H100.**
+  - Base in both modes: about 33 min of asking and grading (Dec 2's two runs together).
+  - SFT thinking off: about 4 min. Its thinking-on time is unknown, at most about base's.
+  - Setup: OPM about 2-6 min, the 60 GB download a few minutes, vLLM ready in 182-221 s on Modal.
+  - A run is under an hour, against the 2-hour limit.
+- **Seeds.** `--seed S` makes the route `vllm-deckfix@S`.
+  - Each request's `seed` is the first 31 bits of sha256("S:<case id>"). vLLM samples that request with its own generator at temperature 1.0 and top_p 0.95.
+  - So a seed fixes every deck's stream, and three seeds give three independent samples of each deck.
+  - A rerun with the same seed draws the same streams but is not bit-identical: batch composition moves bf16 logits and MoE routing.
+  - The offline run checked that seeds repeat for a seed and change with it.
+  - At the first Modal run, check that the same seed twice gives the same thinking-off answers on a few decks. That confirms vLLM's V2 runner honours per-request seeds.
+- **Hardware.** `run.hardware` is H100, where every number was measured; it covers our eval too.
+
+### Pinned OPM Flow in the 1.3.0 images
+
+- **OS.** Both `halo:vllm-0.32.0-1.3.0` and `halo:hopper-1.3.0` are Ubuntu 24.04 (noble), amd64, Python 3.12. That comes from their registry config on ECR Public, read with an anonymous token, no pull.
+- **Source.** OPM's Launchpad PPA publishes `libopm-simulators-bin 2026.10-1~noble`, the version every grade so far used. The PPA removes a release a day or so after the next one lands (2026.04 went on Nov 26). 2026.10 should stay through judging, until 2027.04 is out.
+- **`deckfix/eval/install_opm.sh`.**
+  - Adds the PPA with its public signing key committed beside the script (`opm-ppa.asc`, fingerprint 91121C48 A10BAC66 1586B42A 50BDC274 73618B59, matching Launchpad). No keyserver at run time.
+  - Pins every `libopm-*` package to `2026.10-1~noble` and installs without recommends.
+  - pip-installs the `opm` Python package 2026.10 and its three pure-Python dependencies by sha256, with `--no-deps`, into `/opt/deckfix_deps`, so vLLM's packages stay as they are.
+  - It refuses any OS but noble and skips what is already installed.
+- **Size and time, estimated.** apt resolves the closure to at most 307 packages, about 990 MB to download and 6.8 GB installed, counting everything; the image already has much of it. At typical mirror speeds that is about 2-6 min.
+- **Not tested in the image.** The test is a Modal CPU container from the vLLM image (cents) or a local docker run, after approval. Two things to watch:
+  - whether OPM Flow's MPI start runs as root without `OMPI_ALLOW_RUN_AS_ROOT`;
+  - whether the image's numpy suits the opm wheel.
+- **Fallback.** If the PPA drops 2026.10, mirror the exact `.deb` files to an HF dataset beside the source link (GPL-3.0) and install those by hash.
+
+### Reproduce command (`deckfix/train.sh`)
+
+```bash
+bash deckfix/train.sh                # run.command; run.config deckfix/sft/resft-lora.yaml, 8 GPUs, H100
+```
+
+- **Where it runs.** Halo's `hopper-1.3.0` image, from the repository root, on one 8-GPU node.
+- **Data.** By default it downloads `rationale/train.jsonl` from the published dataset at a pinned revision. It stops unless the sha256 matches `deckfix/splits/sft.json`.
+- **Training.** It writes the config with the data and output paths under `--out` (default `$HALO_DATA_ROOT/deckfix-train`, outside the repository), then runs `torchrun --nproc_per_node=8 scripts/training/sft.py`.
+  - The recipe uses only Halo's own script and config keys.
+  - About 25 min on 8×H100.
+- **`--rebuild`.**
+  - Regenerates the cases instead: OPM install, `dataset.py rebuild train`, `sft.py rebuild train`.
+  - Both new commands compare with the committed manifests instead of writing them, and stop on any difference.
+- **Rebuild timing.** A from-scratch rebuild into a fresh folder, 22 workers on 24 vCPUs: val (663 seeds) took about 2 min and train (7,558 seeds) about 23 min, 1,483 s together; `sft.py rebuild train` then took 5 s. Every case file and both SFT train files match the committed manifests byte for byte. Train alone, about 23 min, is too close to the 30 minutes with the model download beside it. So the default is the HF download, and `--rebuild` is the proof that the data is reproducible.
+- **Replay rows.** Once added, they cannot be rebuilt bit for bit (GPU sampling), so they always come from the dataset, checked by hash.
+- **Manifest fields.**
+  - `finetune.command` is the launch line the run used. On Modal that is `sft_modal.py::train`, which runs the same torchrun line in the same image.
+  - `run.minutes` gets filled from the re-SFT's log.
+
+### What has to be on HF
+
+| What | Contents | Still to write |
+|---|---|---|
+| Dataset, `<participant>/deckfix` (public by Dec 10) | SFT rows (`rationale/` and `plain/` train and val), replay rows with their sources, the case files of train and val, the manifests | Dataset card: White Circle Halo Competition; generator and OPM self-check; seed ranges and the overlap audit; replay sources and licences; generated with `openrouter: nvidia/nemotron-3.5-lightning` (base self-distillation, no frontier outputs); the OPM/opm-tests SPE1 licence for the derived decks, to check |
+| Model, `<participant>/...` | The chosen folded checkpoint (63 GB safetensors), the release tokenizer and chat template | Model card: competition, base model and its licence, recipe, val, test and hard results, general-check results, limits |
+| Eval data | The frozen test and hard cases are committed in `deckfix/data/` (5.5 MB); `eval_data` can name that path | A mirror on HF is optional |
+| Trajectories | Session logs, scanned and compressed | Over 10 MB goes to HF |
+| Writeup | HF Space or Lovable | All of it |
+
+`train.sh` takes the dataset id and revision once the dataset is published. Uploads are the participant's: they sign in to HF themselves.
+
 ## LoRA SFT smoke on Modal, Dec 2
 
 The whole SFT path runs on Modal: train, save, serve, grade. `deckfix/sft_modal.py` runs Halo's `nemotron-3.5-lightning-ep8-lora.yaml` recipe (`deckfix/sft/smoke-lora.yaml`, smoke changes marked) on one 8xH100 node, on Halo's `hopper-1.3.0` image with this branch's `halo/` and `scripts/` in place of the image's copy (`uv.lock` is unchanged since 1.3.0).
@@ -449,3 +612,4 @@ What it means for the Lightning plan:
 - **Dec 3 baselines: done on Dec 2.** Gemini Flash, Qwen3.6-35B-A3B and GPT-OSS-120B ran on test and hard, and gpt-6.2-astra on hard (sections above). Hosted spend: OpenRouter $4.654, OpenAI $0.879.
 - **SFT: done on Dec 2** ([Full LoRA SFT](#full-lora-sft-dec-2)). Epoch 2 (`lightning-lora-full/checkpoint-186`) leads on val; on test it fixes 70/96 with no false alarms, but none of the held-out classes ([SFT epoch 2 on test and hard](#sft-epoch-2-on-test-and-hard-dec-2)). The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
 - **Re-SFT data: built on Dec 2** ([Re-SFT data build](#re-sft-data-build-dec-2)). The 2-epoch re-SFT, the epoch 2 val baseline, the val scoring and GRPO all wait for the participant to confirm the $200 Modal credit. Without it, the one-epoch fallback config is ready.
+- **General guard and organizer re-run: built on Dec 3, offline** ([General-skills guard](#general-skills-guard-dec-3), [Organizer re-run](#organizer-re-run-dec-3)). Waiting on the participant: the general check of base and epoch 2 (about $2-3 of Modal), the OPM install test in the vLLM image (cents), the replay generation (about $0.45 of OpenRouter, cap $2), and the HF dataset and model repos.

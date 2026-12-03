@@ -20,7 +20,7 @@ MODEL = f"/ckpt/{CKPT}" if CKPT else BASE
 SERVED_NAME = os.environ.get("DECKFIX_SERVED_NAME", "lightning-base")
 PORT = 8000
 MAX_MODEL_LEN = 40960  # a ~3k-token prompt plus the 32,768-token output cap
-MAX_NUM_SEQS = 64
+MAX_NUM_SEQS = int(os.environ.get("DECKFIX_MAX_NUM_SEQS", "64"))  # general.py's short answers batch wider (256)
 MAX_CONTAINER_S = 32 * 60  # hard cap on one container's life, about $2.2 of H100 time: a lost client can't leave it up
 VLLM_PYTHONPATH = "/opt/vllm_patches:/opt/nccl_compat"  # the image's own PYTHONPATH, which loads its vLLM patches
 MODAL_DEPS = "/opt/modal_deps"
@@ -34,7 +34,7 @@ image = (
                   f"python -m pip install --no-cache-dir --target {MODAL_DEPS} modal=={modal.__version__}")
     # the container reads what to serve from here, as it does not see the launching shell's environment
     .env({"HF_HOME": "/hf", "PYTHONPATH": f"{VLLM_PYTHONPATH}:{MODAL_DEPS}", "DECKFIX_SERVE_CKPT": CKPT,
-          "DECKFIX_SERVED_NAME": SERVED_NAME})
+          "DECKFIX_SERVED_NAME": SERVED_NAME, "DECKFIX_MAX_NUM_SEQS": str(MAX_NUM_SEQS)})
 )
 hf_cache = modal.Volume.from_name("deckfix-hf-cache", create_if_missing=True)
 ckpt = modal.Volume.from_name("deckfix-ckpt", create_if_missing=True)
@@ -51,6 +51,8 @@ def serve() -> None:
     proc = subprocess.Popen([
         "vllm", "serve", MODEL, "--served-model-name", SERVED_NAME, "--tokenizer", BASE, "--host", "0.0.0.0", "--port", str(PORT),
         "--moe-backend", "triton", "--reasoning-parser", "nemotron_v3", "--mamba-ssm-cache-dtype", "float32",
+        # the Nemotron-H family's tool parser, for general.py's tool-calling suite; requests without tools skip it
+        "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder",
         "--max-model-len", str(MAX_MODEL_LEN), "--gpu-memory-utilization", "0.92",
         # each decode sequence holds one Mamba cache block, and one H100 fits 919 beside the weights
         "--max-num-seqs", str(MAX_NUM_SEQS),
