@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -221,7 +222,12 @@ class _FollowPolling(urllib.request.HTTPRedirectHandler):
 _OPENER = urllib.request.build_opener(_FollowPolling)
 
 
-def _post(url: str, body: dict, headers: dict, timeout: int = 600) -> dict:
+# Seconds a request may wait with no bytes before it is retried. Behind Modal's proxy every response (the answer or a
+# 303) comes within 150 s, so modal_eval.sh sets 200; a server with no proxy can be silent for a whole long answer.
+HTTP_TIMEOUT_S = int(os.environ.get("DECKFIX_HTTP_TIMEOUT_S", "600"))
+
+
+def _post(url: str, body: dict, headers: dict, timeout: int = HTTP_TIMEOUT_S) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", **headers})
     with _OPENER.open(req, timeout=timeout) as r:
@@ -329,8 +335,9 @@ def call(model: str, prompt: str | list[dict], retries: int = 1, seed: int | Non
             attempts.append(f"{ex.code}" + (f" {','.join(ids)}" if ids else ""))
             if DAILY_CAP in error or ex.code not in (429, 500, 502, 503, 504):
                 break
-        except (urllib.error.URLError, TimeoutError) as ex:
-            error = str(ex)
+        # URLError and timeouts, and a connection the proxy drops mid-request (RemoteDisconnected, a reset)
+        except (OSError, http.client.HTTPException) as ex:
+            error = f"{type(ex).__name__}: {ex}"
             attempts.append("timeout/network")
         if attempt < retries:
             time.sleep(60)  # one patient retry clears a per-minute limit or a brief overload

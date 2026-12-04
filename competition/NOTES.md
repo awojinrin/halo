@@ -72,7 +72,11 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 4 | Modal | General check of base Lightning, one H100, both modes: 01:00:58 to 01:26:05 CST (25.1 min, stopped at its $1.80 cap with 1,029/1,030 thinking answers), resumed 01:26:34 to 01:38:17 (11.7 min) | about $2.54 at $0.069/min |
 | Dec 4 | Modal | SFT epoch 2 on one H100: general check in both modes, a 16-deck same-seed repeat, the new val (514 decks) thinking off; 37 min to 02:16:28 CST | about $2.55 |
 | Dec 4 | OpenRouter | Replay generation: base Lightning on 1,380 public prompts, half thinking on, BF16 providers (DeepInfra, CoreWeave), 32 in flight; smoke 10 + 8 answers, then 1,362 (approved by the participant in this session) | $0.414 |
-| | | Modal spend from the $208.42, running total so far | about $5.2 |
+| Dec 4 | Modal | Re-SFT on 8xH100 (`resft-lora.yaml`, 7,060 rows, 2 epochs, 326 steps, saves at 163 and 326): app 02:18:07 to 02:38:32 CST (20.4 min; training 1,047 s, each save about 2.4 min) | about $11.4 at $0.56/min |
+| Dec 4 | Modal | Re-SFT epoch 1 scoring on one H100: general check both modes, then val; app about 02:39 to 03:03:32 CST, stopped by a dropped connection with 1,029/1,030 thinking-off answers | about $1.66 |
+| Dec 4 | Modal | Epoch 1 resume: the last general answer and val, 8 min to 03:12:28 CST (val then regraded locally from the cached answers) | about $0.55 |
+| Dec 4 | Modal | Re-SFT epoch 2 scoring on one H100: general check both modes, then val; 03:12:29 to 03:35:04 CST (22.6 min) | about $1.56 |
+| | | Modal spend from the $208.42, running total so far | about $20.4 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -529,7 +533,7 @@ One H100 per model, 256 in flight, seed 0, `general.py eval` through `modal_eval
 | c6 density | 32/36 | two-fault (new mixes) | 0/36 |
 | c8 contact_depth | 36/36 | healthy kept | 99/100 |
 
-This is the baseline the re-SFT has to beat on the probe and the new classes. One open question: the val pass ran 905 s with 64 threads while its requests' latencies sum to 5,338 s, so only about 6 were in flight on average. The Dec 2 val runs did not show this. A guess is the asking process starved by 24 OPM grader processes on 24 vCPUs; not yet checked.
+This is the baseline the re-SFT has to beat on the probe and the new classes. One open question: the val pass ran 905 s with 64 threads while its requests' latencies sum to 5,338 s, so only about 6 were in flight on average. The Dec 2 val runs did not show this. It was one request: a connection the proxy dropped waited out the 600 s client timeout. `modal_eval.sh` now sets 200 s, past Modal's 150 s answer-or-redirect window, and the re-SFT val passes took 263 and 281 s.
 
 ### Replay rows
 
@@ -550,6 +554,44 @@ This is the baseline the re-SFT has to beat on the probe and the new classes. On
 
 - **Files.** 1,060 replay rows (7.0 MB) and `rationale/train+replay.jsonl` (7,060 rows, 52.3 MB, shuffled with seed 0), both hashed in `deckfix/splits/sft.json`. 537 of the 1,060 rows carry reasoning; 250 carry tool calls.
 - **Cost.** $0.414 for 1,380 answers: thinking on about $0.0005 an answer, off $0.0001.
+
+## Re-SFT and the checkpoint choice, Dec 4
+
+`resft-lora.yaml` from base on the 7,060 rows: 326 steps, train loss 0.104, no row over max_length. Saves `lightning-lora-resft/checkpoint-163` (epoch 1) and `checkpoint-326` (epoch 2). Each save was served on one H100 by `src/score_ckpt.py` through `modal_eval.sh`: the general check in both modes, then val with thinking off, all at seed 0. Results in `deckfix/results/general/` and `deckfix/results/eval_val_vllm-lightning-resft-e{1,2}-nothink@0.*`.
+
+### General check
+
+| Suite | Base on | Re-SFT e1 on | Re-SFT e2 on | Base off | Re-SFT e1 off | Re-SFT e2 off |
+|---|---|---|---|---|---|---|
+| IFEval (300) | 91.3% | 93.0% (+1.7) | 92.0% (+0.7) | 69.3% | 68.0% (-1.3) | 70.3% (+1.0) |
+| MMLU-Pro (280) | 80.0% | 78.2% (-1.8) | 79.3% (-0.7) | 73.9% | 74.6% (+0.7) | 70.4% (-3.5) |
+| GSM8K (250) | 95.6% | 96.4% (+0.8) | 93.6% (-2.0) | 93.6% | 92.0% (-1.6) | 92.8% (-0.8) |
+| BFCL (200) | 89.5% | 90.0% (+0.5) | 85.0% (-4.5) | 75.5% | 84.0% (+8.5) | 86.5% (+11.0) |
+| Mean | 89.1% | 89.4% (+0.3) | 87.5% (-1.6) | 78.1% | 79.7% (+1.6) | 80.0% (+1.9) |
+
+Both saves pass the floor. Epoch 2's BFCL with thinking on is its largest drop, 4.5 points, inside the 8. With thinking off both saves beat base on the mean, where SFT epoch 2 lost 3.1: the replay rows did their job there, and on BFCL off they gained 8.5 and 11 points.
+
+### Val (thinking off)
+
+| Class | SFT e2 | Re-SFT e1 | Re-SFT e2 |
+|---|---|---|---|
+| c1 deck_structure | 36/36 | 36/36 | 36/36 |
+| c3 pvt_shape | 33/36 | 31/36 | 31/36 |
+| c4 unit_swap | 36/36 | 36/36 | 29/36 |
+| c5 perm_scale | 36/36 | 36/36 | 36/36 |
+| c6 density | 32/36 | 23/36 | 25/36 |
+| c8 contact_depth | 36/36 | 32/36 | 34/36 |
+| c10 porosity_scale (new) | 1/36 | 35/36 | 34/36 |
+| c11 well_controls (probe) | 0/54 | 0/54 | 0/54 |
+| c12 thickness_scale (new) | 0/36 | 35/36 | 36/36 |
+| c13 phase_declaration (new) | 0/36 | 34/36 | 35/36 |
+| two-fault | 0/36 | 27/36 | 30/36 |
+| healthy kept | 99/100 | 89/100 | 98/100 |
+| Handled correctly | 309/514 | 413/514 | 424/514 |
+
+- **Transfer is nil.** Neither save fixes a probe deck. Epoch 2 calls 49 of the 54 healthy and names a trained class on the other 5. The new classes were learned as classes, not as the habit of checking a deck against its brief.
+- **Where the saves differ.** Epoch 1 flags 11 healthy decks (6 as `fluid_density`, 5 as `thickness_scale`). Epoch 2 flags 2 and instead calls 6 c4 and 11 c6 decks healthy. c6 lost 7 to 9 decks from SFT epoch 2 in both saves, nearly all called healthy.
+- **Choice: epoch 2 (`checkpoint-326`).** Both pass the floor and tie on the probe (0 and 0), so fit decides: 424 against 413.
 
 ## Organizer re-run, Dec 3
 
@@ -677,4 +719,5 @@ What it means for the Lightning plan:
 - **SFT: done on Dec 2** ([Full LoRA SFT](#full-lora-sft-dec-2)). Epoch 2 (`lightning-lora-full/checkpoint-186`) leads on val; on test it fixes 70/96 with no false alarms, but none of the held-out classes ([SFT epoch 2 on test and hard](#sft-epoch-2-on-test-and-hard-dec-2)). The `plain` variant is an ablation, run only if GPU budget is left after GRPO.
 - **Re-SFT data: built on Dec 2** ([Re-SFT data build](#re-sft-data-build-dec-2)). The 2-epoch re-SFT, the epoch 2 val baseline, the val scoring and GRPO all wait for the participant to confirm the $200 Modal credit. Without it, the one-epoch fallback config is ready.
 - **General guard and organizer re-run: built on Dec 3, offline** ([General-skills guard](#general-skills-guard-dec-3), [Organizer re-run](#organizer-re-run-dec-3)).
-- **Dec 4: checks run, replay rows built** ([Dec 4](#general-check-replay-rows-and-the-epoch-2-val-baseline-dec-4)). The OPM install works in the vLLM image after a fix. Epoch 2 passes the general floor. Its val baseline is 0/54 on the probe and 0 to 1 of 36 on each new class. The re-SFT on the 7,060 rows launched at 02:18:07 CST. Next: score both saves on val and on the general check, choose by the rule, then check with the parent session before GRPO. Still open: the HF dataset and model repos.
+- **Dec 4: checks run, replay rows built** ([Dec 4](#general-check-replay-rows-and-the-epoch-2-val-baseline-dec-4)). The OPM install works in the vLLM image after a fix. Epoch 2 passes the general floor. Its val baseline is 0/54 on the probe and 0 to 1 of 36 on each new class. The re-SFT on the 7,060 rows ran from 02:18:07 CST.
+- **Re-SFT scored, epoch 2 chosen** ([Re-SFT and the checkpoint choice](#re-sft-and-the-checkpoint-choice-dec-4)). `lightning-lora-resft/checkpoint-326` handles 424/514 val decks (SFT epoch 2: 309), passes the general floor, and fixes no probe deck. Next: the parent session decides on GRPO. Still open: the HF dataset and model repos, and the final eval on test and hard.

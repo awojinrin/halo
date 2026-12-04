@@ -13,6 +13,7 @@ MODAL=${MODAL:-~/.venvs/halo/bin/modal}
 LOG=${LOG:-/tmp/deckfix-modal-serve.log}
 export DECKFIX_GPU_USD_PER_MIN=${DECKFIX_GPU_USD_PER_MIN:-0.069}
 export DECKFIX_GPU_MAX_USD=${DECKFIX_GPU_MAX_USD:-2}
+export DECKFIX_HTTP_TIMEOUT_S=${DECKFIX_HTTP_TIMEOUT_S:-200}  # Modal's proxy answers or redirects within 150 s
 export VLLM_API_KEY="$(openssl rand -hex 24)"
 export DECKFIX_GPU_START=$(date +%s)
 echo "launch $(date '+%H:%M:%S %Z')"

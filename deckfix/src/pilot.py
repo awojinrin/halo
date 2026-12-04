@@ -409,8 +409,11 @@ def cmd_eval(models: list[str], splits: list[str] | None = None, concurrency: in
               flush=True)
 
     def save(model: str) -> None:  # progress survives a crash or a stop
-        results_path(model, splits).write_text(json.dumps([done[model][cid] for cid in cases if cid in done[model]],
-                                                          indent=1))
+        # a fresh file swapped in: truncating one a Windows reader holds open fails on WSL with EINVAL
+        path = results_path(model, splits)
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps([done[model][cid] for cid in cases if cid in done[model]], indent=1))
+        os.replace(tmp, path)
     stopped = None
     if concurrency > 1:
         stopped = _eval_concurrent({m: cs for m, cs in todo.items() if cs}, done, save, concurrency)

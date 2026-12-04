@@ -118,6 +118,13 @@ DECKFIX_SCRIPT=general.py DECKFIX_MAX_NUM_SEQS=256 DECKFIX_GPU_MAX_USD=3 DECKFIX
 
 Both modes of one model take about 30 min of H100 with the load, so the cap and the container's life go up from their defaults.
 
+`src/score_ckpt.py` scores a trained save for the checkpoint choice in one server life: the general check in both modes, then val with thinking off (about 22 min, $1.5):
+
+```bash
+DECKFIX_SCRIPT=score_ckpt.py DECKFIX_SERVE_CKPT=lightning-lora-resft/checkpoint-326 DECKFIX_SERVED_NAME=lightning-resft-e2 \
+  DECKFIX_MAX_NUM_SEQS=256 DECKFIX_GPU_MAX_USD=2.5 DECKFIX_MAX_CONTAINER_MIN=40 bash modal_eval.sh vllm-lightning-resft-e2
+```
+
 ## Replay rows
 
 `src/replay.py` builds the general rows the re-SFT trains beside the deck rows: base Lightning's own answers to public prompts (instruction following, chat, GSM8K and MATH train, Hermes function calling), half with thinking on. `fetch` draws the prompts at pinned revisions into `replay/`, `generate` asks base Lightning on OpenRouter (BF16 providers; a smoke batch, an estimate and a stop at `DECKFIX_API_MAX_USD`), and `build` keeps the answers that pass its filters and writes `sft/replay.jsonl` and `sft/rationale/train+replay.jsonl` under `DECKFIX_DATA`, hashed in `splits/sft.json`. The answers cannot be regenerated bit for bit, so the published dataset carries the rows.
