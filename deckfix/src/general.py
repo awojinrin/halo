@@ -304,13 +304,13 @@ def cmd_eval(models: list[str], suites: list[str], concurrency: int) -> None:
                     for g in futs:
                         g.cancel()
                     raise SystemExit(f"{model}: {errors} errors in a row: {rows[-1]['error'][:200]}")
-        if os.environ.get("DECKFIX_ASKED"):  # tells modal_eval.sh the server is no longer needed
-            Path(os.environ["DECKFIX_ASKED"]).touch()
         order = {i["id"]: n for n, i in enumerate(items)}
         rows.sort(key=lambda r: order[r["id"]])
         RES.mkdir(parents=True, exist_ok=True)
         (RES / f"{model}.json").write_text(json.dumps(rows, indent=1))
         print(f"{model}: {len(rows)} answers in {time.time() - t0:.0f} s", flush=True)
+    if os.environ.get("DECKFIX_ASKED"):  # tells modal_eval.sh the server is no longer needed, after every model
+        Path(os.environ["DECKFIX_ASKED"]).touch()
     cmd_report(models)
 
 

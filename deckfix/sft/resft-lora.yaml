@@ -1,6 +1,7 @@
 # Re-SFT of deckfix from base: Halo's examples/sft/nemotron_h/nemotron-3.5-lightning-ep8-lora.yaml on the 6,000
-# checklist-rationale rows of the rebuilt train (thinking off), 2 epochs on one 8xH100 node. Differences from the
-# recipe are marked "deckfix". Folded saves at epoch 1 and at the end (epoch 2), chosen on val (probe class first).
+# checklist-rationale rows of the rebuilt train (thinking off) plus 1,060 replay rows, 2 epochs on one 8xH100 node.
+# Differences from the recipe are marked "deckfix". Folded saves at epoch 1 and at the end (epoch 2), chosen on val
+# (general floor, then the probe class, then fit).
 # Launch: modal run sft_modal.py::train (see its docstring)
 
 # --- Model ---
@@ -8,8 +9,12 @@ model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 moe_balancing: bias_update
 
 # --- Dataset ---
-dataset: /data/train.jsonl            # {"id", "prompt": [system, user, assistant]}, the eval's exact turns
+# deckfix: rationale/train+replay.jsonl, 6,000 deck rows {"id", "prompt": [system, user, assistant]} (the eval's
+# exact turns, thinking off) and 1,060 replay rows (base Lightning's own answers to general prompts, half with
+# reasoning_content, 250 with tool calls and a "tools" column)
+dataset: /data/train.jsonl
 conversation_field: prompt
+tools_field: tools
 
 # --- Parallelism & MoE precision ---
 expert_parallel_size: 8
@@ -37,7 +42,7 @@ max_length: 16384
 
 # --- Training schedule ---
 per_device_train_batch_size: 1
-gradient_accumulation_steps: 1        # deckfix: 8 packed rows a step, about 150 steps an epoch
+gradient_accumulation_steps: 1        # deckfix: 8 packed rows a step, about 165 steps an epoch
 num_train_epochs: 2
 
 # --- Optimizer & LR schedule ---

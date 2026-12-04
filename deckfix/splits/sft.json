@@ -36,6 +36,11 @@
   "rows": 6000,
   "sha256": "e827c4510cbc633a7f1a1b04d0b46f29bc5b6389919277101e9d9b53c8ac77c6"
  },
+ "rationale/train+replay": {
+  "bytes": 52281280,
+  "rows": 7060,
+  "sha256": "342136fdc0353f21f6b3a45201fbfe08e076fc4d54bb794b00655c9f6db21496"
+ },
  "rationale/val": {
   "bytes": 3885708,
   "rationale_tokens": {
@@ -46,5 +51,37 @@
   },
   "rows": 514,
   "sha256": "cb6ad1a1a3a844c8e6d5188760c841dce1d2361b01ce1bb180b7065f209b67e0"
+ },
+ "replay": {
+  "bytes": 7024840,
+  "generator": "openrouter: nvidia/nemotron-3.5-lightning (BF16 providers), seed 0",
+  "rows": 1060,
+  "sha256": "5357e0cd569a6446b0f756210beb779cbbdb668c367853ba70150a747a7930ee",
+  "verdicts": {
+   "gsm8k": {
+    "keep": 156,
+    "wrong answer": 24
+   },
+   "hermes_fc": {
+    "keep": 293,
+    "tool calls do not fit": 27
+   },
+   "math": {
+    "finish length": 1,
+    "keep": 101,
+    "reasoning over budget": 3,
+    "row over max_length": 1,
+    "wrong answer": 44
+   },
+   "tulu_if": {
+    "keep": 385,
+    "reasoning over budget": 4,
+    "row over max_length": 1
+   },
+   "ultrachat": {
+    "keep": 339,
+    "row over max_length": 1
+   }
+  }
  }
 }

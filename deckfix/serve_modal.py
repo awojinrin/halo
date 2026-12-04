@@ -21,7 +21,8 @@ SERVED_NAME = os.environ.get("DECKFIX_SERVED_NAME", "lightning-base")
 PORT = 8000
 MAX_MODEL_LEN = 40960  # a ~3k-token prompt plus the 32,768-token output cap
 MAX_NUM_SEQS = int(os.environ.get("DECKFIX_MAX_NUM_SEQS", "64"))  # general.py's short answers batch wider (256)
-MAX_CONTAINER_S = 32 * 60  # hard cap on one container's life, about $2.2 of H100 time: a lost client can't leave it up
+# hard cap on one container's life (32 min is about $2.2 of H100 time), so a lost client can't leave it up
+MAX_CONTAINER_S = int(os.environ.get("DECKFIX_MAX_CONTAINER_MIN", "32")) * 60
 VLLM_PYTHONPATH = "/opt/vllm_patches:/opt/nccl_compat"  # the image's own PYTHONPATH, which loads its vLLM patches
 MODAL_DEPS = "/opt/modal_deps"
 
@@ -34,7 +35,8 @@ image = (
                   f"python -m pip install --no-cache-dir --target {MODAL_DEPS} modal=={modal.__version__}")
     # the container reads what to serve from here, as it does not see the launching shell's environment
     .env({"HF_HOME": "/hf", "PYTHONPATH": f"{VLLM_PYTHONPATH}:{MODAL_DEPS}", "DECKFIX_SERVE_CKPT": CKPT,
-          "DECKFIX_SERVED_NAME": SERVED_NAME, "DECKFIX_MAX_NUM_SEQS": str(MAX_NUM_SEQS)})
+          "DECKFIX_SERVED_NAME": SERVED_NAME, "DECKFIX_MAX_NUM_SEQS": str(MAX_NUM_SEQS),
+          "DECKFIX_MAX_CONTAINER_MIN": str(MAX_CONTAINER_S // 60)})
 )
 hf_cache = modal.Volume.from_name("deckfix-hf-cache", create_if_missing=True)
 ckpt = modal.Volume.from_name("deckfix-ckpt", create_if_missing=True)

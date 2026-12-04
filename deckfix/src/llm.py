@@ -104,23 +104,25 @@ class Endpoint:
 # can use the whole output cap without answering; NVIDIA's endpoint takes its sample budget, leaving room for the JSON.
 LIGHTNING_SAMPLING = {"temperature": 1.0, "top_p": 0.95}
 REASONING_BUDGET = 16384
+OPENROUTER = "https://openrouter.ai/api/v1"
+# OpenRouter reports each request's cost in its usage when asked; the cost estimate and the stop read it
+OPENROUTER_COST = {"usage": {"include": True}}
 ENDPOINTS = {
     # OpenRouter, pinned to BF16 providers so the baseline matches the BF16 checkpoint that gets trained.
     # Its BF16 providers do not enforce reasoning.max_tokens for this model, so no budget is sent.
     "nemotron-3.5-lightning": Endpoint(
         "https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning", "OPENROUTER_API_KEY",
-        {**LIGHTNING_SAMPLING, "reasoning": {"enabled": True}, "provider": {"quantizations": ["bf16"]}}),
+        {**LIGHTNING_SAMPLING, "reasoning": {"enabled": True}, "provider": {"quantizations": ["bf16"]},
+         **OPENROUTER_COST}),
     "nemotron-3.5-lightning-nothink": Endpoint(
         "https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning", "OPENROUTER_API_KEY",
-        {**LIGHTNING_SAMPLING, "reasoning": {"enabled": False}, "provider": {"quantizations": ["bf16"]}}),
+        {**LIGHTNING_SAMPLING, "reasoning": {"enabled": False}, "provider": {"quantizations": ["bf16"]},
+         **OPENROUTER_COST}),
     # NVIDIA's free trial endpoint (build.nvidia.com); serves the NVFP4 checkpoint
     "nemotron-3.5-lightning-nim": Endpoint(
         "https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-lightning-30b-a3b", "NVIDIA_API_KEY",
         {**LIGHTNING_SAMPLING, "chat_template_kwargs": {"enable_thinking": True}, "reasoning_budget": REASONING_BUDGET}),
 }
-OPENROUTER = "https://openrouter.ai/api/v1"
-# OpenRouter reports each request's cost in its usage when asked; the cost estimate and the stop read it
-OPENROUTER_COST = {"usage": {"include": True}}
 ENDPOINTS |= {
     # Open peers, sampled like base Lightning, on the highest-precision providers listed: no Qwen3.6 provider serves
     # BF16, so FP8. Qwen gets Lightning's 16k thinking budget; GPT-OSS bounds its reasoning by effort instead.
@@ -237,10 +239,10 @@ def _gemini_request(model: str, prompt: str) -> tuple[str, dict, dict]:
     return url, body, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}
 
 
-def _gemini_answer(resp: dict) -> tuple[str, dict]:
+def _gemini_answer(resp: dict) -> tuple[str, dict, str]:
     text = "".join(p.get("text", "") for c in resp.get("candidates", [])[:1]
                    for p in c.get("content", {}).get("parts", []) if not p.get("thought"))
-    return text, resp.get("usageMetadata", {})
+    return text, resp.get("usageMetadata", {}), ""
 
 
 def _openai_request(ep: Endpoint, messages: list[dict], seed: int | None,
@@ -269,12 +271,17 @@ def _tool_calls(msg: dict) -> list[dict]:
     return calls
 
 
-def _openai_answer(resp: dict) -> tuple[str, dict]:
-    """The answer text and its usage, in the Gemini usage keys the reports read (raw usage kept under "openai", the
-    parsed tool calls under "tool_calls")."""
+def _openai_answer(resp: dict) -> tuple[str, dict, str]:
+    """The answer text, its usage in the Gemini usage keys the reports read (raw usage kept under "openai", the
+    parsed tool calls under "tool_calls"), and its reasoning text: the reasoning field vLLM's parser or OpenRouter
+    fills, else a <think> block left in the content."""
     choice = (resp.get("choices") or [{}])[0]
     msg = choice.get("message") or {}
-    text = THINK_RE.sub("", msg.get("content") or "")
+    content = msg.get("content") or ""
+    text = THINK_RE.sub("", content)
+    inline = THINK_RE.search(content)
+    reasoning = (msg.get("reasoning_content") or msg.get("reasoning")
+                 or (inline.group(0)[len("<think>"):-len("</think>")] if inline else ""))
     u = resp.get("usage") or {}
     thoughts = (u.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
     # finish_reason "length" means the token cap cut the answer, usually mid-thought with no JSON yet
@@ -282,7 +289,7 @@ def _openai_answer(resp: dict) -> tuple[str, dict]:
                  candidatesTokenCount=u.get("completion_tokens", 0) - thoughts,
                  finish_reason=choice.get("finish_reason"), provider=resp.get("provider"), openai=u,
                  tool_calls=_tool_calls(msg))
-    return text, usage
+    return text, usage, reasoning
 
 
 DAILY_CAP = "PerDay"  # marker in quota errors for a cap that only lifts at the daily reset
@@ -308,10 +315,10 @@ def call(model: str, prompt: str | list[dict], retries: int = 1, seed: int | Non
     for attempt in range(retries + 1):
         t0 = time.time()
         try:
-            text, usage = answer(_post(url, body, headers))
+            text, usage, reasoning = answer(_post(url, body, headers))
             attempts.append("200")
             return dict(text=text, usage=usage, latency=round(time.time() - t0, 1), error=None, attempts=attempts,
-                        route=ep.base_url if ep else "gemini-api")
+                        route=ep.base_url if ep else "gemini-api", **({"reasoning": reasoning} if reasoning else {}))
         except urllib.error.HTTPError as ex:
             raw = ex.read().decode(errors="replace")
             # keep which quota ran out and when to retry, not just the generic first line

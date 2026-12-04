@@ -106,6 +106,50 @@ def check_config() -> None:
     subprocess.run(["python", "-c", CHECK_CONFIG], check=True, cwd="/workspace", env=_halo_env())
 
 
+CHECK_RENDER = r"""
+import json
+from datasets import load_dataset
+from transformers import AutoTokenizer
+from halo.data.pipeline.text_rows import build_chat_row_processor
+tok = AutoTokenizer.from_pretrained("nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16")
+ds = load_dataset("json", data_files="/data/train.jsonl", split="train")  # one Arrow schema over every row, as Halo
+eos = frozenset({tok.convert_tokens_to_ids("<|im_end|>"), tok.eos_token_id})
+process = build_chat_row_processor(tok, 16384, "prompt", tools_field="tools", eos_token_ids=eos)
+
+def kind(r):
+    last = r["prompt"][-1]
+    if not r["id"].startswith("replay_"):
+        return "deck"
+    return ("tool call, " if last.get("tool_calls") else "") + ("thinking" if last.get("reasoning_content") else "no thinking")
+
+seen, bad = {}, 0
+for r in ds:
+    k = kind(r)
+    seen[k] = seen.get(k, 0) + 1
+    ids = process(r)["input_ids"]
+    text = tok.decode(ids)
+    tools = json.loads(r["tools"]) if r.get("tools") else None
+    msgs = [{k2: v for k2, v in m.items() if v is not None} for m in r["prompt"][:-1]]
+    think = bool(r["prompt"][-1].get("reasoning_content"))
+    gen = tok.apply_chat_template(msgs, tools=tools, add_generation_prompt=True, tokenize=False, enable_thinking=think)
+    ok = text.startswith(gen)
+    bad += not ok
+    if seen[k] == 1 or not ok:
+        print(f"--- {k}: {len(ids)} tokens; extends the thinking-{'on' if think else 'off'} generation prompt: {ok}")
+        print("generation prompt ends:", repr(gen[-60:]))
+        print("trained turn starts:  ", repr(text[len(gen):len(gen) + 240]) if ok else repr(text[-600:]))
+        print("row ends:             ", repr(text[-120:]))
+print("rows per kind:", seen, "| rows not extending their generation prompt:", bad)
+"""
+
+
+@app.function(image=image, timeout=900, volumes={"/hf": hf_cache})
+def check_render() -> None:
+    """Render every row of DECKFIX_SFT_DATA with Halo's chat render and tokenizer, on a CPU container: each row must
+    extend the generation prompt of its own thinking mode, with its reasoning and tool calls in the trained turn."""
+    subprocess.run(["python", "-c", CHECK_RENDER], check=True, cwd="/workspace", env=_halo_env())
+
+
 @app.function(image=image, gpu=f"H100:{GPUS}", volumes={"/hf": hf_cache, "/ckpt": ckpt}, timeout=TRAIN_TIMEOUT_S,
               cpu=16, memory=128 * 1024, max_containers=1, retries=0)  # lazy EP load: ~4 GiB host RAM a rank
 def train() -> None:

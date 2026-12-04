@@ -1,0 +1,68 @@
+{
+ "tulu_if": {
+  "repo": "allenai/tulu-3-sft-personas-instruction-following",
+  "revision": "fe0c7d350c9b4542b8d829a6f1daa1c259f0ba0e",
+  "licence": "odc-by",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "usable": 29980,
+  "dropped_for_overlap": 5,
+  "asked": 390,
+  "kept_target": 300
+ },
+ "ultrachat": {
+  "repo": "HuggingFaceH4/ultrachat_200k",
+  "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+  "licence": "mit",
+  "files": [
+   "data/train_sft-00000-of-00003-a3ecf92756993583.parquet"
+  ],
+  "usable": 68928,
+  "dropped_for_overlap": 0,
+  "asked": 340,
+  "kept_target": 260
+ },
+ "gsm8k": {
+  "repo": "openai/gsm8k",
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "licence": "mit",
+  "files": [
+   "main/train-00000-of-00001.parquet"
+  ],
+  "usable": 7473,
+  "dropped_for_overlap": 0,
+  "asked": 180,
+  "kept_target": 150
+ },
+ "math": {
+  "repo": "EleutherAI/hendrycks_math",
+  "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+  "licence": "mit",
+  "files": [
+   "algebra/train-00000-of-00001.parquet",
+   "counting_and_probability/train-00000-of-00001.parquet",
+   "geometry/train-00000-of-00001.parquet",
+   "intermediate_algebra/train-00000-of-00001.parquet",
+   "number_theory/train-00000-of-00001.parquet",
+   "prealgebra/train-00000-of-00001.parquet",
+   "precalculus/train-00000-of-00001.parquet"
+  ],
+  "usable": 7496,
+  "dropped_for_overlap": 1,
+  "asked": 150,
+  "kept_target": 100
+ },
+ "hermes_fc": {
+  "repo": "NousResearch/hermes-function-calling-v1",
+  "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+  "licence": "apache-2.0",
+  "files": [
+   "func-calling-singleturn.json"
+  ],
+  "usable": 1090,
+  "dropped_for_overlap": 0,
+  "asked": 320,
+  "kept_target": 250
+ }
+}

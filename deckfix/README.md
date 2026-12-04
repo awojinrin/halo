@@ -113,14 +113,22 @@ bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink --split 
 ```bash
 PYTHONPATH=<dir with lm-eval[ifeval]==0.4.13 and pyarrow> ~/.venvs/halo/bin/python general.py fetch   # rewrite the subsets
 PYTHONPATH=<same> ~/.venvs/halo/bin/python general.py check     # every grader passes the reference answers, fails altered ones
-DECKFIX_SCRIPT=general.py DECKFIX_MAX_NUM_SEQS=256 bash modal_eval.sh eval vllm-lightning-base vllm-lightning-base-nothink
+DECKFIX_SCRIPT=general.py DECKFIX_MAX_NUM_SEQS=256 DECKFIX_GPU_MAX_USD=3 DECKFIX_MAX_CONTAINER_MIN=45   bash modal_eval.sh eval vllm-lightning-base@0 vllm-lightning-base-nothink@0 --concurrency 256
 ```
+
+Both modes of one model take about 30 min of H100 with the load, so the cap and the container's life go up from their defaults.
+
+## Replay rows
+
+`src/replay.py` builds the general rows the re-SFT trains beside the deck rows: base Lightning's own answers to public prompts (instruction following, chat, GSM8K and MATH train, Hermes function calling), half with thinking on. `fetch` draws the prompts at pinned revisions into `replay/`, `generate` asks base Lightning on OpenRouter (BF16 providers; a smoke batch, an estimate and a stop at `DECKFIX_API_MAX_USD`), and `build` keeps the answers that pass its filters and writes `sft/replay.jsonl` and `sft/rationale/train+replay.jsonl` under `DECKFIX_DATA`, hashed in `splits/sft.json`. The answers cannot be regenerated bit for bit, so the published dataset carries the rows.
 
 ## Organizer re-run
 
 `eval/eval.sh --model <hub id or path> --seed <int>` is the submission's eval command. It runs in Halo's vLLM 1.3.0 image as root on one GPU. It installs the pinned OPM Flow (`eval/install_opm.sh`: OPM's PPA, signing key committed, every `libopm-*` package at 2026.10-1~noble, the `opm` wheel by hash). It serves the model with vLLM, unless `VLLM_SERVER_URL` names a running server, asks the 160 frozen test and hard decks in each thinking mode and prints one JSON score line per mode. Each request's sampling seed comes from `--seed` and the deck's id (`pilot.py eval vllm-<name>@<seed>`).
 
-`train.sh` is the reproduce command: it fetches the SFT rows from the published dataset, checks them against `splits/sft.json`, and runs Halo's LoRA SFT under torchrun on one 8-GPU node. `--rebuild` regenerates the rows with OPM Flow instead (`dataset.py rebuild`, `sft.py rebuild`), checked against the committed manifests.
+`eval/check_image_modal.py` runs the install in that image on a Modal CPU container and grades a model's cached answers there, to compare with the dev host.
+
+`train.sh` is the reproduce command: it fetches the training rows (deck and replay rows, mixed) from the published dataset, checks them against `splits/sft.json`, and runs Halo's LoRA SFT under torchrun on one 8-GPU node. `--rebuild` regenerates the deck rows with OPM Flow instead (`dataset.py rebuild`, `sft.py rebuild`), checked against the committed manifests, then fetches the replay rows by hash and mixes them (`replay.py mix`).
 
 ## Training on Modal
 
@@ -129,6 +137,7 @@ DECKFIX_SCRIPT=general.py DECKFIX_MAX_NUM_SEQS=256 bash modal_eval.sh eval vllm-
 ```bash
 ~/.venvs/halo/bin/modal run sft_modal.py::doctor           # one H100: arch, driver R580+, the image's GPU stack
 DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::check_config   # CPU: parse the YAML, import the script
+DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::check_render   # CPU: every row through Halo's chat render
 DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::train          # 8xH100, hard timeout 25 min (DECKFIX_SFT_TIMEOUT_MIN)
 ```
 
@@ -146,6 +155,8 @@ DECKFIX_SFT_DATA=<rows.jsonl> ~/.venvs/halo/bin/modal run sft_modal.py::train   
 | `src/rationale.py` | Builds each SFT target's rationale from checks on what the prompt shows |
 | `src/test_rationale.py` | Checks every rationale's numbers against its prompt, and that the eval prompt is unchanged |
 | `src/sft.py` | Writes the SFT files, with and without the rationale, a seeded subset, and their length stats with Lightning's chat template |
+| `src/general.py`, `general/` | The general-skills check and its fixed public subsets |
+| `src/replay.py`, `replay/` | Replay rows: the prompts, their sources, and base Lightning's filtered answers |
 | `sft_modal.py`, `sft/` | LoRA SFT on a Modal 8xH100 node, and its configs |
 | `splits/` | Split manifests, the audit report and the SFT file manifest (`sft.json`) |
 | `src/sim.py` | Runs `flow`, collects log messages and summary vectors, and builds the shut-in (no wells) variant |
