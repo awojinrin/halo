@@ -76,7 +76,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 4 | Modal | Re-SFT epoch 1 scoring on one H100: general check both modes, then val; app about 02:39 to 03:03:32 CST, stopped by a dropped connection with 1,029/1,030 thinking-off answers | about $1.66 |
 | Dec 4 | Modal | Epoch 1 resume: the last general answer and val, 8 min to 03:12:28 CST (val then regraded locally from the cached answers) | about $0.55 |
 | Dec 4 | Modal | Re-SFT epoch 2 scoring on one H100: general check both modes, then val; 03:12:29 to 03:35:04 CST (22.6 min) | about $1.56 |
-| | | Modal spend from the $208.42, running total so far | about $20.4 |
+| Dec 5 | Modal | Thinking-on check, one H100 each, 62 val decks (54 probe, 8 healthy): re-SFT epoch 2 to 10:33:07 CST (about 10.3 min), base Lightning 10:33:27 to 10:46:38 CST (13.2 min) | about $1.62 |
+| | | Modal spend from the $208.42, running total so far | about $22.0 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -368,11 +369,13 @@ Hold one new class (`well_controls`) out of train entirely and put about 53 of i
 | Dec 4 | Score SFT epoch 2 on the new val: its baseline on the probe and the new classes. | about $0.40 |
 | Dec 4 | General check ([General-skills guard](#general-skills-guard-dec-3)): base Lightning and SFT epoch 2, both thinking modes. Test the OPM install in the vLLM image on a Modal CPU container. | about $2-3, plus cents |
 | Dec 4 | Replay rows: base Lightning's own answers to 1,380 public prompts through OpenRouter BF16 (OpenRouter credit, not Modal). | about $0.45, cap $2 |
-| Dec 5 | Re-SFT from base on the 6,000 rows plus about 1,060 replay rows (`deckfix/sft/resft-lora.yaml`), 2 epochs with a save at each: about 21.4M tokens an epoch, so about 16 min of training and 25 min of container. Epoch 3 lost on val last time. | about $14 |
-| Dec 5 | Score both saves on val and on the general check. | about $3 |
-| Dec 6-7 | Offline GRPO from the chosen re-SFT save on prompts with mixed pass@8; score on val. | about $12-17 |
-| Dec 8 | Choose on val (probe first), final eval on test and hard. | about $0.30 |
-| Dec 9 | Write-up and buffer. | $0 |
+| Dec 4 (done) | Re-SFT from base on the 6,000 rows plus 1,060 replay rows (`deckfix/sft/resft-lora.yaml`), 2 epochs with a save at each. | about $11.4 |
+| Dec 4 (done) | Score both saves on val and on the general check; epoch 2 chosen ([Re-SFT and the checkpoint choice](#re-sft-and-the-checkpoint-choice-dec-4)). | about $3.8 |
+| Dec 5 (done) | Thinking-on check on the probe ([Thinking on, Dec 5](#thinking-on-on-the-probe-dec-5)). | about $1.6 |
+| Dec 6-9 | Offline GRPO from re-SFT epoch 2, thinking off, on prompts with mixed pass@8; score on val. Waits for the participant. | about $12-17 |
+| Dec 10 | Choose on val (probe first), final eval on test and hard. | about $0.30 |
+| Dec 11-12 | Write-up (HF Space), HF dataset and model repos, manifest, trajectories. | $0 |
+| Dec 13 | Buffer. The deadline is 11:59 PM Pacific (Dec 14, 1:59 AM Central). | $0 |
 
 With the $200 credit the whole sequence is about $33-40. Without it, about $8.7 of Starter credit is left by the ledger, not re-checked: re-check the billing page, then run only the re-SFT as one epoch with a single save (`deckfix/sft/resft-lora-1epoch.yaml`, about 14 min, about $8) and the final eval (about $0.35), and skip GRPO. That leaves no room for val scoring; with one save there is no choice for val to make.
 
@@ -593,6 +596,44 @@ Both saves pass the floor. Epoch 2's BFCL with thinking on is its largest drop, 
 - **Where the saves differ.** Epoch 1 flags 11 healthy decks (6 as `fluid_density`, 5 as `thickness_scale`). Epoch 2 flags 2 and instead calls 6 c4 and 11 c6 decks healthy. c6 lost 7 to 9 decks from SFT epoch 2 in both saves, nearly all called healthy.
 - **Choice: epoch 2 (`checkpoint-326`).** Both pass the floor and tie on the probe (0 and 0), so fit decides: 424 against 413.
 
+## Thinking on, on the probe, Dec 5
+
+The question: does thinking catch what thinking off misses, above all the 54 `well_controls` probe decks? Base Lightning with a 16k thinking budget had fixed 9 of 12 c2 decks on test that every no-think model missed. The participant approved a check of about $1.5, capped at $2.5.
+
+Base Lightning and re-SFT epoch 2, thinking on, seed 0, a 16,384-token thinking budget and a 32,768-token cap as in the Dec 2 baseline, one H100 each, on val only. Both answers came near the full budget on every deck, so the full stratified sample (8 decks of each class, 142 in all) would have cost about $1.7 a model. It was cut to the 54 probe decks plus 8 healthy decks picked with seed 0. Results in `deckfix/results/eval_val_vllm-lightning-{base,resft-e2}@0.{json,md}` (62 decks each).
+
+| | Base, thinking on | Re-SFT e2, thinking on | Re-SFT e2, thinking off (full val) |
+|---|---|---|---|
+| Probe fixed | 0/54 | 0/54 | 0/54 |
+| Probe called healthy | 1 | 17 | 49 |
+| Probe edits to `WCONPROD` | 4 | 5 | 0 |
+| Healthy flagged | 8/8 | 5/8 | 2/100 |
+| Unparseable | 9 | 2, and 8 more with no `verdict` | 0 |
+| Cut by the 32,768 cap | 3 | 0 | 0 |
+| Output tokens, median / p95 | 16,568 / 18,775 | 16,933 / 17,400 | 698 / about 1,000 |
+| Thinking at the 16,383 budget | 60 of 62 | 54 of 62 | - |
+| Decode, 62 in flight | 2,150 tokens/s | 2,456 tokens/s | - |
+
+- **Thinking fixes no probe deck.** Base names a trained class on almost every probe deck (`grid_and_wells` 18, `contact_depth` 11, `relperm_endpoint` 9). Epoch 2 calls 17 healthy and spreads the rest over trained classes.
+- **The right lever, a value the brief does not give.** With thinking, epoch 2 lowered the producer's minimum BHP on 4 probe decks (to values from 400 to 1,000 in the deck's units), the right edit, while thinking off never touched `WCONPROD`. Each one failed the reference gate on WBHP:PROD (normalized error 0.98 against the 0.05 tolerance). The clean deck sets that limit 100 bar (1,450 psi) below the initial pressure (`gen.py`), a value the brief never states: the brief says only "liquid-rate control". So a probe fix has to copy the generator's convention, which every training deck shows in its `WCONPROD` line but no brief explains. The probe measures transfer of the habit and of that convention together.
+- **Thinking breaks the trained format.** Epoch 2 trained the deck task with thinking off only; with thinking on, 8 of its 62 answers drop the `verdict` field and 2 are not valid JSON. Base produced 9 unparseable answers.
+- **False alarms go up.** Base flags all 8 healthy decks and epoch 2 flags 5, against 2 of 100 for epoch 2 with thinking off.
+- **Cost.** About 17k output tokens a deck against about 700, roughly 24 times the decode for no gain here.
+
+**Recommendation.** GRPO trains and evaluates with thinking off: thinking-on rollouts cost about 24 times more and earned nothing on the probe. The eval's headline mode stays thinking off, and thinking on stays a reported side row as for base. Separately, the probe's reference fix depends on a constant the brief does not state. A change to the brief or the grader, or a probe class whose fix the brief settles, would be a design change, and is left to the participant.
+
+## Organizer FAQ, Dec 5
+
+From the organizers' Discord FAQ (last updated Dec 5) and their Dec 3 announcement, as relayed by the parent session:
+
+- **Deadline:** Dec 13, 11:59 PM Pacific (Dec 14, 1:59 AM Central). Pushes to GitHub or HF after that do not count. The branch is judged as it stands at the deadline, and pushing after `final_review: true` is fine until then.
+- **Eval time limit:** 2 hours on vLLM for one run of our eval on our model with one seed, grading included. The base-model run and engine start-up do not count. Everything else except training must fit in 30 minutes. They run our vLLM launch line and eval command as written, and we define the URL form, API key and chat template. The server runs in a separate vLLM image; the eval may serve from an upstream vLLM image pinned by digest (an exception to the 1.3.0 rule). A Modal sandbox may use its own image if the repo defines it with pinned packages. Our thinking-off eval on test and hard is about 0.2M output tokens, minutes. A thinking-on run of the same 160 cases was 2.65M tokens, about 20 min at the rates above.
+- **Manifest:** `run.command` is the fine-tuning run and `finetune.eval_command` the eval, run on the base model and on our checkpoint. Both run from the submission branch, so they may call scripts not in `base_commit`; our commits must sit on top of `base_commit` in one history. The GitHub App must be installed on the repos (it is on halo and halo-private; check the public fork when it exists).
+- **Partner prizes** are judged from a "Platforms used" section of the write-up, `partner_tracks` and section 6 of the manifest: what ran on each platform and how much (hours, tokens, spend), with links to the code that calls it. Modal ran all training, serving and grading, so the ledger's Modal rows feed that section, and the OpenRouter and OpenAI rows too.
+- **Write-up:** no weighted rubric; results and how to reproduce them matter most. Text generated in one go costs points. HF Space or Lovable only.
+- **Trajectories** may be cleaned of secrets, personal data and unrelated sessions, but what remains must not be rewritten. Missing trajectories cost only "Best projects overall", which also weighs public reception (the X post).
+- One repeat per side is enough for benchmark rows (optimization tracks, not ours).
+
 ## Organizer re-run, Dec 3
 
 From the FAQ:
@@ -679,7 +720,7 @@ bash deckfix/train.sh                # run.command; run.config deckfix/sft/resft
 
 | What | Contents | Still to write |
 |---|---|---|
-| Dataset, `<participant>/deckfix` (public by Dec 10) | SFT rows (`rationale/` and `plain/` train and val), replay rows with their sources, the case files of train and val, the manifests | Dataset card: White Circle Halo Competition; generator and OPM self-check; seed ranges and the overlap audit; replay sources and licences; generated with `openrouter: nvidia/nemotron-3.5-lightning` (base self-distillation, no frontier outputs); the OPM/opm-tests SPE1 licence for the derived decks, to check |
+| Dataset, `<participant>/deckfix` (public before the Dec 13 deadline) | SFT rows (`rationale/` and `plain/` train and val), replay rows with their sources, the case files of train and val, the manifests | Dataset card: White Circle Halo Competition; generator and OPM self-check; seed ranges and the overlap audit; replay sources and licences; generated with `openrouter: nvidia/nemotron-3.5-lightning` (base self-distillation, no frontier outputs); the OPM/opm-tests SPE1 licence for the derived decks, to check |
 | Model, `<participant>/...` | The chosen folded checkpoint (63 GB safetensors), the release tokenizer and chat template | Model card: competition, base model and its licence, recipe, val, test and hard results, general-check results, limits |
 | Eval data | The frozen test and hard cases are committed in `deckfix/data/` (5.5 MB); `eval_data` can name that path | A mirror on HF is optional |
 | Trajectories | Session logs, scanned and compressed | Over 10 MB goes to HF |
@@ -720,4 +761,5 @@ What it means for the Lightning plan:
 - **Re-SFT data: built on Dec 2** ([Re-SFT data build](#re-sft-data-build-dec-2)). The 2-epoch re-SFT, the epoch 2 val baseline, the val scoring and GRPO all wait for the participant to confirm the $200 Modal credit. Without it, the one-epoch fallback config is ready.
 - **General guard and organizer re-run: built on Dec 3, offline** ([General-skills guard](#general-skills-guard-dec-3), [Organizer re-run](#organizer-re-run-dec-3)).
 - **Dec 4: checks run, replay rows built** ([Dec 4](#general-check-replay-rows-and-the-epoch-2-val-baseline-dec-4)). The OPM install works in the vLLM image after a fix. Epoch 2 passes the general floor. Its val baseline is 0/54 on the probe and 0 to 1 of 36 on each new class. The re-SFT on the 7,060 rows ran from 02:18:07 CST.
-- **Re-SFT scored, epoch 2 chosen** ([Re-SFT and the checkpoint choice](#re-sft-and-the-checkpoint-choice-dec-4)). `lightning-lora-resft/checkpoint-326` handles 424/514 val decks (SFT epoch 2: 309), passes the general floor, and fixes no probe deck. Next: the parent session decides on GRPO. Still open: the HF dataset and model repos, and the final eval on test and hard.
+- **Re-SFT scored, epoch 2 chosen** ([Re-SFT and the checkpoint choice](#re-sft-and-the-checkpoint-choice-dec-4)). `lightning-lora-resft/checkpoint-326` handles 424/514 val decks (SFT epoch 2: 309), passes the general floor, and fixes no probe deck.
+- **Dec 5: thinking on fixes no probe deck either** ([Thinking on](#thinking-on-on-the-probe-dec-5)). Recommended: GRPO and the eval's headline mode with thinking off. The deadline is Dec 13, 11:59 PM Pacific ([Organizer FAQ](#organizer-faq-dec-5)). Next: GRPO waits for the participant. Still open: the HF dataset and model repos, and the final eval on test and hard.
