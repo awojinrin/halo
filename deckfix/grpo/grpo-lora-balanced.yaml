@@ -1,0 +1,77 @@
+# The GRPO retry: grpo-lora.yaml on verdict-balanced groups, zero-sum advantages and a KL to epoch 2. Differences from
+# grpo-lora.yaml are marked "retry"; from Halo's examples/grpo/offline/nemotron_h/
+# offline-grpo-nemotron-3.5-lightning-gsm8k-ep8.yaml, "deckfix".
+# Launch: modal run sft_modal.py::train with DECKFIX_TRAIN_SCRIPT=scripts/training/grpo/offline.py (see its docstring)
+
+# --- Model ---
+model_name_or_path: /ckpt/lightning-lora-resft/checkpoint-326   # deckfix: re-SFT epoch 2, a folded save
+moe_balancing: none                   # the save's bias still routes; none leaves it where the re-SFT put it
+
+# --- Parallelism ---
+expert_parallel_size: 8
+fp32_grad_reduce: true                # deckfix: as the re-SFT
+
+# --- Dataset ---
+# retry: grpo.py build-balanced, one row a train prompt {"prompt": [system, user], "completions": 8 x [assistant],
+# "rewards": 8 x 1.0 (OPM passes) or 0.0}, prompts with pass@8 from 1 to 7 only; answers sampled with thinking off.
+# Groups are trimmed so false alarms and "healthy" answers on faulty decks carry equal advantage
+dataset: /data/train.jsonl
+test_size: 0.02                       # deckfix: a few groups for eval loss; checkpoints are chosen on val
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: z_norm              # retry: zero-sum in each group; quantile_norm on 0/1 rewards gives a 7-of-8
+                                      # group a net -0.43, which pushed down the passing answers too
+kl_beta: 0.05                         # retry: k3 KL to epoch 2, the policy with its adapters disabled (no second model)
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true
+
+# --- LoRA (the re-SFT's targets and rank) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+- up_proj
+- down_proj
+merge_expert_lora_on_save: true       # the save is a servable checkpoint (~59 GiB)
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8        # 64 rows (8 groups) a step
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-05                # retry: half of grpo-lora.yaml's 2e-5
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 3                       # deckfix: about 5% of the steps
+
+# --- Sequence lengths ---
+max_prompt_length: 4608               # deckfix: deck prompts run to about 4,100 tokens
+max_completion_length: 1536           # deckfix: thinking-off answers run to about 1,100
+
+# --- Output ---
+output_dir: /ckpt/lightning-grpo-balanced
+save_strategy: epoch                  # deckfix: one save, at the end of the one epoch
+save_only_model: true
+eval_strategy: "no"
+generate_eval_examples: false
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+seed: 0
+
+# --- Tokens ---
+pad_token: <unk>
