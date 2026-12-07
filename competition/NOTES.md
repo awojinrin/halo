@@ -81,7 +81,10 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 7 | Modal | GRPO sampling: re-SFT epoch 2 thinking off, 8 seeds on 960 train prompts (7,680 answers, 5.6M output tokens at 3,822 tokens/s, 256 in flight), one H100, 28 min to 11:34:49 CST; graded locally with OPM. Two CPU config checks (one caught `warmup_ratio`) | about $1.95 |
 | Dec 7 | Modal | GRPO training: offline GRPO on 484 groups (3,872 answers), LoRA on re-SFT epoch 2, 8xH100, app 11:37:55-11:47:51 CST (60 steps in 4.6 min, then the gathered save) | about $5.6 |
 | Dec 7 | Modal | GRPO checkpoint scored on one H100: the general check in both modes and val thinking off, 28 min to 12:16:42 CST | about $1.93 |
-| | | Modal spend from the $208.42, running total so far | about $32.0 |
+| Dec 7 | Modal | GRPO retry sampling: re-SFT epoch 2 thinking off, 8 seeds on 640 more healthy train decks (5,120 answers, 3.4M output tokens), one H100, 24 min to 13:54:50 CST; graded locally with OPM. One CPU config check | about $1.70 |
+| Dec 7 | Modal | GRPO retry training: 608 verdict-balanced groups, z_norm, KL 0.05, LR 1e-5, 8xH100, app 13:58:46-14:11:02 CST (75 steps in 9.3 min, then the gathered save) | about $6.9 |
+| Dec 7 | Modal | GRPO retry checkpoint scored on one H100: the general check in both modes and val thinking off, 27 min to 14:38:56 CST | about $1.91 |
+| | | Modal spend from the $208.42, running total so far | about $42.5 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -689,6 +692,44 @@ GRPO's suites with thinking on: IFEval 92.0%, MMLU-Pro 79.3%, GSM8K 93.6%, BFCL 
 - **Mechanism.** GRPO answers 67 of 100 healthy decks with a fault, and of its 183 failed faulty decks, 161 name a wrong class, 13 the right class with a fix that fails, and 9 call it healthy. Its groups taught that: of the failed answers in them, 463 call a faulty deck healthy and 57 flag a healthy deck, so the loss pushed down a "healthy" verdict about 8 times as often as a false alarm. 434 of the 484 groups are faulty decks, 2,560 of the passing answers name a fault and 339 keep a healthy deck. The model learned to name a fault, not to find the right one. A rerun would need the healthy groups weighted to balance the verdicts, and that is a new design and a new spend, so it waits for the participant.
 - **Cost:** sampling about $1.95, training about $5.6, scoring 28 min on one H100 about $1.93: about $9.5 for GRPO.
 
+## GRPO retry with balanced verdicts, Dec 7
+
+The participant approved one retry: if it lost on val, epoch 2 would be locked the same day. It lost, so **epoch 2 (`lightning-lora-resft/checkpoint-326`) is locked.**
+
+- **Verdict balance.** `src/grpo.py select-healthy` drew 640 more healthy train decks (`grpo/prompts_healthy.json`, none from the Dec 7 prompts), sampled 8 times by epoch 2 like the first run: 186 false alarms in 5,120 answers, and 149 groups with pass@8 from 1 to 7. `build-balanced` (manifest `deckfix/splits/grpo_balanced.json`) measures each side's z_norm advantage on the failed answers that misjudge health: false alarms on healthy decks 522.3, "healthy" on faulty decks 590.5. It drops random faulty groups carrying the second until the two match (25 dropped, 520.9). 608 groups: 199 healthy, 409 faulty.
+- **Advantages.** `z_norm` in place of `quantile_norm`. With 0/1 rewards, quantile_norm gives a 7-of-8 group -1.53 on the failure and +0.157 on each pass, a net -0.43. Most Dec 7 groups were 6 or 7 of 8, so the update pushed the passing answers down too: their per-token log-prob fell from -0.037 to -0.049. z_norm sums to 0 in each group.
+- **Hold near epoch 2.** `kl_beta: 0.05`, a k3 KL to the policy with every adapter disabled, which is epoch 2: Halo's offline GRPO scores that reference live under PEFT, with native expert LoRA beside it, and loads no second model. LR 1e-5, half the first run's. All-pass groups were left out: every advantage method gives a tied group 0, so they cannot anchor. The reward stays 1 or 0: credit for the right class with a failed fix would make "healthy" failures on faulty decks rank lower still, the side being balanced.
+- **Training** (`grpo/grpo-lora-balanced.yaml`): 75 steps in 9.3 min on 8xH100. Passing answers held their log-prob (-0.0368 in steps 1-10, -0.0370 in steps 66-75) while failed answers fell (-0.024 to -0.043). Saved `lightning-grpo-balanced/checkpoint-75`.
+
+### Result
+
+| Class | Re-SFT e2 | GRPO | GRPO retry |
+|---|---|---|---|
+| c1 deck_structure | 36/36 | 31/36 | 35/36 |
+| c3 pvt_shape | 31/36 | 14/36 | 25/36 |
+| c4 unit_swap | 29/36 | 19/36 | 27/36 |
+| c5 perm_scale | 36/36 | 24/36 | 33/36 |
+| c6 density | 25/36 | 27/36 | 31/36 |
+| c8 contact_depth | 34/36 | 19/36 | 29/36 |
+| c10 porosity_scale | 34/36 | 16/36 | 30/36 |
+| c11 well_controls (probe) | 11/54 | 6/54 | 10/54 |
+| c12 thickness_scale | 36/36 | 22/36 | 34/36 |
+| c13 phase_declaration | 35/36 | 29/36 | 33/36 |
+| two-fault | 30/36 | 24/36 | 28/36 |
+| healthy kept | 98/100 | 33/100 | 84/100 |
+| Handled correctly | 435/514 | 264/514 | 399/514 |
+
+| General | Base | Re-SFT e2 | GRPO retry |
+|---|---|---|---|
+| Mean, thinking on | 89.1% | 87.5% | 87.7% |
+| Mean, thinking off | 78.1% | 80.0% | 80.2% |
+
+The retry's suites with thinking on: IFEval 91.0%, MMLU-Pro 78.2%, GSM8K 93.6%, BFCL 88.0%; the largest drop from base is GSM8K's 2.0 points. With thinking off: 70.7%, 72.1%, 92.4%, 85.5%.
+
+- **Checkpoint rule.** The retry passes the general floor and is within 3 decks of epoch 2 on the probe (10 against 11), so the fit decides: 399 against 435. Epoch 2 stays.
+- **What moved.** The retry is the better GRPO by 135 decks. It fixes 6 more c6 decks than epoch 2, the class the groups weighted most, and calls 29 faulty decks healthy where epoch 2 calls 50. It pays for that with 16 false alarms (epoch 2: 2) and 57 faulty decks named as the wrong class (epoch 2: 22). Balancing the verdicts cut the shift toward naming a fault but did not remove it, and c3, c8 and c10, with 12 to 17 groups each, lost 4 to 6 decks.
+- **Cost:** sampling about $1.70, training about $6.9, scoring 27 min on one H100 about $1.91: about $10.5 for the retry.
+
 ## Organizer FAQ, Dec 5
 
 From the organizers' Discord FAQ (last updated Dec 5) and their Dec 3 announcement, as relayed by the parent session:
@@ -843,3 +884,4 @@ What it means for the Lightning plan:
 - **Dec 5: thinking on fixes no probe deck either** ([Thinking on](#thinking-on-on-the-probe-dec-5)). Recommended: GRPO and the eval's headline mode with thinking off. The deadline is Dec 13, 11:59 PM Pacific ([Organizer FAQ](#organizer-faq-dec-5)). Next: GRPO waits for the participant. Still open: the HF dataset and model repos, and the final eval on test and hard.
 - **Dec 5: probe brief fixed** ([Probe brief fix](#probe-brief-fix-dec-5)). Epoch 2 now fixes 11/54 probe decks with thinking off. GRPO is prepared but not run: `src/grpo.py` picked 960 train prompts (`grpo/prompts.json`), `grpo/grpo-lora.yaml` is the config (LoRA on epoch 2, no KL, no replay), and `sft_modal.py` runs it with `DECKFIX_TRAIN_SCRIPT`. The config is not yet checked on Modal. The participant approved GRPO through the parent session; the launch waits for a direct go-ahead in the working session, with the PC on for about 2 hours (sampling 35-45 min, local OPM grading, training 20-30 min, scoring about 25 min). Never edit a file under `deckfix/` while `modal serve` runs: it reloads the server.
 - **Dec 7: GRPO run, epoch 2 kept** ([Offline GRPO](#offline-grpo-dec-7)). GRPO handles 264/514 val decks against epoch 2's 435 and flags 67 of 100 healthy decks; it passes the general floor. Epoch 2 (`lightning-lora-resft/checkpoint-326`) is the submission. Modal total about $32.0 of the $208.42. Next, waiting for the participant: the final eval on test and hard, then the HF repos and the write-up. A GRPO rerun with balanced verdicts is possible but not planned.
+- **Dec 7: GRPO retry run, epoch 2 locked** ([GRPO retry](#grpo-retry-with-balanced-verdicts-dec-7)). Balanced verdicts, z_norm and a KL to epoch 2 bring GRPO to 399/514 val decks (epoch 2: 435), 10/54 on the probe (11), and 84/100 healthy kept (98). It passes the general floor. Epoch 2 (`lightning-lora-resft/checkpoint-326`) is the submission. Modal total about $42.5 of the $208.42. Next, waiting for the participant: the final eval on test and hard.
