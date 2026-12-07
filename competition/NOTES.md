@@ -84,7 +84,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 7 | Modal | GRPO retry sampling: re-SFT epoch 2 thinking off, 8 seeds on 640 more healthy train decks (5,120 answers, 3.4M output tokens), one H100, 24 min to 13:54:50 CST; graded locally with OPM. One CPU config check | about $1.70 |
 | Dec 7 | Modal | GRPO retry training: 608 verdict-balanced groups, z_norm, KL 0.05, LR 1e-5, 8xH100, app 13:58:46-14:11:02 CST (75 steps in 9.3 min, then the gathered save) | about $6.9 |
 | Dec 7 | Modal | GRPO retry checkpoint scored on one H100: the general check in both modes and val thinking off, 27 min to 14:38:56 CST | about $1.91 |
-| | | Modal spend from the $208.42, running total so far | about $42.5 |
+| Dec 7 | Modal | Final eval of re-SFT epoch 2 on test + hard, one H100, both modes, seed 0, 160 cases each (approved: "Run the final eval"): 14:52:58 to 15:17:53 CST | about $1.72 |
+| | | Modal spend from the $208.42, running total so far | about $44.2 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -730,6 +731,34 @@ The retry's suites with thinking on: IFEval 91.0%, MMLU-Pro 78.2%, GSM8K 93.6%, 
 - **What moved.** The retry is the better GRPO by 135 decks. It fixes 6 more c6 decks than epoch 2, the class the groups weighted most, and calls 29 faulty decks healthy where epoch 2 calls 50. It pays for that with 16 false alarms (epoch 2: 2) and 57 faulty decks named as the wrong class (epoch 2: 22). Balancing the verdicts cut the shift toward naming a fault but did not remove it, and c3, c8 and c10, with 12 to 17 groups each, lost 4 to 6 decks.
 - **Cost:** sampling about $1.70, training about $6.9, scoring 27 min on one H100 about $1.91: about $10.5 for the retry.
 
+## Final eval: re-SFT epoch 2 on test and hard, Dec 7
+
+The locked checkpoint (`lightning-lora-resft/checkpoint-326`, chosen on val) asked all 160 frozen test and hard decks in both modes through `modal_eval.sh`, one H100, 64 in flight, seed 0, the prompt and sampling of every earlier column. Results: `deckfix/results/eval_test+hard_vllm-lightning-resft-e2{-nothink,}@0.{json,md}`; every column is in `deckfix/results/comparison_test+hard.md`.
+
+| Fixed, or kept healthy | Base, thinking 16k | Base, no-think | SFT e2, no-think | **Re-SFT e2, no-think** | Re-SFT e2, thinking 16k | Qwen3.6-35B-A3B | GPT-OSS-120B | Gemini 3.8 Flash |
+|---|---|---|---|---|---|---|---|---|
+| Test c1 | 3/12 | 2/12 | 12/12 | 12/12 | 8/12 | 6/12 | 7/12 | 12/12 |
+| Test c2 (held out) | 9/12 | 0/12 | 0/12 | 0/12 | 4/12 | 9/12 | 10/12 | 12/12 |
+| Test c3 | 1/12 | 0/12 | 12/12 | 9/12 | 3/12 | 5/12 | 6/12 | 12/12 |
+| Test c4 | 0/12 | 0/12 | 12/12 | 10/12 | 10/12 | 2/12 | 2/12 | 12/12 |
+| Test c5 | 7/12 | 0/12 | 12/12 | 12/12 | 9/12 | 12/12 | 10/12 | 12/12 |
+| Test c6 | 0/12 | 0/12 | 10/12 | 8/12 | 8/12 | 2/12 | 3/12 | 12/12 |
+| Test c7 (held out) | 0/12 | 0/12 | 0/12 | 0/12 | 0/12 | 0/12 | 1/12 | 12/12 |
+| Test c8 | 1/12 | 0/12 | 12/12 | 12/12 | 4/12 | 4/12 | 3/12 | 12/12 |
+| Test healthy kept | 3/24 | 0/24 | 24/24 | 21/24 | 6/24 | 0/24 | 1/24 | 24/24 |
+| Hard two-fault | 0/8 | 0/8 | 1/8 | 4/8 | 4/8 | 0/8 | 1/8 | 7/8 |
+| Hard contact one layer off | 0/8 | 0/8 | 5/8 | 4/8 | 1/8 | 0/8 | 0/8 | 8/8 |
+| Hard unit slip | 0/8 | 0/8 | 0/8 | 0/8 | 2/8 | 0/8 | 0/8 | 7/8 |
+| Hard water endpoint | 1/8 | 0/8 | 0/8 | 0/8 | 2/8 | 1/8 | 2/8 | 8/8 |
+| Hard healthy kept | 1/8 | 0/8 | 8/8 | 8/8 | 1/8 | 0/8 | 0/8 | 8/8 |
+| **Handled correctly** | 26/160 | 2/160 | 108/160 | **100/160** | 62/160 | 41/160 | 46/160 | 158/160 |
+
+- **The submission** handles 100 of 160 with thinking off, against base's 2 (26 with thinking) and the two open-weight baselines' 41 and 46. Gemini 3.8 Flash handles 158. With thinking on it handles 62: 16 answers are unparseable, 5 reach the token cap, and 25 of 32 healthy decks are flagged.
+- **It is 8 below SFT epoch 2** (108), the Dec 2 checkpoint the re-SFT replaced. On test it loses 3 c3, 2 c4 and 2 c6 decks and 3 healthy decks. Val showed the same trade before the choice: on c3, c4 and c6 the re-SFT scored 31, 29 and 25 of 36 against SFT epoch 2's 33, 36 and 32. Val's total went the other way (435 against 309) because val carries the new classes c10, c12, c13 and two-fault decks, which test does not; of those, hard holds only two-fault decks, where the re-SFT fixes 4 of 8 against 1. With one seed on 160 decks, sampling noise may account for part of a gap of 8, but the class pattern matches val's.
+- **Held-out classes stay at 0** with thinking off: c2, c7, the unit slip and the water endpoint, as for SFT epoch 2. Thinking on fixes 4 c2 decks and 2 each of the unit slip and the water endpoint, and loses most of the trained classes and the healthy decks.
+- **The choice stands.** Checkpoints are chosen on val only (Dec 2), so test cannot move it back to SFT epoch 2 without tuning on test. Both results are reported.
+- **Cost:** 24.9 min on one H100, about $1.72.
+
 ## Organizer FAQ, Dec 5
 
 From the organizers' Discord FAQ (last updated Dec 5) and their Dec 3 announcement, as relayed by the parent session:
@@ -782,6 +811,7 @@ bash deckfix/eval/eval.sh --model nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-B
 |---|---|---|
 | Base Lightning | 26/160 (0.163) | 2/160 (0.013) |
 | SFT epoch 2 | not run | 108/160 (0.675); 108/160 again graded inside the vLLM image |
+| Re-SFT epoch 2 (the submission) | 62/160 (0.388) | 100/160 (0.625) |
 
 - **Tested offline.** A fake server stood in for vLLM and the PPA install was skipped, as OPM was already installed: 68 s for 2 × 160 decks, all graded.
 - **Time on one H100.**
@@ -885,3 +915,4 @@ What it means for the Lightning plan:
 - **Dec 5: probe brief fixed** ([Probe brief fix](#probe-brief-fix-dec-5)). Epoch 2 now fixes 11/54 probe decks with thinking off. GRPO is prepared but not run: `src/grpo.py` picked 960 train prompts (`grpo/prompts.json`), `grpo/grpo-lora.yaml` is the config (LoRA on epoch 2, no KL, no replay), and `sft_modal.py` runs it with `DECKFIX_TRAIN_SCRIPT`. The config is not yet checked on Modal. The participant approved GRPO through the parent session; the launch waits for a direct go-ahead in the working session, with the PC on for about 2 hours (sampling 35-45 min, local OPM grading, training 20-30 min, scoring about 25 min). Never edit a file under `deckfix/` while `modal serve` runs: it reloads the server.
 - **Dec 7: GRPO run, epoch 2 kept** ([Offline GRPO](#offline-grpo-dec-7)). GRPO handles 264/514 val decks against epoch 2's 435 and flags 67 of 100 healthy decks; it passes the general floor. Epoch 2 (`lightning-lora-resft/checkpoint-326`) is the submission. Modal total about $32.0 of the $208.42. Next, waiting for the participant: the final eval on test and hard, then the HF repos and the write-up. A GRPO rerun with balanced verdicts is possible but not planned.
 - **Dec 7: GRPO retry run, epoch 2 locked** ([GRPO retry](#grpo-retry-with-balanced-verdicts-dec-7)). Balanced verdicts, z_norm and a KL to epoch 2 bring GRPO to 399/514 val decks (epoch 2: 435), 10/54 on the probe (11), and 84/100 healthy kept (98). It passes the general floor. Epoch 2 (`lightning-lora-resft/checkpoint-326`) is the submission. Modal total about $42.5 of the $208.42. Next, waiting for the participant: the final eval on test and hard.
+- **Dec 7: final eval run** ([Final eval](#final-eval-re-sft-epoch-2-on-test-and-hard-dec-7)). Re-SFT epoch 2 handles 100/160 test and hard decks with thinking off (SFT epoch 2: 108, base 2, Gemini 3.8 Flash 158) and 62/160 with thinking on. Held-out classes stay at 0 with thinking off. Modal total about $44.2. Next: the HF repos, the LoRA-by-Hub-ID check, the write-up and the submission checklist (Dec 11-12).
