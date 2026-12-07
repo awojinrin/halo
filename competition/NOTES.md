@@ -78,7 +78,10 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 4 | Modal | Re-SFT epoch 2 scoring on one H100: general check both modes, then val; 03:12:29 to 03:35:04 CST (22.6 min) | about $1.56 |
 | Dec 5 | Modal | Thinking-on check, one H100 each, 62 val decks (54 probe, 8 healthy): re-SFT epoch 2 to 10:33:07 CST (about 10.3 min), base Lightning 10:33:27 to 10:46:38 CST (13.2 min) | about $1.62 |
 | Dec 5 | Modal | Probe rescore, re-SFT epoch 2 thinking off on the 54 rebuilt probe decks, one H100: a start stopped after 0.5 min (a bad id), then 11:13:42 to 11:20:20 CST, with one reload when a file under `deckfix/` changed mid-serve | about $0.50 |
-| | | Modal spend from the $208.42, running total so far | about $22.5 |
+| Dec 7 | Modal | GRPO sampling: re-SFT epoch 2 thinking off, 8 seeds on 960 train prompts (7,680 answers, 5.6M output tokens at 3,822 tokens/s, 256 in flight), one H100, 28 min to 11:34:49 CST; graded locally with OPM. Two CPU config checks (one caught `warmup_ratio`) | about $1.95 |
+| Dec 7 | Modal | GRPO training: offline GRPO on 484 groups (3,872 answers), LoRA on re-SFT epoch 2, 8xH100, app 11:37:55-11:47:51 CST (60 steps in 4.6 min, then the gathered save) | about $5.6 |
+| Dec 7 | Modal | GRPO checkpoint scored on one H100: the general check in both modes and val thinking off, 28 min to 12:16:42 CST | about $1.93 |
+| | | Modal spend from the $208.42, running total so far | about $32.0 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -375,7 +378,7 @@ Hold one new class (`well_controls`) out of train entirely and put about 53 of i
 | Dec 5 (done) | Thinking-on check on the probe ([Thinking on, Dec 5](#thinking-on-on-the-probe-dec-5)). | about $1.6 |
 | Dec 6-9 | Offline GRPO from re-SFT epoch 2, thinking off, on prompts with mixed pass@8; score on val. Waits for the participant. | about $12-17 |
 | Dec 10 | Choose on val (probe first), final eval on test and hard. | about $0.30 |
-| Dec 11-12 | Write-up (HF Space), HF dataset and model repos, manifest, trajectories. | $0 |
+| Dec 11-12 | Write-up (HF Space or Lovable, public, team lead named, "Platforms used"), public HF dataset and model repos with Halo cards, manifest and `SUBMISSION.md`, public fork matching the private repo, X post draft for the participant, trajectories ([Submission checklist](#submission-checklist-organizers-how-to-submit-participant-guide-and-discord-faq-read-dec-5-and-dec-7)). | $0 |
 | Dec 13 | Buffer. The deadline is 11:59 PM Pacific (Dec 14, 1:59 AM Central). | $0 |
 
 With the $200 credit the whole sequence is about $33-40. Without it, about $8.7 of Starter credit is left by the ledger, not re-checked: re-check the billing page, then run only the re-SFT as one epoch with a single save (`deckfix/sft/resft-lora-1epoch.yaml`, about 14 min, about $8) and the final eval (about $0.35), and skip GRPO. That leaves no room for val scoring; with one save there is no choice for val to make.
@@ -647,6 +650,45 @@ The design rule (Nov 27): every silent fault has one correct fix, settled by phy
 
 The fixes come almost all from the 10-times variant, where the stated limit and the deck's differ by a factor of 10. A limit set 20% above the initial pressure goes unnoticed: the checklist's producer check, which every training rationale walks, states the limit is below the initial pressure in 28 of those 33 answers, although it is above it. The model names no class right, since `well_controls` is not in the eval's class list. Cost about $0.50, a killed first start included.
 
+## Offline GRPO, Dec 7
+
+Run on the participant's go-ahead in the working session. Thinking off throughout, seed 0.
+
+- **Prompts** (`src/grpo.py select`, `deckfix/grpo/prompts.json`): 960 train decks, none from val, test or hard. c6, c4 and healthy 160 each, two-fault 200, and 40 each of c1, c3, c5, c8, c10, c12 and c13.
+- **Sampling:** re-SFT epoch 2 served on one H100, 8 answers a prompt at temperature 1.0, graded locally with OPM. pass@8 over the 960: 1:5, 2:8, 3:18, 4:35, 5:57, 6:128, 7:233, 8:476. The 484 prompts with pass@8 from 1 to 7 are the training groups (`src/grpo.py build`, manifest `deckfix/splits/grpo.json`): c6 125, two-fault 125, c4 105, healthy 50, c5 20, c3 17, c8 14, c10 12, c13 11, c12 3, c1 2.
+- **Training** (`grpo/grpo-lora.yaml`, Halo's `scripts/training/grpo/offline.py`): LoRA r32 on epoch 2's merged weights, `loss_type: dapo`, the default `quantile_norm` advantage, reward 1 for an answer the grader accepts and 0 otherwise. **No KL term (`kl_beta: 0`) and no replay rows**: offline GRPO takes only grouped answers with rewards, and the general check below guards general skill. 1 epoch, 60 steps of 64 answers, LR 2e-5 cosine, 4.6 min on 8xH100 with EP 8. Saved `lightning-grpo/checkpoint-60`, merged. Per-token mean log-prob of failed answers went from -0.024 (steps 1-10) to -0.056 (steps 51-60), and of passing answers from -0.037 to -0.049.
+
+### Result
+
+Scored by `src/score_ckpt.py` like the re-SFT saves. Epoch 2's column is on the rebuilt val: its old 424/514, with the probe rescored on the new briefs (11 in place of 0), is 435/514.
+
+| Class | Re-SFT e2 | GRPO |
+|---|---|---|
+| c1 deck_structure | 36/36 | 31/36 |
+| c3 pvt_shape | 31/36 | 14/36 |
+| c4 unit_swap | 29/36 | 19/36 |
+| c5 perm_scale | 36/36 | 24/36 |
+| c6 density | 25/36 | 27/36 |
+| c8 contact_depth | 34/36 | 19/36 |
+| c10 porosity_scale | 34/36 | 16/36 |
+| c11 well_controls (probe) | 11/54 | 6/54 |
+| c12 thickness_scale | 36/36 | 22/36 |
+| c13 phase_declaration | 35/36 | 29/36 |
+| two-fault | 30/36 | 24/36 |
+| healthy kept | 98/100 | 33/100 |
+| Handled correctly | 435/514 | 264/514 |
+
+| General | Base | Re-SFT e2 | GRPO |
+|---|---|---|---|
+| Mean, thinking on | 89.1% | 87.5% | 88.2% |
+| Mean, thinking off | 78.1% | 80.0% | 79.6% |
+
+GRPO's suites with thinking on: IFEval 92.0%, MMLU-Pro 79.3%, GSM8K 93.6%, BFCL 88.0%; the largest drop from base is GSM8K's 2.0 points. With thinking off: 70.0%, 73.6%, 89.6%, 85.0%.
+
+- **Checkpoint rule.** GRPO passes the general floor, loses the probe by 5 decks (6 against 11) and the fit by 171. **Epoch 2 stays the choice.** GRPO is a negative result and is not submitted.
+- **Mechanism.** GRPO answers 67 of 100 healthy decks with a fault, and of its 183 failed faulty decks, 161 name a wrong class, 13 the right class with a fix that fails, and 9 call it healthy. Its groups taught that: of the failed answers in them, 463 call a faulty deck healthy and 57 flag a healthy deck, so the loss pushed down a "healthy" verdict about 8 times as often as a false alarm. 434 of the 484 groups are faulty decks, 2,560 of the passing answers name a fault and 339 keep a healthy deck. The model learned to name a fault, not to find the right one. A rerun would need the healthy groups weighted to balance the verdicts, and that is a new design and a new spend, so it waits for the participant.
+- **Cost:** sampling about $1.95, training about $5.6, scoring 28 min on one H100 about $1.93: about $9.5 for GRPO.
+
 ## Organizer FAQ, Dec 5
 
 From the organizers' Discord FAQ (last updated Dec 5) and their Dec 3 announcement, as relayed by the parent session:
@@ -658,6 +700,17 @@ From the organizers' Discord FAQ (last updated Dec 5) and their Dec 3 announceme
 - **Write-up:** no weighted rubric; results and how to reproduce them matter most. Text generated in one go costs points. HF Space or Lovable only.
 - **Trajectories** may be cleaned of secrets, personal data and unrelated sessions, but what remains must not be rewritten. Missing trajectories cost only "Best projects overall", which also weighs public reception (the X post).
 - One repeat per side is enough for benchmark rows (optimization tracks, not ours).
+
+### Submission checklist (organizers' "How to submit", Participant Guide and Discord FAQ, read Dec 5 and Dec 7)
+
+- **Dates.** Deadline Dec 13, 11:59 PM Pacific; judging and reruns Dec 14-20, when the organizers may contact participants; winners Dec 21.
+- **Final submission.** `final_review: true`, with `competition/submission.yaml` and `competition/SUBMISSION.md` filled in. The final code is pushed to the public fork, matching the private repo, with the GitHub App on both.
+- **Write-up** on an HF Space or Lovable, readable without sign-in, naming the team lead and carrying a "Platforms used" section.
+- **X post**, required on post-training tracks; its link goes in `finetune.post`. The participant posts it.
+- **HF model and datasets** public, each card saying it is for the Halo competition and trained with Halo.
+- **Trajectories** are optional for this track and count only for Best projects overall. Secrets and personal data come out; the rest stays unedited. Claude Code sessions are under `~/.claude/projects`.
+- **Eval serving.** Judges run our launch line, and loading a LoRA by its Hub ID is allowed. Whether an adapter could replace the 59 GiB folded upload is unchecked: ours targets Mamba `in_proj`/`out_proj` and the expert projections, which vLLM's LoRA path for Nemotron-H would have to serve, and Halo folds expert LoRA on save. Check before the HF upload.
+- **Best use of White Circle:** a single-turn generator scored by White Circle in offline GRPO would qualify. Not in our plan; no spend.
 
 ## Organizer re-run, Dec 3
 
@@ -789,3 +842,4 @@ What it means for the Lightning plan:
 - **Re-SFT scored, epoch 2 chosen** ([Re-SFT and the checkpoint choice](#re-sft-and-the-checkpoint-choice-dec-4)). `lightning-lora-resft/checkpoint-326` handles 424/514 val decks (SFT epoch 2: 309), passes the general floor, and fixes no probe deck.
 - **Dec 5: thinking on fixes no probe deck either** ([Thinking on](#thinking-on-on-the-probe-dec-5)). Recommended: GRPO and the eval's headline mode with thinking off. The deadline is Dec 13, 11:59 PM Pacific ([Organizer FAQ](#organizer-faq-dec-5)). Next: GRPO waits for the participant. Still open: the HF dataset and model repos, and the final eval on test and hard.
 - **Dec 5: probe brief fixed** ([Probe brief fix](#probe-brief-fix-dec-5)). Epoch 2 now fixes 11/54 probe decks with thinking off. GRPO is prepared but not run: `src/grpo.py` picked 960 train prompts (`grpo/prompts.json`), `grpo/grpo-lora.yaml` is the config (LoRA on epoch 2, no KL, no replay), and `sft_modal.py` runs it with `DECKFIX_TRAIN_SCRIPT`. The config is not yet checked on Modal. The participant approved GRPO through the parent session; the launch waits for a direct go-ahead in the working session, with the PC on for about 2 hours (sampling 35-45 min, local OPM grading, training 20-30 min, scoring about 25 min). Never edit a file under `deckfix/` while `modal serve` runs: it reloads the server.
+- **Dec 7: GRPO run, epoch 2 kept** ([Offline GRPO](#offline-grpo-dec-7)). GRPO handles 264/514 val decks against epoch 2's 435 and flags 67 of 100 healthy decks; it passes the general floor. Epoch 2 (`lightning-lora-resft/checkpoint-326`) is the submission. Modal total about $32.0 of the $208.42. Next, waiting for the participant: the final eval on test and hard, then the HF repos and the write-up. A GRPO rerun with balanced verdicts is possible but not planned.
