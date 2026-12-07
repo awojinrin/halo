@@ -24,7 +24,7 @@
  "dropped": {
   "c3: unfixed deck passes the grader": 29
  },
- "split_sha256": "4626837e81c7c3d19a0e2b9757454efd1469b19708090bac6f6160eb4a166d36",
+ "split_sha256": "b2d05ac838ebf0ec805e468fdbe88aace4d6d4bd057b9f40ab0b9852465071db",
  "entries": [
   {
    "id": "val_20000_healthy_healthy",
@@ -146,8 +146,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 28122,
-   "sha256": "b2b494184aa460503ef6175cd5e8e7600e93040ea2b1307f10084dd516f33926"
+   "bytes": 28276,
+   "sha256": "6e7ff4b2a4b3b81dd58d05e9bae9560e31649d807b42781936c2c566cceb7813"
   },
   {
    "id": "val_20012_healthy_healthy",
@@ -259,8 +259,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 28495,
-   "sha256": "233c7b7e6213d7cdc811f32bad13dd4f2e3ba327676cd32189cc88490ba8cfa7"
+   "bytes": 28655,
+   "sha256": "cf60bf32dd901b517b453bcabf059c11a59f25ddb66e6ba27592da86cb0f6c89"
   },
   {
    "id": "val_20024_healthy_healthy",
@@ -382,8 +382,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 34903,
-   "sha256": "6b61f550c08461969babc62939c452f072392a3bb63cdfece0584db9ca3882c2"
+   "bytes": 35057,
+   "sha256": "f8072b4c13b71ddaa50575f2e03f3d9fbc92287c25defb5b06ebac6fc179f7d6"
   },
   {
    "id": "val_20036_healthy_healthy",
@@ -505,8 +505,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 27138,
-   "sha256": "42446d74e6107aef68840db6b251e6500ce119556b1f766205d880f7f4cc2a78"
+   "bytes": 27292,
+   "sha256": "0cb328805ca60cbd913e6186284804a3cc0152761d5167c61b47643c8ddc0b09"
   },
   {
    "id": "val_20048_healthy_healthy",
@@ -628,8 +628,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 30048,
-   "sha256": "dfb0b535b2c8e7ca7d2f00156544061a1f97fbc993565bf04abdd40f8f2911bb"
+   "bytes": 30202,
+   "sha256": "88cc5939205d9e34ddcb06d4e48bcb7bb01baf413234213278d5976ebe46b032"
   },
   {
    "id": "val_20060_healthy_healthy",
@@ -751,8 +751,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 32792,
-   "sha256": "528d790b4cd2b931ef1c7e61abf12951e57e74f6180c949a989bc9a33b6a545a"
+   "bytes": 32946,
+   "sha256": "ff0c6157dc14c49728f9247feb99f79da6e609a155804786963977fd0f8a8c22"
   },
   {
    "id": "val_20072_healthy_healthy",
@@ -864,8 +864,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 33910,
-   "sha256": "d9c38945fe8ac44fd66c06076a8a4e991123a85f69d8e59ac3f49ec362da7f3f"
+   "bytes": 34062,
+   "sha256": "5e872ef5e5bda0cf3c4da9cb415234d11aaf1cd662cf9ba73e2a20e3aed6fad8"
   },
   {
    "id": "val_20084_healthy_healthy",
@@ -987,8 +987,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 27566,
-   "sha256": "bbff2c81ea6e5b4dcd1397ed6ef25efedc46b846e8d89db5a3d85382c8ab1637"
+   "bytes": 27722,
+   "sha256": "600d4ab47da85b6ce7fdfc422f3af97c27762abaa62f35424e5921f326920a23"
   },
   {
    "id": "val_20096_healthy_healthy",
@@ -1100,8 +1100,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 25071,
-   "sha256": "facc94abcd381743dc1cdd991507ea9781811f17c36989bf838bf755335a310f"
+   "bytes": 25231,
+   "sha256": "1afd887f07f64b55dadacd66363edaba94d6bfaa853034e0eace11547df77361"
   },
   {
    "id": "val_20108_healthy_healthy",
@@ -1223,8 +1223,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 25932,
-   "sha256": "4593b8f1377914b71e332010258a01fe50a6283254bafe3953ef65cdf793aa8e"
+   "bytes": 26092,
+   "sha256": "104b1265d838111a8d9d831ba908416fb3a33595f89ec6e083865d95e44ac088"
   },
   {
    "id": "val_20120_healthy_healthy",
@@ -1336,8 +1336,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 26107,
-   "sha256": "27f9a001203fc3f57e05134f891441915b8a9acb0876d473f1c5200971811f69"
+   "bytes": 26267,
+   "sha256": "06b29c9777c2613e028bed92abd096ad2f6020e8578dd1f45672c565eec9fbd0"
   },
   {
    "id": "val_20132_healthy_healthy",
@@ -1459,8 +1459,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 26025,
-   "sha256": "7ce886572f329dc15d7c8e030d2f9697449604b3879b94bd2dbfe58bb155aa18"
+   "bytes": 26179,
+   "sha256": "74054e21558880cbfd4b4742adea30482d87abcfbe9adcdbf0effa88886f23a6"
   },
   {
    "id": "val_20144_healthy_healthy",
@@ -1582,8 +1582,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 25861,
-   "sha256": "6eb03dce71d3c7b6a8b53af0c742b5d039669bdc3df39503da0ac1d8bc8a0eb5"
+   "bytes": 26021,
+   "sha256": "37aaff6fd78bb5bd89f728fecde99fc67cee8a8768f762e8cbbd2bba69bbb5a1"
   },
   {
    "id": "val_20156_healthy_healthy",
@@ -1705,8 +1705,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 29207,
-   "sha256": "31702c916939264f12b22f661b81a59492afc0be90dced31d7d90ea81c5b402d"
+   "bytes": 29361,
+   "sha256": "431dcbe371e630229bbd10a969644ad717cc70d616ba8239e23ff2d8fff8bcc0"
   },
   {
    "id": "val_20168_healthy_healthy",
@@ -1818,8 +1818,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 29545,
-   "sha256": "b45e942d24cd7400bafff91e0b184686985823fd85cf6e4dfacbe5361cb04bae"
+   "bytes": 29705,
+   "sha256": "d0ee4afc5fa4ac42faf0b024b80239f3331cf672d977c64465218adced5a09f3"
   },
   {
    "id": "val_20180_healthy_healthy",
@@ -1931,8 +1931,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 34561,
-   "sha256": "8ff52ce8533f96ce3861606c00a106966014674aeb75eea7f94907783370c1d1"
+   "bytes": 34713,
+   "sha256": "60e84bda51ea199b086236ae600e6976731d71fb4b831e27d6472be014ca3551"
   },
   {
    "id": "val_20192_healthy_healthy",
@@ -2044,8 +2044,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 29303,
-   "sha256": "56bbe85af8da76e22f63cb67435e2f0729ad778bc478f2571aac899ed1bf73f1"
+   "bytes": 29463,
+   "sha256": "b4e11b2a68662f77f0a575a5ce7b33f6ff33045790e3fbb98267286f171f8910"
   },
   {
    "id": "val_20204_healthy_healthy",
@@ -2157,8 +2157,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 32545,
-   "sha256": "b45dd73271ffc32fa26834dbf7a3aa93e74b9edf3b7671beea0e3b8975654e26"
+   "bytes": 32705,
+   "sha256": "ee67bd4f8182ecf7dba51ee655b52dba2e63c41e094ce13debb6b89725532ba2"
   },
   {
    "id": "val_20216_healthy_healthy",
@@ -2280,8 +2280,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 34598,
-   "sha256": "8a4cf565eb7b9249d795d90bea7a1d38a3efac7c4473b1718c8d5e773ff2d160"
+   "bytes": 34752,
+   "sha256": "56d0ce0e85c6108cecc37df47e4c5cd2ea458722825273c57e3a2565f2135e78"
   },
   {
    "id": "val_20228_healthy_healthy",
@@ -2403,8 +2403,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 34210,
-   "sha256": "00bb90b21eacc8ed9c8b12d4c82bea556c98923510a943c3ad9a34ac55dbb054"
+   "bytes": 34364,
+   "sha256": "15da945fd7d1152fa0f95cd295edec7c044e98fa8622bd21eda394d3dab86419"
   },
   {
    "id": "val_20240_healthy_healthy",
@@ -2526,8 +2526,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 25816,
-   "sha256": "17a3b5ce28ce961a1138d4aaee60df63ace789da71bfd3ac98ed7431f3fc2a19"
+   "bytes": 25968,
+   "sha256": "c4591945a1e70955c7c07e2d9aa3da4b4cfdbf4131fa2f2900deb3f970031a37"
   },
   {
    "id": "val_20252_healthy_healthy",
@@ -2649,8 +2649,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 29150,
-   "sha256": "dc7525a21cb4d99ceef7c4ef234d95a49fae23cba31d60e36db85dd402d9e62c"
+   "bytes": 29304,
+   "sha256": "b02e4eaaf06665f50bbbc62973bc42f605acf666a4bee1c58689d8808b505842"
   },
   {
    "id": "val_20264_healthy_healthy",
@@ -2762,8 +2762,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 30255,
-   "sha256": "5bea10c6936b1da2dea4f4c87b757fcc8270ea5f312eb8ca2182a72f6da9dcf9"
+   "bytes": 30407,
+   "sha256": "fe694fa3ff023cff232281a0283f2967ebe6b588130dcc29fa50e00c0285ceae"
   },
   {
    "id": "val_20276_healthy_healthy",
@@ -2885,8 +2885,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 26298,
-   "sha256": "507cf67df91fc117fe508c7435345ca9c863a5e2b4645c82e4c4d408198d5c52"
+   "bytes": 26458,
+   "sha256": "2957eb3010276f52934a97ffc35456acf6992fc794f5ac322130fda327166209"
   },
   {
    "id": "val_20288_healthy_healthy",
@@ -3008,8 +3008,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 26957,
-   "sha256": "60c293fefbb89373f1b73f9aaa4efd7510ccd5a5e7691703c552a846a054f4f2"
+   "bytes": 27111,
+   "sha256": "b26ae855dadd5f947a17677e6c36862bd831abf8317f7efdc57a790fad51033b"
   },
   {
    "id": "val_20300_healthy_healthy",
@@ -3131,8 +3131,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 33168,
-   "sha256": "71288c930bedd1fbaeeec4ef5d2daa5888af37530cafbfcc7d41d74388b005dc"
+   "bytes": 33328,
+   "sha256": "02713e2ca3dd49a5a7ca0134614a403d27eb13673e20292531b55eb3df527c13"
   },
   {
    "id": "val_20312_healthy_healthy",
@@ -3254,8 +3254,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 30577,
-   "sha256": "3a286a48132d9ba8cb41cefcb432a510231784bbe1ac1ad3b7d2302b0455719f"
+   "bytes": 30731,
+   "sha256": "6143fe2e85f261db3e46e3d0d10f0e3107368e96152339d58b0b4da6e6923d09"
   },
   {
    "id": "val_20324_healthy_healthy",
@@ -3367,8 +3367,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 34768,
-   "sha256": "1fac5067349f750dbeff17ed29863cde3a2527a1e245801678cda58f251cf9f5"
+   "bytes": 34928,
+   "sha256": "0cb4722e76ae1e41a355b975f3e82e93c9552dda4c2ba05d94e2d215c5b5d0ae"
   },
   {
    "id": "val_20336_healthy_healthy",
@@ -3490,8 +3490,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 30330,
-   "sha256": "85dad32b718afe465e726d4c4fcdc35374b5314befe2208702e761373292f474"
+   "bytes": 30490,
+   "sha256": "291606c36c5c8a580d1d95c76745cbbd66b387e97f919844a00f26d5040fc404"
   },
   {
    "id": "val_20348_healthy_healthy",
@@ -3603,8 +3603,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 29655,
-   "sha256": "9709278bd33fdef1b9fab5e28cc05d04b024cf1ae2cd7d91bb48ede1a0682d1a"
+   "bytes": 29815,
+   "sha256": "b16eeff3a6a11c0c2697fdfa0b10e264ff131252bb0b9227e42774ef99ef28e2"
   },
   {
    "id": "val_20360_healthy_healthy",
@@ -3716,8 +3716,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 28892,
-   "sha256": "143c2a4e490d7e5e3a9ae874779618c95953e0e700227d6da01a4242eaa4426a"
+   "bytes": 29052,
+   "sha256": "cf1c01c455fee4ca394211562016fc73515df7945891ce572c72c1939fcee054"
   },
   {
    "id": "val_20372_healthy_healthy",
@@ -3829,8 +3829,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 31726,
-   "sha256": "990d2960bb70452fe1c1a704b910037e60b6fd6109939f1a9bed4cdc02b150e3"
+   "bytes": 31878,
+   "sha256": "da3a6a36ca0ab10c7abd52f28845f6b3c0d6ab1082fd16ec71c5dac2a6c84454"
   },
   {
    "id": "val_20384_healthy_healthy",
@@ -3952,8 +3952,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 29386,
-   "sha256": "2eee689c1caefdb35f88ce1fb83cfca63dda16bd71b50130469d689f417d9ea4"
+   "bytes": 29546,
+   "sha256": "606bfaab9604f334438caf9805376fffe7755910eb73be0d7e920941f61cfe60"
   },
   {
    "id": "val_20396_healthy_healthy",
@@ -4075,8 +4075,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 32660,
-   "sha256": "39110ff088660032f9858e3703d974ae7fc8bec57e88f08ab9d36c4491996db7"
+   "bytes": 32812,
+   "sha256": "0aaa303244cbd1c45c29ba7f9ddd9f59d2d2a9d9c367844e98bd1d6330f65316"
   },
   {
    "id": "val_20408_healthy_healthy",
@@ -4188,8 +4188,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 30049,
-   "sha256": "ef4b975125cf05d8dd58af6fe9366b6836c4bf39df0adf8800c1dfdd005d87e5"
+   "bytes": 30209,
+   "sha256": "41f7323674d19795b41ea3a8a6ccc131a22239f4c97f94f475b0b536d24ac88a"
   },
   {
    "id": "val_20420_healthy_healthy",
@@ -4311,8 +4311,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 34782,
-   "sha256": "450c4dbc987d73c423f57c5457e10b7bc33f4b28da04fb8ac632ad1d1ca1b10a"
+   "bytes": 34936,
+   "sha256": "b96cb64ea01054ddd9d0d7ed3c96a4214c9a389d9da0bfd58bc3984ad7bbcf71"
   },
   {
    "id": "val_20432_healthy_healthy",
@@ -4341,8 +4341,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 32299,
-   "sha256": "c08d364dcfbb5f247ec8ebdaec7d9c4edbb8b6083c693f2e7f3c62262ec88c88"
+   "bytes": 32459,
+   "sha256": "7e92071fa6a8a946e8ada815228d94139df87d09cbe0463d2fcbe4ad885b2993"
   },
   {
    "id": "val_20444_healthy_healthy",
@@ -4361,8 +4361,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 33780,
-   "sha256": "17a6ced3664103120cecf7a5eb06f0445aebcc57b58e7a5436f1ec16025f9a63"
+   "bytes": 33934,
+   "sha256": "26560a6b722b713f2035fd4ce84cd6baf891afed587ef9afbbd869d96859eb86"
   },
   {
    "id": "val_20456_healthy_healthy",
@@ -4381,8 +4381,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 32171,
-   "sha256": "2745c327576a4847b379a2419fd5240a7518ff3d711e8355f7b1b61e52cd6d71"
+   "bytes": 32331,
+   "sha256": "646214ccaeb08787737f999c466bb30542d49c0cb37cc62897813958fde87a71"
   },
   {
    "id": "val_20468_healthy_healthy",
@@ -4401,8 +4401,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 27291,
-   "sha256": "95414842786fba53a8ecc9565f59eb70c087a4db1c75e3dd47d1ded03ed07016"
+   "bytes": 27445,
+   "sha256": "d8d9a2a384fd1806c2012ad15c3e120f71d9fd754b88aacf66f00566dfa7c68a"
   },
   {
    "id": "val_20480_healthy_healthy",
@@ -4421,8 +4421,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 26488,
-   "sha256": "42f87f67e2b1cc7238965f7585c7d9bc30d49513b4c0459ec4f0021d791289f0"
+   "bytes": 26642,
+   "sha256": "439d16c63b0b04363743869d5ef2701148020f3e302297674f41b1cb1a92e1a5"
   },
   {
    "id": "val_20492_healthy_healthy",
@@ -4451,8 +4451,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 33572,
-   "sha256": "8293fead0532fbc8efa4c6ed57c19e6a3e7d45143e028e78b8528863144bb111"
+   "bytes": 33732,
+   "sha256": "ce0a866f08a44ceb2ea5f83d079d2e68bbc109ef69c58234dd9a6a8ec762e45b"
   },
   {
    "id": "val_20504_healthy_healthy",
@@ -4481,8 +4481,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 28976,
-   "sha256": "e6f8bd86d8b97bf0bbdd35923edfa8589b30fb7b0cdd43ec83448a2d61415c09"
+   "bytes": 29136,
+   "sha256": "4e8caba2007a37ad7ea7071f2b3f48227e11a8ee853ae4bff88ffa6cb713ff8a"
   },
   {
    "id": "val_20516_healthy_healthy",
@@ -4511,8 +4511,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 25344,
-   "sha256": "d2c301d21470252aff7d951155aa42e73558f62d2e564ac948e4092a5dc5dcc6"
+   "bytes": 25498,
+   "sha256": "2c3e2482ddeeb57fb9dd23f1fc3b276876e411b40388a32af33283e9b7ac965d"
   },
   {
    "id": "val_20528_healthy_healthy",
@@ -4541,8 +4541,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 26827,
-   "sha256": "5cebf6d423f2ca91e0a1e30402a65b43c0a0d14593aafefd030a3a1f40f30a43"
+   "bytes": 26979,
+   "sha256": "0f1a17c0da5ebe25bc95119dd85b61caa046e1ee4399d6092cf31305d3338448"
   },
   {
    "id": "val_20540_healthy_healthy",
@@ -4571,8 +4571,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 30270,
-   "sha256": "699cd6ac2ccbbd77676f86a026fc1d4bfca15476c5773e09c530d12fd8caeea9"
+   "bytes": 30424,
+   "sha256": "dfba9ef190809a31a16c3806f64ff2c064245ddc3c576442c29fe61ce0505ac1"
   },
   {
    "id": "val_20543_healthy_healthy",
@@ -4601,8 +4601,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 32882,
-   "sha256": "5022d69ec0f35f54d767eb95f5ac4f3725d3710659c025dbf75155e45aee74c6"
+   "bytes": 33034,
+   "sha256": "461d4e5a5ab5212bc29e8306eae0c50ea4b807d8c47be45a68680a4379be35a4"
   },
   {
    "id": "val_20546_healthy_healthy",
@@ -4621,8 +4621,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 25745,
-   "sha256": "85acf0e4cba120cb66fe25334494d24e141c0d62c34e78abe21c905fa9264929"
+   "bytes": 25899,
+   "sha256": "89149b307da1007d11e94ec642074347fe5e3f2d857b15487c0509d902443584"
   },
   {
    "id": "val_20549_healthy_healthy",
@@ -4651,8 +4651,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 30530,
-   "sha256": "f7d89e52ab93ae086d7c4def27015488532f984af93e2f17599f60b5d3486c5f"
+   "bytes": 30690,
+   "sha256": "18162d6fa40a9879025541827b4c0507846393f6f96cadbe427164e58e8cbc69"
   },
   {
    "id": "val_20552_healthy_healthy",
@@ -4681,8 +4681,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 33190,
-   "sha256": "07f44911103fe346ff2244ab6ec76249e1b53dfa3dfb730c4b9de44aa91a035c"
+   "bytes": 33350,
+   "sha256": "edc31c1f66f89b47bac5cc1a7a63fc4e43ace33fd803b5ed9cbf84cff57a415a"
   },
   {
    "id": "val_20555_healthy_healthy",
@@ -4701,8 +4701,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 27169,
-   "sha256": "2661d11036293092bb5bc94f7714328a11a27d2c60a5cc39c409800deae94f06"
+   "bytes": 27323,
+   "sha256": "da54834c991e2857f4330ed9e6088d264adc447a26c2f45510e3a9115569ad7f"
   },
   {
    "id": "val_20558_healthy_healthy",
@@ -4721,8 +4721,8 @@
    "cls": 11,
    "variant": "prod_bhp_x10",
    "mode": "audit",
-   "bytes": 31580,
-   "sha256": "77b6c06717949d7b809eba2e90725edc0f033dd3829750c31f47f0b9d1e8a159"
+   "bytes": 31734,
+   "sha256": "de0b70201deeb0c4329ee8f5ff8d7d42525b41f7261ebee5821572acb1ead881"
   },
   {
    "id": "val_20561_healthy_healthy",
@@ -4751,8 +4751,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 36860,
-   "sha256": "44daa042a1198cc33c632e70aad9373dfafc7af00bfd46393c83c30b8f1e1908"
+   "bytes": 37012,
+   "sha256": "c69c658f2015ab410431955ee628360270874a48d7d63b77ddb16eff9e4ba42b"
   },
   {
    "id": "val_20564_healthy_healthy",
@@ -4781,8 +4781,8 @@
    "cls": 11,
    "variant": "prod_bhp_above_initial",
    "mode": "audit",
-   "bytes": 30924,
-   "sha256": "5e35584a1959c0cbc9d79b3441c49b3e97df722adeb1a8bc42f598eea3fa3347"
+   "bytes": 31084,
+   "sha256": "373c78557aef8c1aef71cec08f5830a318d9345c78967d1886c39f5af62477a8"
   },
   {
    "id": "val_20567_healthy_healthy",

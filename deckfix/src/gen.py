@@ -23,9 +23,10 @@ def _wrap(vals: list[str], per_line: int = 8, indent: str = "  ") -> str:
     return "\n".join(lines)
 
 
-def generate(seed: int, detail: bool = False, units: str = "METRIC") -> tuple[str, dict]:
+def generate(seed: int, detail: bool = False, units: str = "METRIC", producer_bhp: bool = False) -> tuple[str, dict]:
     """A base deck and its meta. With detail, the brief also states the core-analysis endpoints and the logged
-    oil-water contact, the facts that settle the hard tier's faults; the deck text is the same either way.
+    oil-water contact, the facts that settle the hard tier's faults; with producer_bhp, the producer's minimum
+    bottom-hole pressure, the fact that settles well_controls. The deck text is the same either way.
     units FIELD writes the same reservoir in feet, psia, lb/ft3 and stb/day; the deck's and the brief's depths and
     pressures, and meta's, are in the deck's units. METRIC output is unchanged by the option."""
     if units not in ("METRIC", "FIELD"):
@@ -208,9 +209,11 @@ END
         brief += (f" Core analysis: connate water saturation {swc:.2f}, residual oil saturation {sor:.2f}, water "
                   f"relative permeability {krwmax:.2f} at residual oil. The discovery-well log puts the oil-water "
                   f"contact at {owc_u:,.1f} {dl}.")
+    if producer_bhp:
+        brief += f" The well plan sets the producer's minimum bottom-hole pressure at {P(bhp_prod):,.1f} {pl}."
     meta = dict(base=f"gen{seed}", units=units, phases="OW", nx=nx, ny=ny, nz=nz, top=top_u, H=H_u, dz=dz_u,
-                owc=owc_u, datum=datum_u, p_init=p_u, kmin=kmin, kmax=kmax, rho_o=rho_o_u, rho_w=rho_w_u,
-                muo=muo, muw=muw, swc=swc, sor=sor, krwmax=krwmax, brief=brief)
+                owc=owc_u, datum=datum_u, p_init=p_u, bhp_prod=P(bhp_prod), kmin=kmin, kmax=kmax, rho_o=rho_o_u,
+                rho_w=rho_w_u, muo=muo, muw=muw, swc=swc, sor=sor, krwmax=krwmax, brief=brief)
     return deck, meta
 
 

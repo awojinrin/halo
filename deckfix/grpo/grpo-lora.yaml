@@ -1,0 +1,75 @@
+# Offline GRPO of deckfix from re-SFT epoch 2: Halo's examples/grpo/offline/nemotron_h/
+# offline-grpo-nemotron-3.5-lightning-gsm8k-ep8.yaml with the re-SFT's LoRA, on one 8xH100 node. Differences from the
+# recipe are marked "deckfix".
+# Launch: modal run sft_modal.py::train with DECKFIX_TRAIN_SCRIPT=scripts/training/grpo/offline.py (see its docstring)
+
+# --- Model ---
+model_name_or_path: /ckpt/lightning-lora-resft/checkpoint-326   # deckfix: re-SFT epoch 2, a folded save
+moe_balancing: none                   # the save's bias still routes; none leaves it where the re-SFT put it
+
+# --- Parallelism ---
+expert_parallel_size: 8
+fp32_grad_reduce: true                # deckfix: as the re-SFT
+
+# --- Dataset ---
+# deckfix: grpo.py build, one row a train prompt {"prompt": [system, user], "completions": 8 x [assistant],
+# "rewards": 8 x 1.0 (OPM passes) or 0.0}, prompts with pass@8 from 1 to 7 only; answers sampled with thinking off
+dataset: /data/train.jsonl
+test_size: 0.02                       # deckfix: a few groups for eval loss; checkpoints are chosen on val
+
+# --- Offline GRPO ---
+loss_type: dapo
+kl_beta: 0.0                          # deckfix: a KL to epoch 2 would only hold the deck prompts, the ones to change;
+                                      # general skill is held by the small LoRA step and checked by the general floor
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true
+
+# --- LoRA (the re-SFT's targets and rank) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+- up_proj
+- down_proj
+merge_expert_lora_on_save: true       # the save is a servable checkpoint (~59 GiB)
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8        # 64 rows (8 groups) a step
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 2.0e-05                # deckfix: LoRA; the recipe's 5e-6 is for full fine-tuning
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+
+# --- Sequence lengths ---
+max_prompt_length: 4608               # deckfix: deck prompts run to about 4,100 tokens
+max_completion_length: 1536           # deckfix: thinking-off answers run to about 1,100
+
+# --- Output ---
+output_dir: /ckpt/lightning-grpo
+save_strategy: epoch                  # deckfix: one save, at the end of the one epoch
+save_only_model: true
+eval_strategy: "no"
+generate_eval_examples: false
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+seed: 0
+
+# --- Tokens ---
+pad_token: <unk>

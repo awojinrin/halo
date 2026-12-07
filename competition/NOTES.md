@@ -77,7 +77,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 4 | Modal | Epoch 1 resume: the last general answer and val, 8 min to 03:12:28 CST (val then regraded locally from the cached answers) | about $0.55 |
 | Dec 4 | Modal | Re-SFT epoch 2 scoring on one H100: general check both modes, then val; 03:12:29 to 03:35:04 CST (22.6 min) | about $1.56 |
 | Dec 5 | Modal | Thinking-on check, one H100 each, 62 val decks (54 probe, 8 healthy): re-SFT epoch 2 to 10:33:07 CST (about 10.3 min), base Lightning 10:33:27 to 10:46:38 CST (13.2 min) | about $1.62 |
-| | | Modal spend from the $208.42, running total so far | about $22.0 |
+| Dec 5 | Modal | Probe rescore, re-SFT epoch 2 thinking off on the 54 rebuilt probe decks, one H100: a start stopped after 0.5 min (a bad id), then 11:13:42 to 11:20:20 CST, with one reload when a file under `deckfix/` changed mid-serve | about $0.50 |
+| | | Modal spend from the $208.42, running total so far | about $22.5 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -622,6 +623,30 @@ Base Lightning and re-SFT epoch 2, thinking on, seed 0, a 16,384-token thinking 
 
 **Recommendation.** GRPO trains and evaluates with thinking off: thinking-on rollouts cost about 24 times more and earned nothing on the probe. The eval's headline mode stays thinking off, and thinking on stays a reported side row as for base. Separately, the probe's reference fix depends on a constant the brief does not state. A change to the brief or the grader, or a probe class whose fix the brief settles, would be a design change, and is left to the participant.
 
+## Probe brief fix, Dec 5
+
+The design rule (Nov 27): every silent fault has one correct fix, settled by physics, units or a fact the brief states. `well_controls` broke it, as the thinking-on check found: the clean limit is 100 bar under the initial pressure and no brief said so. Approved by the participant with GRPO.
+
+- **Change.** `gen.generate(producer_bhp=True)` adds one sentence to the brief: "The well plan sets the producer's minimum bottom-hole pressure at {value} {unit}." `dataset.build_one` sets it for the probe groups only. Val was rebuilt: the 54 c11 case files changed (brief and prompt only) and the other 460 are byte-identical. `splits/val.json`, `rationale/val` and `plain/val` in `splits/sft.json`, and the audit's brief-fact row for the two c11 variants were updated.
+- **Train and test are unchanged.** No training class turns on the producer's limit, so train's briefs never needed the sentence, and its rows stay as SFT saw them. So the probe's briefs carry one sentence the training briefs never had. That is a hint a careful reader of the brief may follow, the same as any other stated fact.
+- **Local check, $0** (54 decks): the stated value equals the clean deck's limit on all 54, and an edit setting the limit to that value passes the grader on all 54, as stated and rounded to a whole number.
+- **Held-out classes against the rule** (read from the injectors only, no answers opened): c2 yes (the brief's layer count and the producer's corner settle both variants); c7 yes (Pa.s in place of cP, a unit factor); c9 yes (the core-analysis water endpoint is in the brief); the unit slip yes (each of its four variants is a unit factor against a stated depth, pressure, API gravity, or the deck's own production rate); hard's contact one layer off yes (the logged contact). The two-fault decks combine classes that each pass.
+- **Thinking-on answers, regraded at $0.** The 5 cached epoch 2 thinking-on edits to `WCONPROD` still fail: they set 400 to 1,000, and the brief now contradicts each of those.
+
+### Re-SFT epoch 2 on the rebuilt probe (thinking off)
+
+`deckfix/results/probe-brief/eval_val_vllm-lightning-resft-e2-nothink@0.{json,md}`, 54 decks, seed 0.
+
+| | Old brief | Brief with the limit |
+|---|---|---|
+| Probe fixed | 0/54 | 11/54 |
+| `prod_bhp_x10` fixed | 0/21 | 10/21 |
+| `prod_bhp_above_initial` fixed | 0/33 | 1/33 |
+| Edits to `WCONPROD` | 0 | 14 |
+| Called healthy | 49 | 31 |
+
+The fixes come almost all from the 10-times variant, where the stated limit and the deck's differ by a factor of 10. A limit set 20% above the initial pressure goes unnoticed: the checklist's producer check, which every training rationale walks, states the limit is below the initial pressure in 28 of those 33 answers, although it is above it. The model names no class right, since `well_controls` is not in the eval's class list. Cost about $0.50, a killed first start included.
+
 ## Organizer FAQ, Dec 5
 
 From the organizers' Discord FAQ (last updated Dec 5) and their Dec 3 announcement, as relayed by the parent session:
@@ -763,3 +788,4 @@ What it means for the Lightning plan:
 - **Dec 4: checks run, replay rows built** ([Dec 4](#general-check-replay-rows-and-the-epoch-2-val-baseline-dec-4)). The OPM install works in the vLLM image after a fix. Epoch 2 passes the general floor. Its val baseline is 0/54 on the probe and 0 to 1 of 36 on each new class. The re-SFT on the 7,060 rows ran from 02:18:07 CST.
 - **Re-SFT scored, epoch 2 chosen** ([Re-SFT and the checkpoint choice](#re-sft-and-the-checkpoint-choice-dec-4)). `lightning-lora-resft/checkpoint-326` handles 424/514 val decks (SFT epoch 2: 309), passes the general floor, and fixes no probe deck.
 - **Dec 5: thinking on fixes no probe deck either** ([Thinking on](#thinking-on-on-the-probe-dec-5)). Recommended: GRPO and the eval's headline mode with thinking off. The deadline is Dec 13, 11:59 PM Pacific ([Organizer FAQ](#organizer-faq-dec-5)). Next: GRPO waits for the participant. Still open: the HF dataset and model repos, and the final eval on test and hard.
+- **Dec 5: probe brief fixed** ([Probe brief fix](#probe-brief-fix-dec-5)). Epoch 2 now fixes 11/54 probe decks with thinking off. GRPO is prepared but not run: `src/grpo.py` picked 960 train prompts (`grpo/prompts.json`), `grpo/grpo-lora.yaml` is the config (LoRA on epoch 2, no KL, no replay), and `sft_modal.py` runs it with `DECKFIX_TRAIN_SCRIPT`. The config is not yet checked on Modal. The participant approved GRPO through the parent session; the launch waits for a direct go-ahead in the working session, with the PC on for about 2 hours (sampling 35-45 min, local OPM grading, training 20-30 min, scoring about 25 min). Never edit a file under `deckfix/` while `modal serve` runs: it reloads the server.

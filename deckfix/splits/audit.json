@@ -526,12 +526,12 @@
    "distinct_values": null
   },
   "prod_bhp_above_initial": {
-   "stated_as": "pressure at datum",
+   "stated_as": "producer's minimum bottom-hole pressure (probe briefs only)",
    "n": 33,
    "distinct_values": 33
   },
   "prod_bhp_x10": {
-   "stated_as": "pressure at datum",
+   "stated_as": "producer's minimum bottom-hole pressure (probe briefs only)",
    "n": 21,
    "distinct_values": 21
   },

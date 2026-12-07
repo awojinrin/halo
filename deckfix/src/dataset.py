@@ -40,6 +40,7 @@ GROUP_OVERSAMPLE = {"c3": 1.9}
 # 2 (grid_and_wells) and 7 (viscosity_scale) appear only in test; 10, 12 and 13 only in train and val
 TRAIN_CLASSES = [1, 3, 4, 5, 6, 8, 10, 12, 13]
 PROBE_CLASSES = [11]                  # val only: a class no training row shows, to measure transfer
+PROBE_GROUPS = {f"c{c}" for c in PROBE_CLASSES}
 # one keyword each, so two of them never touch the same keyword: hard's mix, and train's, which leaves out 7
 TWO_FAULT_CLASSES = {"hard": [5, 6, 7, 8], "train": [5, 6, 8, 10, 12], "val": [5, 6, 8, 10, 12]}
 
@@ -64,9 +65,9 @@ def units_for(seed: int) -> str:
     return "FIELD" if random.Random(f"units-{seed}").random() < 0.5 else "METRIC"
 
 
-def base(seed: int) -> tuple[str, dict]:
+def base(seed: int, producer_bhp: bool = False) -> tuple[str, dict]:
     """The base deck and meta of a dataset seed: detailed brief, in the seed's unit system."""
-    return gen.generate(seed, detail=True, units=units_for(seed))
+    return gen.generate(seed, detail=True, units=units_for(seed), producer_bhp=producer_bhp)
 
 
 def specs(split: str) -> list[dict]:
@@ -110,7 +111,9 @@ def target_answer(fs: list[F.Fault]) -> dict:
 
 def build_one(spec: dict) -> tuple[dict | None, str]:
     """(case, "kept") or (None, drop reason). Runs OPM Flow 5 to 9 times; leaves no run files behind."""
-    text, meta = base(spec["seed"])
+    # only the probe's briefs state the producer's BHP limit: no training class turns on it, so train's briefs
+    # stay as SFT saw them
+    text, meta = base(spec["seed"], producer_bhp=spec["group"] in PROBE_GROUPS)
     wd = sim.RUN_ROOT / "dataset" / spec["split"] / str(spec["seed"])
     try:
         try:

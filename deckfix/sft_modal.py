@@ -1,10 +1,12 @@
-"""LoRA SFT of Nemotron 3.5 Lightning on Modal, with Halo's ep8 LoRA recipe on one 8xH100 node.
+"""LoRA SFT and offline GRPO of Nemotron 3.5 Lightning on Modal, with Halo's ep8 recipes on one 8xH100 node.
 
   modal run sft_modal.py::doctor                  one H100: host arch, driver, and the image's GPU stack (cents)
   DECKFIX_SFT_CONFIG=sft/full-lora.yaml DECKFIX_SFT_DATA=<jsonl> modal run sft_modal.py::check_config   CPU only
   DECKFIX_SFT_CONFIG=sft/full-lora.yaml DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=24 modal run sft_modal.py::train
   DECKFIX_SFT_CONFIG=sft/resft-lora.yaml DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=30 modal run sft_modal.py::train
   DECKFIX_SFT_CONFIG=sft/resft-lora-1epoch.yaml DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=18 modal run sft_modal.py::train
+  DECKFIX_TRAIN_SCRIPT=scripts/training/grpo/offline.py DECKFIX_SFT_CONFIG=grpo/grpo-lora.yaml
+    DECKFIX_SFT_DATA=<jsonl> DECKFIX_SFT_TIMEOUT_MIN=<min> modal run sft_modal.py::train   (also ::check_config)
 Runs Halo's published Hopper image with this repo's halo/ and scripts/ in place of the image's copy. The base weights
 come from the deckfix-hf-cache volume; checkpoints go to the deckfix-ckpt volume, never to git. A folded save
 (merge_expert_lora_on_save) is a servable checkpoint: serve_modal.py serves it with DECKFIX_SERVE_CKPT.
@@ -24,6 +26,7 @@ GPUS = 8
 TRAIN_TIMEOUT_S = int(os.environ.get("DECKFIX_SFT_TIMEOUT_MIN", "25")) * 60
 CONFIG = os.environ.get("DECKFIX_SFT_CONFIG", "sft/smoke-lora.yaml")
 DATA = os.environ.get("DECKFIX_SFT_DATA", "")
+SCRIPT = os.environ.get("DECKFIX_TRAIN_SCRIPT", "scripts/training/sft.py")
 
 image = (
     modal.Image.from_registry(IMAGE)
@@ -31,7 +34,7 @@ image = (
     # Modal's runtime packages go in their own folder, so they never replace one the image's stack was built against
     .run_commands(f"python -m pip install --no-cache-dir --target {MODAL_DEPS} modal=={modal.__version__}",
                   "rm -rf /workspace/halo /workspace/scripts")
-    .env({"HF_HOME": "/hf", "PYTHONPATH": MODAL_DEPS, "HALO_DATA_ROOT": "/tmp/halo"})
+    .env({"HF_HOME": "/hf", "PYTHONPATH": MODAL_DEPS, "HALO_DATA_ROOT": "/tmp/halo", "DECKFIX_TRAIN_SCRIPT": SCRIPT})
     .add_local_dir(REPO / "halo", "/workspace/halo", copy=True, ignore=["**/__pycache__"])
     .add_local_dir(REPO / "scripts", "/workspace/scripts", copy=True, ignore=["**/__pycache__"])
     .add_local_file(Path(__file__).parent / CONFIG, "/workspace/sft.yaml", copy=True)
@@ -72,18 +75,25 @@ def doctor() -> None:
 
 
 CHECK_CONFIG = r"""
+import os
 from trl import SFTConfig
+from halo.configs.grpo_offline import OfflineGRPOConfig, OfflineGRPOScriptArguments
 from halo.configs.parallelism_arguments import ParallelismArguments
 from halo.configs.parser import HaloArgumentParser
 from halo.configs.script_arguments import ModelArguments
 from halo.configs.sft import SFTScriptArguments
-parser = HaloArgumentParser((SFTScriptArguments, SFTConfig, ModelArguments, ParallelismArguments))
+script = os.environ["DECKFIX_TRAIN_SCRIPT"]
+grpo = script.endswith("grpo/offline.py")
+classes = (OfflineGRPOScriptArguments, OfflineGRPOConfig) if grpo else (SFTScriptArguments, SFTConfig)
+parser = HaloArgumentParser((*classes, ModelArguments, ParallelismArguments))
 args, cfg, model, dist = parser.parse_dict(parser.load_values(["sft.yaml", "--use_cpu=true"]))  # bf16 needs a GPU
 import importlib.util
-spec = importlib.util.spec_from_file_location("sft_script", "scripts/training/sft.py")
+spec = importlib.util.spec_from_file_location("train_script", script)
 spec.loader.exec_module(importlib.util.module_from_spec(spec))  # every import the script makes, before any GPU
-print("config parses: max_steps", cfg.max_steps, "epochs", cfg.num_train_epochs, "max_length", cfg.max_length,
-      "packing", cfg.packing, "ep", dist.expert_parallel_size, "lora_r", model.lora_r, "save_steps", cfg.save_steps)
+print(script, "config parses: max_steps", cfg.max_steps, "epochs", cfg.num_train_epochs, "ep", dist.expert_parallel_size,
+      "lora_r", model.lora_r, "save", cfg.save_strategy, cfg.save_steps,
+      *(("kl_beta", cfg.kl_beta, "lengths", cfg.max_prompt_length, cfg.max_completion_length) if grpo else
+        ("max_length", cfg.max_length, "packing", cfg.packing)))
 # which steps save, through transformers' own flow callback, for a few lengths of run
 from transformers.trainer_callback import DefaultFlowCallback, TrainerControl, TrainerState
 for total in ([cfg.max_steps] if cfg.max_steps > 0 else [int(cfg.num_train_epochs) * e for e in (90, 120, 160)]):
@@ -153,13 +163,14 @@ def check_render() -> None:
 @app.function(image=image, gpu=f"H100:{GPUS}", volumes={"/hf": hf_cache, "/ckpt": ckpt}, timeout=TRAIN_TIMEOUT_S,
               cpu=16, memory=128 * 1024, max_containers=1, retries=0)  # lazy EP load: ~4 GiB host RAM a rank
 def train() -> None:
-    """Halo's LoRA SFT under torchrun on the node's 8 GPUs; the checkpoint lands on the deckfix-ckpt volume."""
+    """Halo's LoRA SFT (or DECKFIX_TRAIN_SCRIPT) under torchrun on the node's 8 GPUs; the checkpoint lands on the
+    deckfix-ckpt volume."""
     if not Path("/data/train.jsonl").exists():
         raise SystemExit("no training rows: set DECKFIX_SFT_DATA to a jsonl file when running this")
     subprocess.run("nvidia-smi --query-gpu=index,driver_version,memory.used --format=csv,noheader; nvidia-smi topo -m",
                    shell=True, check=False)
     try:
-        subprocess.run(["torchrun", f"--nproc_per_node={GPUS}", "scripts/training/sft.py", "sft.yaml"],
+        subprocess.run(["torchrun", f"--nproc_per_node={GPUS}", SCRIPT, "sft.yaml"],
                        cwd="/workspace", check=True, env=_halo_env())
     finally:
         ckpt.commit()

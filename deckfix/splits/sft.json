@@ -5,9 +5,9 @@
   "sha256": "828175e190e7e66aa091e2e9d4ec840c4192f4d84671b54bfe8f9ac0a0dca881"
  },
  "plain/val": {
-  "bytes": 3052223,
+  "bytes": 3056442,
   "rows": 514,
-  "sha256": "303f0c60b6cdd9ed71432c4db8d4cb6f37362a78449e1a4ed57f202486626480"
+  "sha256": "15e531baf772acb25c8e3eb7b5dc94baef0c57b34431f8fd90e1263f33c265d3"
  },
  "rationale/hard": {
   "rationale_tokens": {
@@ -42,7 +42,7 @@
   "sha256": "342136fdc0353f21f6b3a45201fbfe08e076fc4d54bb794b00655c9f6db21496"
  },
  "rationale/val": {
-  "bytes": 3885708,
+  "bytes": 3889927,
   "rationale_tokens": {
    "max": 696,
    "median": 626.0,
@@ -50,7 +50,7 @@
    "p90": 661
   },
   "rows": 514,
-  "sha256": "cb6ad1a1a3a844c8e6d5188760c841dce1d2361b01ce1bb180b7065f209b67e0"
+  "sha256": "e78133538e5e3dceeb82c13fc111679e8e67751c6216846f55797d39c4d4a26d"
  },
  "replay": {
   "bytes": 7024840,
