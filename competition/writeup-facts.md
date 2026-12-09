@@ -46,6 +46,6 @@ Facts for the participant's write-up, one block per section the organizers ask f
 
 ## Platforms used
 
-- **Modal:** all training, serving and scoring. One H100 for vLLM serving (pilot, baselines, val scoring, general checks, GRPO sampling, final eval), 8xH100 for every SFT and GRPO run. About $21.6 from the Starter plan's credit and about $45.3 from the $208.42 competition credit. Code: `deckfix/sft_modal.py`, `deckfix/serve_modal.py`, `deckfix/modal_eval.sh`.
+- **Modal:** all training, serving and scoring. One H100 for vLLM serving (pilot, baselines, val scoring, general checks, GRPO sampling, final eval), 8xH100 for every SFT and GRPO run. About $21.6 from the Starter plan's credit and about $47.5 from the $208.42 competition credit. Code: `deckfix/sft_modal.py`, `deckfix/serve_modal.py`, `deckfix/modal_eval.sh`.
 - **OpenRouter:** the hosted baselines (Gemini 3.8 Flash, Qwen3.6-35B-A3B, GPT-OSS-120B) and the replay rows from base Lightning: about $5.07. Code: `deckfix/src/llm.py`, `deckfix/src/replay.py`.
 - **OpenAI:** gpt-6.2-astra on hard as a reference, $0.879. Its outputs are not training data.

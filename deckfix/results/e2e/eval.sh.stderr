@@ -1,0 +1,8 @@
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+debconf: delaying package configuration, since apt-utils is not installed
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python3 -m pip install --upgrade pip
+flow 2026.10
+eval.sh: OPM ready after 35 s
+eval.sh: serving deckfix after 472 s
