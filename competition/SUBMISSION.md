@@ -31,7 +31,9 @@ Decks handled correctly (a faulty deck fixed, as graded by OPM Flow, or a health
 bash deckfix/train.sh
 ```
 
-8 GPUs, measured on H100, about 25 minutes. It trains `deckfix/sft/resft-lora.yaml` on the published training rows, checked by sha256. The eval: `bash deckfix/eval/eval.sh --model <hub id or path> --seed <n>`, one GPU.
+8 GPUs, measured on H100, about 25 minutes. It trains `deckfix/sft/resft-lora.yaml` on the published training rows, checked by sha256.
+
+The eval, `bash deckfix/eval/eval.sh --model <hub id or path> --seed <n>`, trains nothing. It runs as root on one GPU in `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`, with no extra capabilities. Its setup is part of grading: it installs the grader, OPM Flow 2026.10 (`deckfix/eval/install_opm.sh`), and serves the model with vLLM unless `VLLM_SERVER_URL` names a running server. It needs network access to Launchpad's OPM PPA and the Ubuntu archive, to PyPI for the `opm` package (pinned by hash) and to HuggingFace for the model.
 
 ## What it builds on
 
