@@ -11,7 +11,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/.." && pwd)
 HF_DATASET="awojinrin/deckfix"        # the published dataset's id
-HF_REVISION=""       # its commit, so a later push cannot change what trains
+HF_REVISION="590f27560e557d6f21deae48e9602f59680693d3"       # its commit, so a later push cannot change what trains
 CONFIG=deckfix/sft/resft-lora.yaml REBUILD=0 OUT=${HALO_DATA_ROOT:-/tmp}/deckfix-train
 while [ $# -gt 0 ]; do
   case "$1" in
