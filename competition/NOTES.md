@@ -756,7 +756,7 @@ The locked checkpoint (`lightning-lora-resft/checkpoint-326`, chosen on val) ask
 - **The submission** handles 100 of 160 with thinking off, against base's 2 (26 with thinking) and the two open-weight baselines' 41 and 46. Gemini 3.8 Flash handles 158. With thinking on it handles 62: 16 answers are unparseable, 5 reach the token cap, and 25 of 32 healthy decks are flagged.
 - **It is 8 below SFT epoch 2** (108), the Dec 2 checkpoint the re-SFT replaced. On test it loses 3 c3, 2 c4 and 2 c6 decks and 3 healthy decks. Val showed the same trade before the choice: on c3, c4 and c6 the re-SFT scored 31, 29 and 25 of 36 against SFT epoch 2's 33, 36 and 32. Val's total went the other way (435 against 309) because val carries the new classes c10, c12, c13 and two-fault decks, which test does not; of those, hard holds only two-fault decks, where the re-SFT fixes 4 of 8 against 1. With one seed on 160 decks, sampling noise may account for part of a gap of 8, but the class pattern matches val's.
 - **Held-out classes stay at 0** with thinking off: c2, c7, the unit slip and the water endpoint, as for SFT epoch 2. Thinking on fixes 4 c2 decks and 2 each of the unit slip and the water endpoint, and loses most of the trained classes and the healthy decks.
-- **The choice stands.** Checkpoints are chosen on val only (Dec 2), so test cannot move it back to SFT epoch 2 without tuning on test. Both results are reported.
+- **The choice stands.** Checkpoints are chosen on val only (Dec 2), so test cannot move it back to SFT epoch 2 without tuning on test. Both results are reported. The participant confirmed it after reading both on Dec 8: "Keep re-SFT epoch 2".
 - **Cost:** 24.9 min on one H100, about $1.72.
 
 ## Organizer FAQ, Dec 5
