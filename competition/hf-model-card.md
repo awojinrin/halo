@@ -30,12 +30,12 @@ Given an OPM Flow (ECLIPSE) reservoir deck that runs without errors, its run log
 
 ## Results
 
-Decks handled correctly (a faulty deck fixed, graded by OPM Flow, or a healthy deck kept) on 160 frozen test and hard decks, seed 0, temperature 1.0, top_p 0.95:
+Decks handled correctly (a faulty deck fixed, graded by OPM Flow, or a healthy deck kept) on 160 frozen test and hard decks, temperature 1.0, top_p 0.95. Thinking off: eval seeds 0, 1 and 2; thinking on: seed 0.
 
 | | Thinking off | Thinking on (16,384-token budget) |
 |---|---|---|
-| Base Lightning | 2/160 | 26/160 |
-| This model | 100/160 | 62/160 |
+| Base Lightning | 2, 3, 6 /160 (mean 0.023) | 26/160 |
+| This model | 100, 107, 100 /160 (mean 0.640) | 62/160 |
 
 General check against base, thinking on: IFEval, MMLU-Pro, GSM8K and BFCL average 87.5% against 89.1%; thinking off, 80.0% against 78.1%.
 
@@ -45,7 +45,7 @@ Serve it with vLLM as the base model is served, with thinking off (`chat_templat
 
 ## Limits
 
-- Fault classes held out of training stay at 0 with thinking off. The model learned the trained faults, not a general check of a deck against its brief.
+- Fault classes held out of training stay near 0 with thinking off: 1 of 120 decks fixed across three seeds. The model learned the trained faults, not a general check of a deck against its brief.
 - With thinking on it flags most healthy decks.
 - The decks are SPE1-derived black-oil models with one producer and one injector.
 - It is a research model for a competition, not a tool to trust with a real reservoir study unchecked.

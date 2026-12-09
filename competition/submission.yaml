@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Nemotron 3.5 Lightning repairs and audits OPM Flow reservoir decks"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "LoRA SFT with Halo teaches Nemotron 3.5 Lightning to read an OPM Flow (ECLIPSE) reservoir deck that runs without errors, decide whether it matches the engineer's brief, and fix a silent fault with minimal keyword edits that OPM Flow then grades. Training decks come from a generator that injects one of 9 fault classes into SPE1-derived decks; every target carries a checklist rationale before its verdict and edits. Replay rows sampled from base Lightning hold its general skills. On 160 frozen test and hard decks, thinking off, base Lightning handles 2 and the fine-tuned model 100."
+description: "LoRA SFT with Halo teaches Nemotron 3.5 Lightning to read an OPM Flow (ECLIPSE) reservoir deck that runs without errors, decide whether it matches the engineer's brief, and fix a silent fault with minimal keyword edits that OPM Flow then grades. Training decks come from a generator that injects one of 9 fault classes into SPE1-derived decks; every target carries a checklist rationale before its verdict and edits. Replay rows sampled from base Lightning hold its general skills. On 160 frozen test and hard decks, thinking off, base Lightning handles 3.7 on average over three eval seeds and the fine-tuned model 102.3."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -71,19 +71,19 @@ run:
 result:
   metric: "decks handled correctly: a faulty deck fixed (graded by OPM Flow) or a healthy deck kept, thinking off"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction of the 160 frozen test and hard decks"
-  baseline: 0.0125    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.625       # the same WITH it
-  repeats: 1     # how many times you measured each side. At least 3.
+  baseline: 0.0229    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.6396       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "vLLM 0.32.0 on one H100, BF16, 64 requests in flight, temperature 1.0, top_p 0.95, 32,768-token output cap, enable_thinking false; graded with OPM Flow 2026.10"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "vLLM 0.32.0 on one H100, BF16, 64 requests in flight, temperature 1.0, top_p 0.95, 32,768-token output cap, enable_thinking false; graded with OPM Flow 2026.10. Each number is the mean of eval seeds 0, 1 and 2 (base: 2, 3 and 6 of 160; fine-tuned: 100, 107 and 100), except the thinking-on point, seed 0 only"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "test, 120 decks, thinking off", baseline: 0.0167, value: 0.7}
+    - {label: "test, 120 decks, thinking off", baseline: 0.0306, value: 0.7194}
     - {label: "hard, 40 decks, thinking off", baseline: 0.0, value: 0.4}
-    - {label: "test and hard, 160 decks, thinking on (16,384-token budget)", baseline: 0.1625, value: 0.3875}
+    - {label: "test and hard, 160 decks, thinking on (16,384-token budget), seed 0 only", baseline: 0.1625, value: 0.3875}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -166,7 +166,7 @@ artifacts: []       # paths with logs, traces or profiles
 agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-opus-5-5"}
 notes: "The checkpoint was chosen on val only (514 decks, including 54 of a class held out of train as a transfer probe); test and hard were asked once, for the final eval. Two offline GRPO runs from the chosen checkpoint lost on val and are reported as negative results in competition/NOTES.md and the writeup. eval.sh reports both modes; the headline is thinking off, where the fine-tuned model answers in about 700 tokens a deck. eval.sh trains nothing: it installs the grader (OPM Flow 2026.10, from Launchpad's PPA and PyPI by hash) and serves the model with vLLM before it asks and grades the 160 decks, so it needs network access to Launchpad, the Ubuntu archive, PyPI and HuggingFace. It runs as root in halo:vllm-0.32.0-1.3.0 on one GPU and asks for no extra capabilities."           # free form: anything else the judges should know
-limitations: "Fault classes held out of training stay at 0 with thinking off (test c2 and c7, hard unit slip and water endpoint), and 11 of 54 on the val probe: the model learned the trained faults, not a general check of a deck against its brief. With thinking on it handles 62 of 160 and flags most healthy decks. The SFT checkpoint it replaced handled 108 of 160 on test and hard (it was not trained on the newer classes, which val weighs and test does not hold). Decks are SPE1-derived, black-oil, single producer and injector."     # free form: where it does not help, what it costs, what you did not test
+limitations: "Fault classes held out of training stay near 0 with thinking off: 1 of 120 decks fixed across three seeds (test c2 and c7, hard unit slip and water endpoint), and 11 of 54 on the val probe: the model learned the trained faults, not a general check of a deck against its brief. With thinking on it handles 62 of 160 and flags most healthy decks. The SFT checkpoint it replaced handled 108 of 160 on test and hard at seed 0, against 100 for this model at seed 0 and 102.3 over three seeds (it was not trained on the newer classes, which val weighs and test does not hold). Decks are SPE1-derived, black-oil, single producer and injector."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

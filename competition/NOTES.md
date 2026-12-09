@@ -85,7 +85,8 @@ Working notes for the `ft-nemotron` entry. `SUBMISSION.md` is the submission's d
 | Dec 7 | Modal | GRPO retry training: 608 verdict-balanced groups, z_norm, KL 0.05, LR 1e-5, 8xH100, app 13:58:46-14:11:02 CST (75 steps in 9.3 min, then the gathered save) | about $6.9 |
 | Dec 7 | Modal | GRPO retry checkpoint scored on one H100: the general check in both modes and val thinking off, 27 min to 14:38:56 CST | about $1.91 |
 | Dec 7 | Modal | Final eval of re-SFT epoch 2 on test + hard, one H100, both modes, seed 0, 160 cases each (approved: "Run the final eval"): 14:52:58 to 15:17:53 CST | about $1.72 |
-| | | Modal spend from the $208.42, running total so far | about $44.2 |
+| Dec 8 | Modal | Eval seeds 1 and 2 of re-SFT epoch 2 and base Lightning on test + hard, thinking off, one H100 each (approved: "Yes, go ahead"): epoch 2 20:10:27 to 20:15:53 CST, base 20:15:54 to 20:26:58 CST (16.5 min) | about $1.14 at $0.069/min |
+| | | Modal spend from the $208.42, running total so far | about $45.3 |
 
 ## Where to query base Nemotron 3.5 Lightning
 
@@ -918,3 +919,13 @@ What it means for the Lightning plan:
 - **Dec 7: final eval run** ([Final eval](#final-eval-re-sft-epoch-2-on-test-and-hard-dec-7)). Re-SFT epoch 2 handles 100/160 test and hard decks with thinking off (SFT epoch 2: 108, base 2, Gemini 3.8 Flash 158) and 62/160 with thinking on. Held-out classes stay at 0 with thinking off. Modal total about $44.2. Next: the HF repos, the LoRA-by-Hub-ID check, the write-up and the submission checklist (Dec 11-12).
 - **Dec 8: submission drafted.** The cutoff is Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC), per the `competition` branch's README of Dec 6; this checkout's AGENTS.md and README still say Dec 10 CET, from before that change. The branch moved to Halo 1.3.1 on Dec 9 00:22 UTC; we do not merge it: a submission is rerun in the image of its `base_commit`'s release, 1.3.0 for ours, where every result here was measured. `submission.yaml` and `SUBMISSION.md` are filled except the HF ids, `partner_tracks`, the branch, `writeup`, `finetune.post` and `trajectories`; `result.repeats` is 1 of the 3 the manifest asks for. Drafts: `competition/hf-model-card.md`, `competition/hf-dataset-card.md`, `competition/writeup-facts.md`. The model upload is the folded checkpoint, served as it was measured; the adapter path stays unchecked. Waiting for the participant: seeds 1 and 2 of the final eval, the HF account and sign-in, the public fork, partner tracks, the write-up and the X post.
 - **Dec 8: organizer answers on the eval** (Discord, relayed by the parent session). The eval command must only evaluate, runs as written in the image it names with no extra capabilities, and is not tried by the organizers before the cutoff; network access in their container was not addressed. `SUBMISSION.md` and the manifest's notes now say that `eval.sh` trains nothing, that installing OPM and serving vLLM are its grading setup, and that it needs Launchpad, the Ubuntu archive, PyPI and HuggingFace. Vendoring OPM's packages would not remove the network need (the model downloads from HF) and is over the 10 MB file limit, so it is not done. The organizers aim to retrain the top 10 from scratch with `train.sh`.
+- **Dec 8: eval seeds 1 and 2, thinking off** (approved: "Yes, go ahead"). One H100 each on Modal, test and hard, 160 decks:
+
+| Model | Seed 0 | Seed 1 | Seed 2 | Mean | Test mean | Hard mean |
+|---|---|---|---|---|---|---|
+| Base Lightning | 2 | 3 | 6 | 0.0229 | 0.0306 | 0.0 |
+| Re-SFT epoch 2 | 100 | 107 | 100 | 0.6396 | 0.7194 | 0.4 |
+
+  - The manifest's headline is now the three-seed mean with `repeats: 3`; the thinking-on point stays seed 0.
+  - Held-out classes: 1 of 120 decks fixed across the three seeds (hard `krw_endpoint`, seed 1). Trained classes on test: 9 to 12 of 12 on seeds 1 and 2.
+  - SFT epoch 2 (Dec 2) handled 108 at seed 0, its only seed; this model handles 100 to 107 over three.

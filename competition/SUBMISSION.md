@@ -19,11 +19,11 @@ Base Nemotron 3.5 Lightning cannot audit an OPM Flow (ECLIPSE) reservoir deck: g
 
 ## Result
 
-Decks handled correctly (a faulty deck fixed, as graded by OPM Flow, or a healthy deck kept) on the 160 frozen test and hard decks, thinking off: **0.0125 for base Lightning, 0.625 fine-tuned**. vLLM 0.32.0 on one H100, BF16, temperature 1.0, top_p 0.95, 32,768-token output cap, seed 0, 1 repeat.
+Decks handled correctly (a faulty deck fixed, as graded by OPM Flow, or a healthy deck kept) on the 160 frozen test and hard decks, thinking off: **0.0229 for base Lightning, 0.6396 fine-tuned**, the mean of eval seeds 0, 1 and 2 (base 2, 3 and 6 of 160; fine-tuned 100, 107 and 100). vLLM 0.32.0 on one H100, BF16, temperature 1.0, top_p 0.95, 32,768-token output cap, 3 repeats.
 
-- Test, 120 decks, thinking off: 0.0167 → 0.7
+- Test, 120 decks, thinking off: 0.0306 → 0.7194
 - Hard, 40 decks, thinking off: 0.0 → 0.4
-- Test and hard, 160 decks, thinking on (16,384-token budget): 0.1625 → 0.3875
+- Test and hard, 160 decks, thinking on (16,384-token budget), seed 0 only: 0.1625 → 0.3875
 
 ## How to reproduce
 
@@ -43,9 +43,9 @@ The eval, `bash deckfix/eval/eval.sh --model <hub id or path> --seed <n>`, train
 
 ## Limits
 
-- Fault classes held out of training stay at 0 with thinking off (test c2 and c7, hard unit slip and water endpoint), and the val probe class at 11 of 54: the model learned the trained faults, not a general check of a deck against its brief.
+- Fault classes held out of training stay near 0 with thinking off: 1 of 120 decks fixed across three seeds (test c2 and c7, hard unit slip and water endpoint), and the val probe class at 11 of 54: the model learned the trained faults, not a general check of a deck against its brief.
 - With thinking on it handles 0.3875 and flags most healthy decks.
-- The SFT checkpoint it replaced handled 108 of 160; it was not trained on the newer classes, which val weighs and test does not hold. The checkpoint was chosen on val only.
+- The SFT checkpoint it replaced handled 108 of 160 at seed 0, against 100 for this model at seed 0 and 102.3 over three seeds; it was not trained on the newer classes, which val weighs and test does not hold. The checkpoint was chosen on val only.
 - Two offline GRPO runs from it lost on val and are not submitted.
 - Decks are SPE1-derived black-oil models with one producer and one injector.
 

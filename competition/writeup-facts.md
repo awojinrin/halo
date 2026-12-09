@@ -17,17 +17,17 @@ Facts for the participant's write-up, one block per section the organizers ask f
 - Checkpoint chosen on val only: the probe class first, then decks handled; general-skill floor (IFEval, MMLU-Pro, GSM8K, BFCL) within 3 points of base on the mean with thinking on.
 - Negative results: two offline GRPO runs from the chosen checkpoint (Halo's offline GRPO, OPM-graded rewards on 8 samples a train prompt) lost on val, 264 and 399 against 435. Diagnosis: the groups pushed down "healthy" verdicts 4.5 times harder than false alarms, and quantile-normalized advantages on 0/1 rewards are not zero-sum.
 
-## Results (seed 0, temperature 1.0, top_p 0.95)
+## Results (temperature 1.0, top_p 0.95)
 
 | Decks handled correctly, of 160 | Thinking off | Thinking on |
 |---|---|---|
-| Base Lightning | 2 | 26 |
-| Fine-tuned (re-SFT epoch 2) | 100 | 62 |
-| Earlier SFT checkpoint (Dec 2) | 108 | not run |
+| Base Lightning, seeds 0, 1, 2 (thinking on: seed 0) | 2, 3, 6 (mean 3.7) | 26 |
+| Fine-tuned (re-SFT epoch 2), seeds 0, 1, 2 (thinking on: seed 0) | 100, 107, 100 (mean 102.3) | 62 |
+| Earlier SFT checkpoint (Dec 2), seed 0 | 108 | not run |
 | Qwen3.6-35B-A3B, GPT-OSS-120B (thinking) | | 41, 46 |
 | Gemini 3.8 Flash | | 158 |
 
-- Trained classes on test: 8 to 12 of 12 each. Held-out classes: 0 with thinking off.
+- Trained classes on test: 8 to 12 of 12 each. Held-out classes: 1 of 120 decks fixed with thinking off, across three seeds. Headline means: 0.0229 and 0.6396; test 0.0306 and 0.7194, hard 0.0 and 0.4.
 - General check, mean of four suites: thinking on 87.5% (base 89.1%), thinking off 80.0% (base 78.1%).
 - About 700 output tokens a deck with thinking off, against about 17,000 for base with thinking.
 
@@ -46,6 +46,6 @@ Facts for the participant's write-up, one block per section the organizers ask f
 
 ## Platforms used
 
-- **Modal:** all training, serving and scoring. One H100 for vLLM serving (pilot, baselines, val scoring, general checks, GRPO sampling, final eval), 8xH100 for every SFT and GRPO run. About $21.6 from the Starter plan's credit and about $44.2 from the $208.42 competition credit. Code: `deckfix/sft_modal.py`, `deckfix/serve_modal.py`, `deckfix/modal_eval.sh`.
+- **Modal:** all training, serving and scoring. One H100 for vLLM serving (pilot, baselines, val scoring, general checks, GRPO sampling, final eval), 8xH100 for every SFT and GRPO run. About $21.6 from the Starter plan's credit and about $45.3 from the $208.42 competition credit. Code: `deckfix/sft_modal.py`, `deckfix/serve_modal.py`, `deckfix/modal_eval.sh`.
 - **OpenRouter:** the hosted baselines (Gemini 3.8 Flash, Qwen3.6-35B-A3B, GPT-OSS-120B) and the replay rows from base Lightning: about $5.07. Code: `deckfix/src/llm.py`, `deckfix/src/replay.py`.
 - **OpenAI:** gpt-6.2-astra on hard as a reference, $0.879. Its outputs are not training data.
