@@ -106,11 +106,11 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "awojinrin/Nemotron-3.5-Lightning-30B-A3B-deckfix"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "deckfix/sft/resft-lora.yaml"            # path of the Halo config you trained with
   command: "DECKFIX_SFT_CONFIG=sft/resft-lora.yaml DECKFIX_SFT_DATA=<train+replay.jsonl> DECKFIX_SFT_TIMEOUT_MIN=30 modal run deckfix/sft_modal.py::train, which runs torchrun --nproc_per_node=8 scripts/training/sft.py on 8xH100 in halo:hopper-1.3.0"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "awojinrin/deckfix"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "deckfix/src"      # path of the code that generated it
   generated_with: ["openrouter: nvidia/nemotron-3.5-lightning"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash deckfix/eval/eval.sh --model nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.

@@ -10,7 +10,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/.." && pwd)
-HF_DATASET=""        # the published dataset's id, filled in once it is public
+HF_DATASET="awojinrin/deckfix"        # the published dataset's id
 HF_REVISION=""       # its commit, so a later push cannot change what trains
 CONFIG=deckfix/sft/resft-lora.yaml REBUILD=0 OUT=${HALO_DATA_ROOT:-/tmp}/deckfix-train
 while [ $# -gt 0 ]; do
@@ -25,7 +25,7 @@ mkdir -p "$OUT/data/sft/rationale"
 ROWS="$OUT/data/sft/rationale/train+replay.jsonl"
 
 fetch() {  # fetch NAME: sft/NAME.jsonl of the published dataset, checked against the manifest
-  [ -n "$HF_DATASET" ] || { echo "train.sh: the dataset is not published yet" >&2; exit 1; }
+  [ -n "$HF_DATASET" ] && [ -n "$HF_REVISION" ] || { echo "train.sh: the dataset is not published yet" >&2; exit 1; }
   local file="$OUT/data/sft/$1.jsonl" want
   curl -fsSL "https://huggingface.co/datasets/$HF_DATASET/resolve/$HF_REVISION/sft/$1.jsonl" -o "$file"
   want=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))[sys.argv[2]]["sha256"])' \

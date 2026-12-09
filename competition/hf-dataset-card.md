@@ -13,7 +13,7 @@ language:
 
 # deckfix
 
-Made for the White Circle Halo Competition, track `ft-nemotron`: the training data of [`<hf-user>/<model>`](https://huggingface.co/<hf-user>/<model>), trained with [Halo](https://github.com/whitecircle/halo).
+Made for the White Circle Halo Competition, track `ft-nemotron`: the training data of [`awojinrin/Nemotron-3.5-Lightning-30B-A3B-deckfix`](https://huggingface.co/awojinrin/Nemotron-3.5-Lightning-30B-A3B-deckfix), trained with [Halo](https://github.com/whitecircle/halo).
 
 Each deck row asks a model to audit an OPM Flow (ECLIPSE) reservoir deck that runs without errors: decide from the deck, its run log and the engineer's brief whether it is physically correct, and if not, fix the silent fault with minimal keyword edits.
 

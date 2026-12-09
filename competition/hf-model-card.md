@@ -4,7 +4,7 @@ license_name: openmdw-1.1
 license_link: https://openmdw.ai/license/1-1/
 base_model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 datasets:
-- <hf-user>/deckfix
+- awojinrin/deckfix
 tags:
 - halo
 - white-circle-halo-competition
@@ -25,7 +25,7 @@ Given an OPM Flow (ECLIPSE) reservoir deck that runs without errors, its run log
 
 - Base: `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`.
 - Halo LoRA SFT (`deckfix/sft/resft-lora.yaml`): r 32, alpha 64, on attention, Mamba in/out and expert up/down projections, EP8 on 8xH100, 2 epochs, LR 1e-4, seed 0. The expert adapters are folded in, so this repository holds full weights that vLLM serves like the base model.
-- Data: [`<hf-user>/deckfix`](https://huggingface.co/datasets/<hf-user>/deckfix), `sft/rationale/train+replay.jsonl`: 6,000 generated deck rows across 9 fault classes, two-fault decks and healthy decks, and 1,060 replay rows sampled from base Lightning on public instruction, chat, math and tool-calling prompts. No frontier model's output is in the data.
+- Data: [`awojinrin/deckfix`](https://huggingface.co/datasets/awojinrin/deckfix), `sft/rationale/train+replay.jsonl`: 6,000 generated deck rows across 9 fault classes, two-fault decks and healthy decks, and 1,060 replay rows sampled from base Lightning on public instruction, chat, math and tool-calling prompts. No frontier model's output is in the data.
 - The checkpoint (epoch 2) was chosen on val only. Two offline GRPO runs from it lost on val and are not this model.
 
 ## Results
