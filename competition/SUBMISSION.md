@@ -15,20 +15,23 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Base Nemotron 3.5 Lightning cannot audit an OPM Flow (ECLIPSE) reservoir deck: given a deck that runs without errors and the engineer's brief, it flags nearly every healthy deck and fixes almost no faulty one. We post-trained it with Halo's LoRA SFT (`deckfix/sft/resft-lora.yaml`, EP8 on 8xH100) to decide whether the deck matches the brief and, if not, to fix the silent fault with minimal keyword edits. The training decks come from `deckfix/src`, which injects one of 9 fault classes, or two at once, into SPE1-derived decks and checks each reference fix with OPM Flow; every target carries a checklist rationale before its verdict and edits. Replay rows sampled from base Lightning keep its general skills. The new code is all under `deckfix/`; Halo itself is unchanged.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Decks handled correctly (a faulty deck fixed, as graded by OPM Flow, or a healthy deck kept) on the 160 frozen test and hard decks, thinking off: **0.0125 for base Lightning, 0.625 fine-tuned**. vLLM 0.32.0 on one H100, BF16, temperature 1.0, top_p 0.95, 32,768-token output cap, seed 0, 1 repeat.
+
+- Test, 120 decks, thinking off: 0.0167 → 0.7
+- Hard, 40 decks, thinking off: 0.0 → 0.4
+- Test and hard, 160 decks, thinking on (16,384-token budget): 0.1625 → 0.3875
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash deckfix/train.sh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+8 GPUs, measured on H100, about 25 minutes. It trains `deckfix/sft/resft-lora.yaml` on the published training rows, checked by sha256. The eval: `bash deckfix/eval/eval.sh --model <hub id or path> --seed <n>`, one GPU.
 
 ## What it builds on
 
@@ -38,7 +41,11 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- Fault classes held out of training stay at 0 with thinking off (test c2 and c7, hard unit slip and water endpoint), and the val probe class at 11 of 54: the model learned the trained faults, not a general check of a deck against its brief.
+- With thinking on it handles 0.3875 and flags most healthy decks.
+- The SFT checkpoint it replaced handled 108 of 160; it was not trained on the newer classes, which val weighs and test does not hold. The checkpoint was chosen on val only.
+- Two offline GRPO runs from it lost on val and are not submitted.
+- Decks are SPE1-derived black-oil models with one producer and one injector.
 
 ## Acknowledgment
 

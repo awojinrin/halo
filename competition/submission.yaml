@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -31,10 +31,10 @@ track: "ft-nemotron"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Nemotron 3.5 Lightning repairs and audits OPM Flow reservoir decks"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "LoRA SFT with Halo teaches Nemotron 3.5 Lightning to read an OPM Flow (ECLIPSE) reservoir deck that runs without errors, decide whether it matches the engineer's brief, and fix a silent fault with minimal keyword edits that OPM Flow then grades. Training decks come from a generator that injects one of 9 fault classes into SPE1-derived decks; every target carries a checklist rationale before its verdict and edits. Replay rows sampled from base Lightning hold its general skills. On 160 frozen test and hard decks, thinking off, base Lightning handles 2 and the fine-tuned model 100."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -44,7 +44,8 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
+# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
+# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
 # report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
 # time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
 # The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
@@ -54,11 +55,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "bash deckfix/train.sh"       # ONE command that reproduces your result
+  config: "deckfix/sft/resft-lora.yaml"        # path of the configuration it uses, if any
+  gpus: 8           # GPUs it needs, 1 to 8, on one node
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 25     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +69,21 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "decks handled correctly: a faulty deck fixed (graded by OPM Flow) or a healthy deck kept, thinking off"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of the 160 frozen test and hard decks"
+  baseline: 0.0125    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.625       # the same WITH it
+  repeats: 1     # how many times you measured each side. At least 3.
+  seed: 0
+  conditions: "vLLM 0.32.0 on one H100, BF16, 64 requests in flight, temperature 1.0, top_p 0.95, 32,768-token output cap, enable_thinking false; graded with OPM Flow 2026.10"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "test, 120 decks, thinking off", baseline: 0.0167, value: 0.7}
+    - {label: "hard, 40 decks, thinking off", baseline: 0.0, value: 0.4}
+    - {label: "test and hard, 160 decks, thinking on (16,384-token budget)", baseline: 0.1625, value: 0.3875}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -104,13 +108,13 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "deckfix/sft/resft-lora.yaml"            # path of the Halo config you trained with
+  command: "DECKFIX_SFT_CONFIG=sft/resft-lora.yaml DECKFIX_SFT_DATA=<train+replay.jsonl> DECKFIX_SFT_TIMEOUT_MIN=30 modal run deckfix/sft_modal.py::train, which runs torchrun --nproc_per_node=8 scripts/training/sft.py on 8xH100 in halo:hopper-1.3.0"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  dataset_code: "deckfix/src"      # path of the code that generated it
+  generated_with: ["openrouter: nvidia/nemotron-3.5-lightning"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash deckfix/eval/eval.sh --model nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "deckfix/data"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -161,8 +165,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: []       # paths with logs, traces or profiles
 agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-opus-5-5"}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: "The checkpoint was chosen on val only (514 decks, including 54 of a class held out of train as a transfer probe); test and hard were asked once, for the final eval. Two offline GRPO runs from the chosen checkpoint lost on val and are reported as negative results in competition/NOTES.md and the writeup. eval.sh reports both modes; the headline is thinking off, where the fine-tuned model answers in about 700 tokens a deck."           # free form: anything else the judges should know
+limitations: "Fault classes held out of training stay at 0 with thinking off (test c2 and c7, hard unit slip and water endpoint), and 11 of 54 on the val probe: the model learned the trained faults, not a general check of a deck against its brief. With thinking on it handles 62 of 160 and flags most healthy decks. The SFT checkpoint it replaced handled 108 of 160 on test and hard (it was not trained on the newer classes, which val weighs and test does not hold). Decks are SPE1-derived, black-oil, single producer and injector."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
